@@ -19,6 +19,7 @@ add_executable(Harmonia_Tests EXCLUDE_FROM_ALL
     FocusTests.cpp
     KeyboardTests.cpp
     OutputTests.cpp
+    ThemeTests.cpp
     SnapshotTests.cpp
     ${PLUGIN_SOURCES}
     ${MSFA_SOURCES})
