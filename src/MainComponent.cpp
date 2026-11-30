@@ -805,6 +805,16 @@ bool MainComponent::getAiPrompt (juce::String& prompt)
         return false;
     }
 
+    // 1 ou 2 caractères ("a", "ok") : refusé avant d'appeler l'IA (retour ATP, projet 600 F2)
+    if (! AiConfig::isPromptLongEnough (prompt))
+    {
+        HarmoniaAlert::warning (this,
+                                Strings::Errors::PromptTooShort,
+                                Strings::Errors::PromptTooShortAdvice,
+                                HarmoniaAlert::Position::TopCenter);
+        return false;
+    }
+
     return true;
 }
 

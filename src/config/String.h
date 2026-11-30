@@ -8,6 +8,8 @@ namespace Strings
         inline const juce::String ErrorTitle = "Error";
         inline const juce::String MissingPrompt = "Missing Prompt";
         inline const juce::String MissingPromptAdvice = "Please enter a prompt before generating.";
+        inline const juce::String PromptTooShort = "Prompt too short";
+        inline const juce::String PromptTooShortAdvice = "Describe the sound in at least 3 characters (e.g. \"warm pad\").";
         inline const juce::String AiError       = "AI Error";
         inline const juce::String UnknownError  = "An unknown error occurred.";
         inline const juce::String MissingFields = "Missing fields";
