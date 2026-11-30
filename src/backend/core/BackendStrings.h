@@ -33,12 +33,23 @@ namespace BackendStrings
     inline const juce::String NoPermission          { "You do not have permission to do this." };
     inline const juce::String ProfileNotFound       { "Profile not found." };
     inline const juce::String AiUnavailable         { "The AI service is unavailable. Please try again later." };
+    inline const juce::String AiModelNotResponding  { "The selected AI model is not responding right now. Try another model, or try again later." };
+    inline const juce::String AiUnreachable         { "The AI server can't be reached right now. Try again in a moment." };
+    inline const juce::String RateLimited           { "Too many requests in a short time. Wait a few seconds, then try again." };
+    inline const juce::String Timeout               { "The server took too long to answer. Try again, or try another AI model." };
     inline const juce::String AiBadResponse         { "The AI service returned an invalid response." };
     inline const juce::String AiNotConfigured       { "The AI service is not configured." };
 
     inline juce::String passwordTooShort (int minLength)
     {
         return "Password must contain at least " + juce::String (minLength) + " characters.";
+    }
+
+    inline juce::String promptTooLong (int maxLength)
+    {
+        return "Your prompt is too long"
+             + (maxLength > 0 ? " (" + juce::String (maxLength) + " characters max)" : juce::String())
+             + ". Shorten it and try again.";
     }
 
     /** Message affichable pour un error_code backend. Chaîne vide si le code est inconnu. */
@@ -59,8 +70,9 @@ namespace BackendStrings
             { "PROFILE_NOT_FOUND",     ProfileNotFound },
             { "VALIDATION_ERROR",      InvalidInput },
             { "AI_URL_NOT_CONFIGURED", AiNotConfigured },
-            { "AI_NETWORK_ERROR",      AiUnavailable },
-            { "AI_BAD_STATUS",         AiUnavailable },
+            { "AI_NETWORK_ERROR",      AiUnreachable },          // serveur IA injoignable
+            { "AI_BAD_STATUS",         AiModelNotResponding },   // le serveur IA répond en erreur (modèle en panne, 503...)
+            { "RATE_LIMITED",          RateLimited },            // 429 : trop de requêtes
             { "AI_INVALID_JSON",       AiBadResponse },
             { "AI_INVALID_RESPONSE",   AiBadResponse },
             { "NO_ROLE_SEEDS",         ServerError },

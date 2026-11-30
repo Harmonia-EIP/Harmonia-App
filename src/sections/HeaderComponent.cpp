@@ -9,16 +9,11 @@ HeaderComponent::HeaderComponent (const UserSession& s, AIModelList initialModel
     : session (s), models (std::move (initialModels))
 {
     // Titre
-    juce::String username = session.pseudo.isNotEmpty()
-        ? session.pseudo
-        : Strings::Errors::NoUserConnected;
-
-    titleLabel.setText (username.toUpperCase(), juce::dontSendNotification);
+    setUsername (session.pseudo);
     titleLabel.setFont (juce::Font (juce::FontOptions (17.0f).withStyle ("Bold"))
                             .withExtraKerningFactor (0.10f));
     titleLabel.setBorderSize ({ 0, 0, 0, 5 });
     titleLabel.setMinimumHorizontalScale (1.0f);
-    titleLabel.setTooltip (username);
     addAndMakeVisible (titleLabel);
 
     // Preset
@@ -270,6 +265,20 @@ void HeaderComponent::addHistoryEntry (const HistoryEntry& e)
         historyEntries.resize (maxHistoryEntries);
 
     setHistory (historyEntries);
+}
+
+void HeaderComponent::setUsername (const juce::String& username)
+{
+    const auto shown = username.isNotEmpty() ? username : Strings::Errors::NoUserConnected;
+
+    if (shown.toUpperCase() == titleLabel.getText())
+        return;
+
+    titleLabel.setText (shown.toUpperCase(), juce::dontSendNotification);
+    titleLabel.setTooltip (shown);   // pseudo complet, s'il est coupé à l'affichage
+
+    if (getWidth() > 0)
+        resized();   // la largeur du pseudo est bornée par le layout de gauche
 }
 
 void HeaderComponent::setPaletteFromServer (const juce::StringArray& hexColours, int activeSlot)

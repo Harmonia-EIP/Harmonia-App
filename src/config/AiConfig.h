@@ -20,6 +20,9 @@ namespace AiConfig
     /** Longueur minimale d'un prompt (espaces autour ignorés) : "a" ou "ok" ne décrivent pas un son. */
     inline constexpr int minPromptLength = 3;
 
+    /** Longueur maximale, la même que le backend (PROMPT_MAX_LENGTH, schemas/common.py). */
+    inline constexpr int maxPromptLength = 500;
+
     inline bool isPromptLongEnough (const juce::String& prompt)
     {
         return prompt.trim().length() >= minPromptLength;

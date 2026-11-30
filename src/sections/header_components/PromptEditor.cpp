@@ -32,6 +32,23 @@ void PromptEditor::focusGained (FocusChangeType t)
     if (onFocusChanged) onFocusChanged();
 }
 
+void PromptEditor::mouseDown (const juce::MouseEvent& e)
+{
+    juce::TextEditor::mouseDown (e);
+
+    // Retour depuis l'hôte (clic dans REAPER puis sur le prompt) : en réactivant la fenêtre,
+    // JUCE redonne le focus au dernier composant focalisé (le piano), parfois APRÈS ce clic,
+    // et les lettres tapées partaient sur le piano. On prend le focus maintenant, puis une
+    // seconde fois après les messages d'activation de la fenêtre.
+    grabKeyboardFocus();
+
+    juce::MessageManager::callAsync ([safe = juce::Component::SafePointer<PromptEditor> (this)]
+    {
+        if (safe != nullptr && safe->isShowing() && ! safe->hasKeyboardFocus (true))
+            safe->grabKeyboardFocus();
+    });
+}
+
 void PromptEditor::focusLost (FocusChangeType t)
 {
     juce::TextEditor::focusLost (t);

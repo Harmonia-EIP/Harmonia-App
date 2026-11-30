@@ -283,8 +283,19 @@ void SignupPage::resized()
         cx - backW * 0.5f, y, (float) backW, 34.f).toNearestInt());
 }
 
+void SignupPage::setBusy (bool isBusy)
+{
+    busy = isBusy;
+    signupButton.setEnabled (! isBusy);
+    backButton.setEnabled (! isBusy);
+    signupButton.setButtonText (isBusy ? Strings::Buttons::CreatingAccount : Strings::Buttons::CreateAccount);
+}
+
 void SignupPage::handleSignup()
 {
+    if (busy)
+        return;   // Entrée ou double clic pendant la requête
+
     auto username  = usernameField.getText().trim();
     auto firstname = firstnameField.getText().trim();
     auto lastname  = lastnameField.getText().trim();
@@ -299,14 +310,31 @@ void SignupPage::handleSignup()
         return;
     }
 
-    auto result = backend.signupUser(username, firstname, lastname, email, password);
+    // Requête HTTP sur un thread de fond (sur le thread de l'interface, elle la gelait)
+    setBusy (true);
 
-    if (!result.success)
+    juce::Thread::launch ([safe = juce::Component::SafePointer<SignupPage> (this), be = backend.shared_from_this(),
+                           username, firstname, lastname, email, password]
     {
-        HarmoniaAlert::error(this, Strings::Errors::AuthenticationError, result.errorMessage, HarmoniaAlert::Position::TopRight);
-        return;
-    }
+        auto result = be->signupUser (username, firstname, lastname, email, password);
 
-    HarmoniaAlert::info(this, Strings::Success::Welcome, Strings::Success::AccountCreated, HarmoniaAlert::Position::TopRight);
-    onSuccess(result.session);
+        juce::MessageManager::callAsync ([safe, result]
+        {
+            if (safe == nullptr)
+                return;   // page fermée pendant la requête
+
+            safe->setBusy (false);
+
+            if (! result.success)
+            {
+                HarmoniaAlert::error (safe.getComponent(), Strings::Errors::AuthenticationError,
+                                      result.errorMessage, HarmoniaAlert::Position::TopRight);
+                return;
+            }
+
+            HarmoniaAlert::info (safe.getComponent(), Strings::Success::Welcome,
+                                 Strings::Success::AccountCreated, HarmoniaAlert::Position::TopRight);
+            safe->onSuccess (result.session);   // en dernier : change d'écran
+        });
+    });
 }

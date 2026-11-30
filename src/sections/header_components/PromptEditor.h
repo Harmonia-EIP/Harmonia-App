@@ -14,6 +14,7 @@ public:
 
     void paint (juce::Graphics&) override;
     void focusGained (FocusChangeType) override;
+    void mouseDown (const juce::MouseEvent&) override;
     void focusLost (FocusChangeType) override;
 
 private:

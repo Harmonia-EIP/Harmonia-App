@@ -313,3 +313,107 @@ TEST_CASE ("Volume : jamais verrouillable pour l'IA, jamais cible des flèches",
     pump();
     CHECK (f.ui.getArrowTarget() == nullptr);
 }
+
+TEST_CASE ("Info-bulles : le choix survolé d'un sélecteur, selon le niveau", "[ui][selector][tooltips]")
+{
+    HarmoniaAudioProcessor proc;
+    auto& a = proc.getAPVTS();
+
+    FilterTypeSelector filter (a, HarmoniaParams::IDs::filterType);
+    WaveformSelector   wave   (a, HarmoniaParams::IDs::osc1Waveform);
+
+    filter.setHoveredIndexForTest (0);
+    CHECK (filter.getTooltip() == "Filter Type: Low-pass");
+
+    wave.setHoveredIndexForTest (2);
+    CHECK (wave.getTooltip().endsWith ("Saw"));
+
+    wave.setHoveredIndexForTest (-1);   // rien de survolé (ou bande du cadenas)
+    CHECK (wave.getTooltip().isEmpty());
+
+    // niveaux : "seulement l'audio" garde ces info-bulles, "aucune" les retire
+    Tooltips::level = Tooltips::Level::AudioOnly;
+    CHECK (filter.getTooltip() == "Filter Type: Low-pass");
+    CHECK (Tooltips::filter (Tooltips::Kind::Interface, "x").isEmpty());
+
+    Tooltips::level = Tooltips::Level::None;
+    CHECK (filter.getTooltip().isEmpty());
+
+    Tooltips::level = Tooltips::Level::All;   // ne pas laisser l'état global modifié
+}
+
+TEST_CASE ("Header : le pseudo affiché suit le profil du serveur", "[ui]")
+{
+    UserSession s;
+    s.isGuest = false;
+    s.pseudo  = "old_name";
+
+    HeaderComponent header (s, {});
+    header.setSize (900, 76);
+    CHECK (header.getDisplayedUsername() == "OLD_NAME");
+
+    header.setUsername ("new_name");
+    CHECK (header.getDisplayedUsername() == "NEW_NAME");
+}
+
+TEST_CASE ("Ctrl+Z / Ctrl+Y depuis l'interface (le piano a le focus)", "[ui][undo]")
+{
+    OnScreen f;
+    auto* knob = findByParam<KnobControl> (f.ui, HarmoniaParams::IDs::oscMix);
+    auto* param = f.proc.getAPVTS().getParameter (HarmoniaParams::IDs::oscMix);
+    REQUIRE (knob != nullptr);
+
+    param->setValueNotifyingHost (0.3f);
+
+    // clic sur le knob (point d'annulation) puis changement
+    const auto pos = knob->getLocalBounds().getCentre().toFloat();
+    const auto now = juce::Time::getCurrentTime();
+    f.ui.mouseDown (juce::MouseEvent (juce::Desktop::getInstance().getMainMouseSource(), pos, juce::ModifierKeys(),
+                                      0.0f, 0.0f, 0.0f, 0.0f, 0.0f, knob, knob, now, pos, now, 1, false));
+    param->setValueNotifyingHost (0.8f);
+
+    const juce::ModifierKeys ctrl (juce::ModifierKeys::commandModifier);
+    CHECK (f.ui.keyPressed (juce::KeyPress ('Z', ctrl, 0)));
+    CHECK (param->getValue() == Catch::Approx (0.3f).margin (1e-4));
+
+    CHECK (f.ui.keyPressed (juce::KeyPress ('Y', ctrl, 0)));
+    CHECK (param->getValue() == Catch::Approx (0.8f).margin (1e-4));
+
+    // sans Ctrl : pas pour nous
+    CHECK_FALSE (f.ui.keyPressed (juce::KeyPress ('Z', {}, 'z')));
+}
+
+TEST_CASE ("DX7 : badge et panneaux grisés expliquent pourquoi au survol", "[ui][tooltips]")
+{
+    OnScreen f;
+    f.proc.getAPVTS().getParameter (HarmoniaParams::IDs::engine)->setValueNotifyingHost (1.0f);   // patch DX7
+    pump();
+
+    std::vector<TooltipVeil*> veils;
+    std::function<void (juce::Component&)> collect = [&] (juce::Component& c)
+    {
+        for (auto* child : c.getChildren())
+        {
+            if (auto* v = dynamic_cast<TooltipVeil*> (child)) veils.push_back (v);
+            collect (*child);
+        }
+    };
+    collect (f.ui);
+
+    REQUIRE (veils.size() == 6);   // Osc 1, Filter, LFO, Osc 2, Effects, Amp Envelope
+    for (auto* v : veils)
+    {
+        CHECK (v->isVisible());
+        CHECK (v->getTooltip().contains ("DX7"));
+    }
+
+    auto* badge = findFirst<EngineBadge> (f.ui);
+    REQUIRE (badge != nullptr);
+    CHECK (badge->getTooltip().contains ("DX7"));
+
+    // retour en analogique : plus de calques
+    f.proc.getAPVTS().getParameter (HarmoniaParams::IDs::engine)->setValueNotifyingHost (0.0f);
+    pump();
+    for (auto* v : veils)
+        CHECK_FALSE (v->isVisible());
+}

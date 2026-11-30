@@ -33,7 +33,13 @@
 class AuthService;
 class ProfileService;
 
-class BackendManager
+/**
+ * Toujours créé par std::make_shared (voir HarmoniaAudioProcessor) : un thread de fond
+ * garde une copie (shared_from_this()) et le backend vit jusqu'à la fin de la requête,
+ * même si la fenêtre se ferme, qu'on se déconnecte ou que le plugin est retiré entre-temps.
+ * Ne jamais capturer `this` (un composant) ni une référence au backend dans un thread.
+ */
+class BackendManager : public std::enable_shared_from_this<BackendManager>
 {
 public:
     BackendManager();

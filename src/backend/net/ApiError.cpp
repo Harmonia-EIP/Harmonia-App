@@ -18,6 +18,17 @@ namespace
         if (field == "email")
             return BackendStrings::InvalidEmail;
 
+        // prompt de plus de PROMPT_MAX_LENGTH caractères (schemas/ai.py du backend)
+        if (field == "prompt" && type == "string_too_long")
+        {
+            int maxLength = 0;
+
+            if (f.contains ("ctx") && f["ctx"].is_object())
+                maxLength = JsonUtil::getInt (f["ctx"], "max_length", 0);
+
+            return BackendStrings::promptTooLong (maxLength);
+        }
+
         if (field == "password" && type == "string_too_short")
         {
             int minLength = 0;
@@ -43,7 +54,8 @@ ApiError parseApiError (const HttpResponse& response)
     if (response.networkError)
     {
         error.kind    = ApiError::Kind::Network;
-        error.message = Strings::Errors::NetworkError;
+        error.message = response.timedOut ? BackendStrings::Timeout       // serveur trop lent (IA figée...)
+                                          : Strings::Errors::NetworkError; // pas de connexion
         return error;
     }
 

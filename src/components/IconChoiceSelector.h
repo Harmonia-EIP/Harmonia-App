@@ -22,10 +22,12 @@
 #include "../themes/HarmoniaPalette.h"
 #include "IconRenderer.h"
 #include "LockableControl.h"
+#include "../tools/Tooltips.h"
 #include <functional>
 #include <vector>
 
 class IconChoiceSelector : public juce::Component,
+                           public juce::TooltipClient,
                            public LockableControl,
                            private juce::AudioProcessorValueTreeState::Listener
 {
@@ -41,7 +43,11 @@ public:
         : state (apvts), paramID (paramId), drawIcon (std::move (drawer))
     {
         if (auto* choice = dynamic_cast<juce::AudioParameterChoice*> (apvts.getParameter (paramId)))
-            numChoices = choice->choices.size();
+        {
+            numChoices  = choice->choices.size();
+            choiceNames = choice->choices;            // "Sine", "Low-pass", "12 dB"... (charte)
+            paramName   = choice->getName (64);       // "Osc 1 Waveform", "Filter Type"...
+        }
 
         state.addParameterListener (paramID, this);
         currentIndex = readIndex();
@@ -103,6 +109,18 @@ public:
     }
 
     bool isLocked() const override              { return locked; }
+
+    /** Nom du choix survolé, ex. "Filter Type: Low-pass" (info-bulle de type audio). */
+    juce::String getTooltip() override
+    {
+        if (! juce::isPositiveAndBelow (hoveredIndex, choiceNames.size()))
+            return {};
+
+        return Tooltips::filter (Tooltips::Kind::Audio, paramName + ": " + choiceNames[hoveredIndex]);
+    }
+
+    /** Pour les tests : simule le survol d'une case (-1 = aucune). */
+    void setHoveredIndexForTest (int i) { hoveredIndex = i; }
     juce::String getParamId() const override    { return paramID; }
 
     void setArrowTarget (bool isTarget) override
@@ -291,6 +309,9 @@ private:
     int numChoices    = 0;
     int currentIndex  = 0;
     int hoveredIndex  = -1;
+
+    juce::StringArray choiceNames;
+    juce::String paramName;
 
     int  lockStripH    = 0;
     int  columns       = 0;   // 0 = une seule ligne

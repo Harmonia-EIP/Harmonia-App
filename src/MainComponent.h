@@ -71,6 +71,7 @@
 #include "components/LfoVisualizer.h"
 #include "components/WaveformSelector.h"
 #include "components/OutputStrip.h"
+#include "components/TooltipVeil.h"
 
 #include "sections/HeaderComponent.h"
 
@@ -91,7 +92,8 @@ namespace UiState
     inline const juce::Identifier keyLayout    { "ui_key_layout" };   // "azerty" / "qwerty" (pas lié au compte)
 }
 
-class MainComponent : public juce::Component
+class MainComponent : public juce::Component,
+                      private juce::Timer
 {
 public:
     /**
@@ -160,6 +162,12 @@ public:
      */
     void mouseUp (const juce::MouseEvent& e) override;
 
+    /** Clic sur un knob / sélecteur : point d'annulation (Ctrl+Z revient à avant ce geste). */
+    void mouseDown (const juce::MouseEvent& e) override;
+
+    /** Ctrl+Z : annuler, Ctrl+Y ou Ctrl+Maj+Z : rétablir (remontent du piano focalisé). */
+    bool keyPressed (const juce::KeyPress& key) override;
+
     /** Contrôle (knob ou sélecteur) réglé par les flèches : le dernier cliqué, ou nullptr. */
     juce::Component* getArrowTarget() const noexcept { return arrowTarget.getComponent(); }
 
@@ -176,6 +184,17 @@ public:
 private:
 
     void refreshProfileAsync();
+
+    /** Fenêtre du plugin redevenue active (retour depuis le navigateur, le DAW...) :
+        on redemande le profil, pour un pseudo / une palette changés sur le site entre-temps.
+        Détection par le focus de la FENÊTRE (ComponentPeer), vérifié 2 fois par seconde :
+        le focus clavier JUCE, lui, n'est pas toujours rendu quand on part sur une autre appli.
+        Au plus une requête toutes les profileResyncMinMs (allers-retours rapides). */
+    void timerCallback() override;
+    bool isWindowActive() const;
+    bool windowActive = false;
+    juce::uint32 lastProfileSyncMs = 0;
+    static constexpr juce::uint32 profileResyncMinMs = 3000;
 
     /** Gives focus to the piano on the next message loop, unless a text field
         outside this component (history search…) has just taken it. */
@@ -352,6 +371,11 @@ private:
     // DX7 mode: the analog panels are dimmed (they do not act on a DX7 voice) and a badge says so
 
     EngineBadge engineBadge;
+
+    /** Calques sur les panneaux grisés en mode DX7 : leur info-bulle explique pourquoi. */
+    std::vector<std::unique_ptr<TooltipVeil>> dx7Veils;
+    std::vector<SectionPanel*> analogPanels() const;
+    void layoutDx7Veils();
     std::unique_ptr<juce::ParameterAttachment> engineWatch;
     std::unique_ptr<juce::ParameterAttachment> unisonWatch;
     void showEngine (bool dx7);

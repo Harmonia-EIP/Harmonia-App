@@ -9,6 +9,7 @@ namespace Strings
         inline const juce::String MissingPrompt = "Missing Prompt";
         inline const juce::String MissingPromptAdvice = "Please enter a prompt before generating.";
         inline const juce::String PromptTooShort = "Prompt too short";
+        inline const juce::String PromptTooLong = "Prompt too long";
         inline const juce::String PromptTooShortAdvice = "Describe the sound in at least 3 characters (e.g. \"warm pad\").";
         inline const juce::String AiError       = "AI Error";
         inline const juce::String UnknownError  = "An unknown error occurred.";
@@ -17,6 +18,7 @@ namespace Strings
         inline const juce::String EmptyPrompt = "Can't generate patch from an empty prompt.";
         inline const juce::String NoUserConnected = "No user connected.";
         inline const juce::String SessionExpired = "Session expired";
+        inline const juce::String SessionExpiredAdvice = "Your session has expired. Log in again to use the AI service.";
         inline const juce::String ErrorHTTP = "HTTP error";
         inline const juce::String UnreadableAIResponse = "Unreadable AI response.";
         inline const juce::String ThemeUpdateFailed = "Failed to update theme.";
@@ -49,6 +51,11 @@ namespace Strings
 
     namespace Labels
     {
+        // info-bulle des panneaux grisés et du badge quand le patch est un patch DX7
+        inline const juce::String Dx7Explanation =
+            "This sound plays on a DX7, Yamaha's classic FM synthesizer (1983). "
+            "Its FM settings come from the AI and can't be edited here, "
+            "which is why the analog sections are greyed out.";
         inline const juce::String Waveform = "Waveform";
         inline const juce::String Filter = "Filter";
         inline const juce::String Prompt = "Prompt";
@@ -76,6 +83,8 @@ namespace Strings
         inline const juce::String Export = "Export";
         inline const juce::String Load   = "Load";
         inline const juce::String SignIn = "Sign in";
+        inline const juce::String SigningIn = "Signing in...";
+        inline const juce::String CreatingAccount = "Creating account...";
         inline const juce::String SignUp = "Sign up";
         inline const juce::String Logout = "Logout";
         inline const juce::String Generate = "Generate";

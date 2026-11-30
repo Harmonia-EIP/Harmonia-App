@@ -83,6 +83,10 @@ public:
 
     void setAvatarUrl (const juce::String& url);
 
+    /** Pseudo affiché en haut à gauche (mis à jour quand le profil revient du serveur). */
+    void setUsername (const juce::String& username);
+    juce::String getDisplayedUsername() const { return titleLabel.getText(); }
+
     // Remonte une entrée existante en tête de liste (mise à jour locale, sans réseau).
     void moveHistoryToTop (int id);
 

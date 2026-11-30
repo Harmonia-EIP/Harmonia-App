@@ -243,3 +243,36 @@ TEST_CASE ("ApiError: corps illisible (proxy, HTML)", "[backend][errors]")
 
     CHECK (makeInvalidResponseError (200).kind == ApiError::Kind::Parse);
 }
+
+TEST_CASE ("ApiError: chaque erreur de l'IA a son propre message", "[backend][errors]")
+{
+    const auto rate    = parseApiError (response (429, R"({ "error_code": "RATE_LIMITED" })"));
+    const auto model   = parseApiError (response (502, R"({ "error_code": "AI_BAD_STATUS", "detail": "AI service returned an invalid HTTP status (503)." })"));
+    const auto offline = parseApiError (response (502, R"({ "error_code": "AI_NETWORK_ERROR" })"));
+    const auto tooLong = parseApiError (response (422, R"({ "error_code": "VALIDATION_ERROR",
+        "fields": [ { "field": "prompt", "type": "string_too_long", "ctx": { "max_length": 500 } } ] })"));
+
+    CHECK (rate.message    == BackendStrings::RateLimited);
+    CHECK (model.message   == BackendStrings::AiModelNotResponding);
+    CHECK (offline.message == BackendStrings::AiUnreachable);
+    CHECK (tooLong.message.contains ("500"));
+
+    // quatre cas, quatre messages différents (avant : tous "temporarily unavailable")
+    juce::StringArray unique { rate.message, model.message, offline.message, tooLong.message };
+    unique.removeDuplicates (false);
+    CHECK (unique.size() == 4);
+}
+
+TEST_CASE ("ApiError: un serveur trop lent n'est pas une coupure réseau", "[backend][errors]")
+{
+    HttpResponse slow;
+    slow.networkError = true;
+    slow.timedOut = true;
+
+    HttpResponse down;
+    down.networkError = true;
+
+    CHECK (parseApiError (slow).message == BackendStrings::Timeout);
+    CHECK (parseApiError (down).message != BackendStrings::Timeout);
+    CHECK (parseApiError (slow).kind == ApiError::Kind::Network);
+}

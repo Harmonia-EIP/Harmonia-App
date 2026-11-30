@@ -20,6 +20,13 @@ namespace harmonia::output
         return db <= silenceDb ? 0.0f : std::pow (10.0f, db / 20.0f);
     }
 
+    /** NaN / infini -> silence. Un NaN qui entre dans une boucle de réinjection (réverbération,
+        écho) y reste pour toujours : il ne doit jamais atteindre la sortie de l'hôte. */
+    inline float sanitize (float x) noexcept
+    {
+        return std::isfinite (x) ? x : 0.0f;
+    }
+
     inline float softLimit (float x) noexcept
     {
         const float a = std::abs (x);
