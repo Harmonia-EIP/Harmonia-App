@@ -388,7 +388,9 @@ TEST_CASE ("Robustesse : le menu des modèles ouvert puis l'écran détruit (dé
     const auto now = juce::Time::getCurrentTime();
     picker->mouseDown (juce::MouseEvent (juce::Desktop::getInstance().getMainMouseSource(), pos, juce::ModifierKeys(),
                                          0.0f, 0.0f, 0.0f, 0.0f, 0.0f, picker.get(), picker.get(), now, pos, now, 1, false));
-    pump (100);
+
+    // vérifié tout de suite : sur la CI (fenêtre jamais au premier plan), JUCE referme le menu
+    // dès la boucle de messages suivante. Le cas à tester est la destruction menu ouvert.
     CHECK (picker->isMenuOpen());
 
     picker->removeFromDesktop();

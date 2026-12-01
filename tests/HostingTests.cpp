@@ -189,12 +189,15 @@ TEST_CASE ("VST3 : sauvegarde / rechargement du projet entre deux instances", "[
         return ! prm->getName (64).startsWith ("MIDI CC");
     };
 
+    // Valeurs aux extrémités (0 ou 1) : exactes pour TOUS les paramètres. Une valeur comme
+    // 0.3 n'existe pas pour un paramètre à crans (moteur, Coarse, forme du LFO, niveaux DX7
+    // 0-99...) : le plugin la range au cran le plus proche, et la copie côté hôte garde 0.3.
     auto& params = a->getParameters();
     int touched = 0;
     for (int i = 0; i < params.size(); i += 7)
         if (isHarmoniaParam (params[i]))
         {
-            params[i]->setValueNotifyingHost (0.3f);
+            params[i]->setValueNotifyingHost ((touched % 2) == 0 ? 1.0f : 0.0f);
             ++touched;
         }
 
