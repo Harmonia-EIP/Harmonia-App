@@ -181,9 +181,24 @@ TEST_CASE ("VST3 : sauvegarde / rechargement du projet entre deux instances", "[
     REQUIRE (a != nullptr);
     REQUIRE (b != nullptr);
 
+    // Le wrapper VST3 de JUCE ajoute ~2000 paramètres "MIDI CC x|y" (mappage des contrôleurs
+    // MIDI pour les hôtes) : ils ne font pas partie d'Harmonia et ne sont pas dans l'état
+    // sauvegardé. On ne regarde que les paramètres du plugin.
+    auto isHarmoniaParam = [] (juce::AudioProcessorParameter* prm)
+    {
+        return ! prm->getName (64).startsWith ("MIDI CC");
+    };
+
     auto& params = a->getParameters();
+    int touched = 0;
     for (int i = 0; i < params.size(); i += 7)
-        params[i]->setValueNotifyingHost (0.3f);
+        if (isHarmoniaParam (params[i]))
+        {
+            params[i]->setValueNotifyingHost (0.3f);
+            ++touched;
+        }
+
+    REQUIRE (touched > 20);
 
     juce::MemoryBlock state;
     a->getStateInformation (state);
@@ -191,6 +206,9 @@ TEST_CASE ("VST3 : sauvegarde / rechargement du projet entre deux instances", "[
 
     for (int i = 0; i < params.size(); i += 7)
     {
+        if (! isHarmoniaParam (params[i]))
+            continue;
+
         INFO (params[i]->getName (64));
         CHECK (std::abs (b->getParameters()[i]->getValue() - params[i]->getValue()) < 1e-3f);
     }
