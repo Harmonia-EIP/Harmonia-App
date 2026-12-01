@@ -14,5 +14,6 @@ var searchData=
   ['wheel_11',['wheel',['../classControllers.html#a784b441688bd44a6d335072ddd227c9d',1,'Controllers']]],
   ['wheelaccum_12',['wheelAccum',['../classHarmoniaKeyboard.html#ad5f5321bb5ed73322c9b1fe946cd7cbc',1,'HarmoniaKeyboard']]],
   ['wheelperkey_13',['wheelPerKey',['../classHarmoniaKeyboard.html#a5f1c253ae16935b0f71c59fca385cc3e',1,'HarmoniaKeyboard']]],
-  ['writepos_14',['writePos',['../classOscilloscopeComponent.html#ab96afb3cfe5442424b42d8dcdaa45981',1,'OscilloscopeComponent']]]
+  ['windowactive_14',['windowActive',['../classMainComponent.html#affcd4b47b9008d2f24c5049486cd1143',1,'MainComponent']]],
+  ['writepos_15',['writePos',['../classOscilloscopeComponent.html#ab96afb3cfe5442424b42d8dcdaa45981',1,'OscilloscopeComponent']]]
 ];

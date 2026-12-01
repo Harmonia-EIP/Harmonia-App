@@ -128,6 +128,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a24dcd037f4bef5deaea58118705e188d" id="r_a24dcd037f4bef5deaea58118705e188d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24dcd037f4bef5deaea58118705e188d">~HistoryPicker</a> () override</td></tr>
 <tr class="memitem:a7d70c8e49513653c0fac227c3346ad64" id="r_a7d70c8e49513653c0fac227c3346ad64"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d70c8e49513653c0fac227c3346ad64">setItems</a> (const <a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp;newItems)</td></tr>
 <tr class="memitem:aacbdc847b8a008a01b4a8f7de2ce7357" id="r_aacbdc847b8a008a01b4a8f7de2ce7357"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aacbdc847b8a008a01b4a8f7de2ce7357">setInteractive</a> (bool shouldBeInteractive)</td></tr>
+<tr class="memitem:aa102002c91cfa0ac80ec83cbd188bf90" id="r_aa102002c91cfa0ac80ec83cbd188bf90"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa102002c91cfa0ac80ec83cbd188bf90">setUnavailable</a> (bool shouldBeUnavailable)</td></tr>
+<tr class="memdesc:aa102002c91cfa0ac80ec83cbd188bf90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serveur injoignable : la capsule affiche une icône "hors ligne" à la place du nombre, et un clic appelle onUnavailableClick (le header affiche le message).  <br /></td></tr>
+<tr class="memitem:aa8712cba335d83a71b0cda43bee26905" id="r_aa8712cba335d83a71b0cda43bee26905"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8712cba335d83a71b0cda43bee26905">isUnavailable</a> () const noexcept</td></tr>
 <tr class="memitem:aa7e787c9905d3a46df24463041458b3c" id="r_aa7e787c9905d3a46df24463041458b3c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7e787c9905d3a46df24463041458b3c">paint</a> (juce::Graphics &amp;) override</td></tr>
 <tr class="memitem:a20fd533742cdb3068d5f128e05500bf8" id="r_a20fd533742cdb3068d5f128e05500bf8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a20fd533742cdb3068d5f128e05500bf8">mouseEnter</a> (const juce::MouseEvent &amp;) override</td></tr>
 <tr class="memitem:a83a003eafe81d3d5c41f3a385ec30038" id="r_a83a003eafe81d3d5c41f3a385ec30038"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83a003eafe81d3d5c41f3a385ec30038">mouseExit</a> (const juce::MouseEvent &amp;) override</td></tr>
@@ -135,6 +138,7 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
+<tr class="memitem:a50834f8827633aa76bac854c7c1d5dfa" id="r_a50834f8827633aa76bac854c7c1d5dfa"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50834f8827633aa76bac854c7c1d5dfa">onUnavailableClick</a></td></tr>
 <tr class="memitem:a8e82d524ea3e496ed5c82cc56dea1097" id="r_a8e82d524ea3e496ed5c82cc56dea1097"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(int)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e82d524ea3e496ed5c82cc56dea1097">onSelect</a></td></tr>
 <tr class="memitem:a50f0e16e5bdef600705fd30fbb1b71d0" id="r_a50f0e16e5bdef600705fd30fbb1b71d0"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(int)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50f0e16e5bdef600705fd30fbb1b71d0">onDelete</a></td></tr>
 <tr class="memitem:aec14aa3b5bbd0caf5a5f6f065b606c99" id="r_aec14aa3b5bbd0caf5a5f6f065b606c99"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec14aa3b5bbd0caf5a5f6f065b606c99">onClear</a></td></tr>
@@ -159,6 +163,7 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:aa39c3164e190aea417e778e2db7f6762" id="r_aa39c3164e190aea417e778e2db7f6762"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(const <a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp;)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa39c3164e190aea417e778e2db7f6762">pushToPanel</a></td></tr>
 <tr class="memitem:a11ba109417f364a070838e561ab9cd55" id="r_a11ba109417f364a070838e561ab9cd55"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11ba109417f364a070838e561ab9cd55">menuOpen</a> = false</td></tr>
 <tr class="memitem:acf9cb5ba4bd2d65c3c79f2870fb7f6f0" id="r_acf9cb5ba4bd2d65c3c79f2870fb7f6f0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf9cb5ba4bd2d65c3c79f2870fb7f6f0">interactive</a> = true</td></tr>
+<tr class="memitem:a242052fae20cf88453444045a55f436a" id="r_a242052fae20cf88453444045a55f436a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a242052fae20cf88453444045a55f436a">unavailable</a> = false</td></tr>
 <tr class="memitem:a9a32039cdf327f40327bb45ae53b07f7" id="r_a9a32039cdf327f40327bb45ae53b07f7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a32039cdf327f40327bb45ae53b07f7">hoverAnim</a> = 0.0f</td></tr>
 <tr class="memitem:a3ad11cee3f573fef4148fad71d2fd90b" id="r_a3ad11cee3f573fef4148fad71d2fd90b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ad11cee3f573fef4148fad71d2fd90b">openAnim</a> = 0.0f</td></tr>
 </table>
@@ -300,6 +305,31 @@ Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa8712cba335d83a71b0cda43bee26905" name="aa8712cba335d83a71b0cda43bee26905"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8712cba335d83a71b0cda43bee26905">&#9670;&#160;</a></span>isUnavailable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool HistoryPicker::isUnavailable </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -462,6 +492,25 @@ Private Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa102002c91cfa0ac80ec83cbd188bf90" name="aa102002c91cfa0ac80ec83cbd188bf90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa102002c91cfa0ac80ec83cbd188bf90">&#9670;&#160;</a></span>setUnavailable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HistoryPicker::setUnavailable </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>shouldBeUnavailable</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Serveur injoignable : la capsule affiche une icône "hors ligne" à la place du nombre, et un clic appelle onUnavailableClick (le header affiche le message). </p>
 
 </div>
 </div>
@@ -646,6 +695,20 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a50834f8827633aa76bac854c7c1d5dfa" name="a50834f8827633aa76bac854c7c1d5dfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50834f8827633aa76bac854c7c1d5dfa">&#9670;&#160;</a></span>onUnavailableClick</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::function&lt;void()&gt; HistoryPicker::onUnavailableClick</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a3ad11cee3f573fef4148fad71d2fd90b" name="a3ad11cee3f573fef4148fad71d2fd90b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3ad11cee3f573fef4148fad71d2fd90b">&#9670;&#160;</a></span>openAnim</h2>
 
@@ -701,6 +764,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">std::function&lt;void (const <a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a>&amp;)&gt; HistoryPicker::pushToPanel</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a242052fae20cf88453444045a55f436a" name="a242052fae20cf88453444045a55f436a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a242052fae20cf88453444045a55f436a">&#9670;&#160;</a></span>unavailable</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool HistoryPicker::unavailable = false</td>
         </tr>
       </table>
   </td>

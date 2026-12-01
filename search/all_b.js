@@ -12,14 +12,14 @@ var searchData=
   ['keydown_9',['keydown',['../classEnv.html#a09d585c7a41f442d892221e94ed7bb06',1,'Env::keydown()'],['../classLfo.html#a003ab6b5af981f81c117dc824ed742fa',1,'Lfo::keydown()'],['../classPitchEnv.html#abd21bf6fc96b3c2aa58298cb780f2560',1,'PitchEnv::keydown()']]],
   ['keyisup_10',['keyIsUp',['../classharmonia_1_1Dx7Voice.html#afb954c80ff1594e197891b8d72edfa76',1,'harmonia::Dx7Voice']]],
   ['keylayout_11',['keyLayout',['../namespaceUiState.html#a3cb9d28c7a88a1dc99c03c9072ea9ff7',1,'UiState']]],
-  ['keypressed_12',['keyPressed',['../classHarmoniaKeyboard.html#a5c95af1e9271a508ab1eb1fe95df9eb9',1,'HarmoniaKeyboard::keyPressed()'],['../classWelcomePage.html#a82924d59b4f3ca0a58c5a5beafe04345',1,'WelcomePage::keyPressed()']]],
+  ['keypressed_12',['keyPressed',['../classHarmoniaKeyboard.html#a5c95af1e9271a508ab1eb1fe95df9eb9',1,'HarmoniaKeyboard::keyPressed()'],['../classMainComponent.html#ab7f3be3c889f116e842e01742874819d',1,'MainComponent::keyPressed()'],['../classWelcomePage.html#a82924d59b4f3ca0a58c5a5beafe04345',1,'WelcomePage::keyPressed()']]],
   ['keys_13',['keys',['../classHarmoniaKeyboard.html#a1f96ef078ca8c46dacf6d487a5e49613',1,'HarmoniaKeyboard']]],
   ['keysfor_14',['keysFor',['../classHarmoniaKeyboard.html#acbda6d2ec8b99567634cef3a88defa7d',1,'HarmoniaKeyboard']]],
   ['keyup_15',['keyup',['../classDx7Note.html#ac443aa9c170b916399e30b54f0f1e1c0',1,'Dx7Note']]],
   ['keyvelocity_16',['keyVelocity',['../classHarmoniaKeyboard.html#a949911433e39af88be1936c78814bcb1',1,'HarmoniaKeyboard']]],
   ['kill_17',['kill',['../classharmonia_1_1Dx7Voice.html#a5e7566bc8fbd8322161353259e85f60c',1,'harmonia::Dx7Voice::kill()'],['../classharmonia_1_1AnalogVoice.html#a881359208fb89eef5a4f94555339e2ab',1,'harmonia::AnalogVoice::kill()']]],
-  ['kind_18',['Kind',['../structApiError.html#a3395681759a0b17abe3979f60e507ea3',1,'ApiError::Kind'],['../classKeyboardChip.html#aa55b8cb467ce0bc780a505fb4e366009',1,'KeyboardChip::Kind'],['../namespaceHarmoniaCharter.html#a4b50e3e01df637f77b78e8ccce774c9b',1,'HarmoniaCharter::Kind'],['../namespaceHarmoniaCharter.html#a4b50e3e01df637f77b78e8ccce774c9b',1,'HarmoniaCharter::Kind']]],
-  ['kind_19',['kind',['../structApiError.html#ae5ae055aec934b5f617185a39c3a5e0b',1,'ApiError::kind'],['../classKeyboardChip.html#a408a52c37f1cdd3e863c5e11a5ad0e24',1,'KeyboardChip::kind'],['../structHarmoniaCharter_1_1Param.html#a33f5f0595f7542176505114d3f19845a',1,'HarmoniaCharter::Param::kind']]],
+  ['kind_18',['Kind',['../structApiError.html#a3395681759a0b17abe3979f60e507ea3',1,'ApiError::Kind'],['../classKeyboardChip.html#aa55b8cb467ce0bc780a505fb4e366009',1,'KeyboardChip::Kind'],['../namespaceHarmoniaCharter.html#a4b50e3e01df637f77b78e8ccce774c9b',1,'HarmoniaCharter::Kind'],['../namespaceHarmoniaCharter.html#a4b50e3e01df637f77b78e8ccce774c9b',1,'HarmoniaCharter::Kind'],['../namespaceTooltips.html#a4ff043bc30e4092ff23fa353bac63bb9',1,'Tooltips::Kind']]],
+  ['kind_19',['kind',['../structApiError.html#ae5ae055aec934b5f617185a39c3a5e0b',1,'ApiError::kind'],['../classKeyboardChip.html#a408a52c37f1cdd3e863c5e11a5ad0e24',1,'KeyboardChip::kind'],['../classTooltipVeil.html#a832f435fc6dfac1effa96c41ddcefe41',1,'TooltipVeil::kind'],['../structHarmoniaCharter_1_1Param.html#a33f5f0595f7542176505114d3f19845a',1,'HarmoniaCharter::Param::kind']]],
   ['knobbg_20',['knobBg',['../structThemePalette.html#abc54168bb38af6f01b991126a1469213',1,'ThemePalette::knobBg'],['../namespaceHarmoniaPalette.html#a7d0506f4dab4d8f8a708964a908c5e6e',1,'HarmoniaPalette::knobBg']]],
   ['knobbghi_21',['knobBgHi',['../namespaceHarmoniaPalette.html#a7d0900a6a6121d55f5175f00a673db80',1,'HarmoniaPalette']]],
   ['knobbgid_22',['knobBgId',['../namespaceAppColourIds.html#aed3da25e0c68432928f2075bb6f5cf2da7b807dedac52d43ca1c486d5b0803bb2',1,'AppColourIds']]],
@@ -29,5 +29,6 @@ var searchData=
   ['knoboutlineid_26',['knobOutlineId',['../namespaceAppColourIds.html#aed3da25e0c68432928f2075bb6f5cf2dab3e8ebf185fc2032bafa43458431d1b9',1,'AppColourIds']]],
   ['knobpointer_27',['knobPointer',['../structThemePalette.html#a94277e9b438aadb217828dcf04bf9356',1,'ThemePalette']]],
   ['knobpointerid_28',['knobPointerId',['../namespaceAppColourIds.html#aed3da25e0c68432928f2075bb6f5cf2da64159b31f6ade69e34105319c88f2f01',1,'AppColourIds']]],
-  ['knobtrack_29',['knobTrack',['../namespaceHarmoniaPalette.html#a75aa6566fb7735ff6a6fd569130645ed',1,'HarmoniaPalette']]]
+  ['knobtrack_29',['knobTrack',['../namespaceHarmoniaPalette.html#a75aa6566fb7735ff6a6fd569130645ed',1,'HarmoniaPalette']]],
+  ['knownprompts_30',['knownPrompts',['../classHeaderComponent.html#abf45f92ef0c5a07cec553080a0601fc7',1,'HeaderComponent']]]
 ];

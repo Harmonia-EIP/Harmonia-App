@@ -21,12 +21,15 @@ var searchData=
   ['invalidcredentials_18',['InvalidCredentials',['../namespaceBackendStrings.html#ab0f21cce01f14f17f2ce07b05f0155b4',1,'BackendStrings::InvalidCredentials'],['../namespaceErrorCodes.html#ad665711c3eb359e2de2e810167d2a42e',1,'ErrorCodes::InvalidCredentials']]],
   ['invalidcurrentpreset_19',['InvalidCurrentPreset',['../namespaceBackendStrings.html#a94e1371cd78f77d579477472f4876f55',1,'BackendStrings']]],
   ['invalidemail_20',['InvalidEmail',['../namespaceBackendStrings.html#a674eed41ade440d28c52564a516ad93a',1,'BackendStrings::InvalidEmail'],['../namespaceErrorCodes.html#a89900d27991d4fb7b498f8f68732c02f',1,'ErrorCodes::InvalidEmail']]],
-  ['invalidinput_21',['InvalidInput',['../namespaceBackendStrings.html#a1cfdaa484450f281b36bfefe8c1ced19',1,'BackendStrings']]],
-  ['invalidpalette_22',['InvalidPalette',['../namespaceBackendStrings.html#af62f9fdd52521ecc4c86bb9f2abb5154',1,'BackendStrings']]],
-  ['invalidserverresponse_23',['InvalidServerResponse',['../namespaceBackendStrings.html#a5b8d7de3a51c45b1dac28c7b7b83b003',1,'BackendStrings']]],
-  ['isactive_24',['isActive',['../structUserProfile.html#a455bca4ab27148750c7c10dc729806dc',1,'UserProfile']]],
-  ['isguest_25',['isGuest',['../structUserSession.html#a5bd5660bcff32a44eff9ccb4061bf08e',1,'UserSession']]],
-  ['islatest_26',['isLatest',['../structAIModelData.html#a981bfacaec8792be525cfc78927d54c8',1,'AIModelData']]],
-  ['items_27',['items',['../classHistoryPanel.html#a1f5cbb218d0f934166d09614d943bb25',1,'HistoryPanel::items'],['../classHistoryPicker.html#a88c0380cdd68b81dd5eae2229f083f75',1,'HistoryPicker::items'],['../classModelPicker.html#a299659ea24a94f728e8e29d1572db42f',1,'ModelPicker::items']]],
-  ['ix_5f_28',['ix_',['../classEnv.html#a6e78b6e741a25ea8920d93dad3fd2420',1,'Env::ix_'],['../classPitchEnv.html#a2a50e977db752cc27a76046b44cc81bf',1,'PitchEnv::ix_']]]
+  ['invalidemailtitle_21',['InvalidEmailTitle',['../namespaceStrings_1_1Signup.html#a48d286a0adbc7315bc0c46aefbc0c168',1,'Strings::Signup']]],
+  ['invalidinput_22',['InvalidInput',['../namespaceBackendStrings.html#a1cfdaa484450f281b36bfefe8c1ced19',1,'BackendStrings']]],
+  ['invalidpalette_23',['InvalidPalette',['../namespaceBackendStrings.html#af62f9fdd52521ecc4c86bb9f2abb5154',1,'BackendStrings']]],
+  ['invalidpasswordtitle_24',['InvalidPasswordTitle',['../namespaceStrings_1_1Signup.html#ade95cd8febf542f4c6bab2b33d8badc2',1,'Strings::Signup']]],
+  ['invalidserverresponse_25',['InvalidServerResponse',['../namespaceBackendStrings.html#a5b8d7de3a51c45b1dac28c7b7b83b003',1,'BackendStrings']]],
+  ['invalidusernametitle_26',['InvalidUsernameTitle',['../namespaceStrings_1_1Signup.html#adfd3537d8b0fe7c056eb6502017666c4',1,'Strings::Signup']]],
+  ['isactive_27',['isActive',['../structUserProfile.html#a455bca4ab27148750c7c10dc729806dc',1,'UserProfile']]],
+  ['isguest_28',['isGuest',['../structUserSession.html#a5bd5660bcff32a44eff9ccb4061bf08e',1,'UserSession']]],
+  ['islatest_29',['isLatest',['../structAIModelData.html#a981bfacaec8792be525cfc78927d54c8',1,'AIModelData']]],
+  ['items_30',['items',['../classHistoryPanel.html#a1f5cbb218d0f934166d09614d943bb25',1,'HistoryPanel::items'],['../classHistoryPicker.html#a88c0380cdd68b81dd5eae2229f083f75',1,'HistoryPicker::items'],['../classModelPicker.html#a299659ea24a94f728e8e29d1572db42f',1,'ModelPicker::items']]],
+  ['ix_5f_31',['ix_',['../classEnv.html#a6e78b6e741a25ea8920d93dad3fd2420',1,'Env::ix_'],['../classPitchEnv.html#a2a50e977db752cc27a76046b44cc81bf',1,'PitchEnv::ix_']]]
 ];

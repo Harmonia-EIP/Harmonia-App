@@ -16,10 +16,11 @@ var searchData=
   ['_7elockablecontrol_13',['~LockableControl',['../classLockableControl.html#a6d7615ea6aa8911baf87984e779f3d87',1,'LockableControl']]],
   ['_7eloginpage_14',['~LoginPage',['../classLoginPage.html#acf5b30835039b07dd9075c7f81402077',1,'LoginPage']]],
   ['_7emaincomponent_15',['~MainComponent',['../classMainComponent.html#afc7d0481eafa95da42e728443102f92e',1,'MainComponent']]],
-  ['_7epicker_16',['~Picker',['../classPaletteSelector_1_1Picker.html#a1d7172213d4b0fb9758d0bc1caf70038',1,'PaletteSelector::Picker']]],
-  ['_7eprofileservice_17',['~ProfileService',['../classProfileService.html#a77c9a9658354ce8f08104ed92a777e89',1,'ProfileService']]],
-  ['_7esignuppage_18',['~SignupPage',['../classSignupPage.html#a98bde77d5c610c0c434451e5aa113e4f',1,'SignupPage']]],
-  ['_7esynthcomponent_19',['~SynthComponent',['../classSynthComponent.html#a4cec9f95fa7ea465e9a59d03a9176a2b',1,'SynthComponent']]],
-  ['_7etuningstate_20',['~TuningState',['../classTuningState.html#a6a7eca818882ed4d29a6acfce581d90d',1,'TuningState']]],
-  ['_7ewelcomepage_21',['~WelcomePage',['../classWelcomePage.html#a7a336327432db29913ae5ed4eb61075b',1,'WelcomePage']]]
+  ['_7emodelpicker_16',['~ModelPicker',['../classModelPicker.html#a123a9868782d7e7256c31d764dce13ec',1,'ModelPicker']]],
+  ['_7epicker_17',['~Picker',['../classPaletteSelector_1_1Picker.html#a1d7172213d4b0fb9758d0bc1caf70038',1,'PaletteSelector::Picker']]],
+  ['_7eprofileservice_18',['~ProfileService',['../classProfileService.html#a77c9a9658354ce8f08104ed92a777e89',1,'ProfileService']]],
+  ['_7esignuppage_19',['~SignupPage',['../classSignupPage.html#a98bde77d5c610c0c434451e5aa113e4f',1,'SignupPage']]],
+  ['_7esynthcomponent_20',['~SynthComponent',['../classSynthComponent.html#a4cec9f95fa7ea465e9a59d03a9176a2b',1,'SynthComponent']]],
+  ['_7etuningstate_21',['~TuningState',['../classTuningState.html#a6a7eca818882ed4d29a6acfce581d90d',1,'TuningState']]],
+  ['_7ewelcomepage_22',['~WelcomePage',['../classWelcomePage.html#a7a336327432db29913ae5ed4eb61075b',1,'WelcomePage']]]
 ];

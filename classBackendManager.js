@@ -20,7 +20,7 @@ var classBackendManager =
     [ "resetPaletteSyncState", "classBackendManager.html#ab1d9fc37565b10858d52bac65fda2f54", null ],
     [ "saveSession", "classBackendManager.html#aa1b7b42c72d7e0293566eea70d004b0e", null ],
     [ "signupUser", "classBackendManager.html#a3fa4aa3de9a580bcdfa5d37816bbdec4", null ],
-    [ "syncProfileParamsInBackground", "classBackendManager.html#a7c146df936ee487d6f7d731f1c2c70a6", null ],
+    [ "syncProfileParamsInBackground", "classBackendManager.html#ac65fb8b43eaa477042d88e40d9e371e5", null ],
     [ "touchHistoryEntry", "classBackendManager.html#a2a9b0e7ec685af2539b7541c8701c5ad", null ],
     [ "updatePalette", "classBackendManager.html#a46f9b491d0d3adc079a3d75192fb2bfb", null ],
     [ "updatePaletteAsync", "classBackendManager.html#aaa1882520bf0d605dabfd018742ac11c", null ],

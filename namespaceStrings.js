@@ -18,10 +18,33 @@ var namespaceStrings =
       [ "NetworkErrorAdvice", "namespaceStrings_1_1Errors.html#adf3c9e3bb81d98e2e863588c7d64a476", null ],
       [ "NoUserConnected", "namespaceStrings_1_1Errors.html#ab0129bf31f8264b04ebdc61ddc995aa6", null ],
       [ "PleaseTryAgainLater", "namespaceStrings_1_1Errors.html#a30bd8d1bd13483cb7f7b7820236a377c", null ],
+      [ "PromptTooLong", "namespaceStrings_1_1Errors.html#a149df8f1e1d968995fbfcdd7e720125a", null ],
+      [ "PromptTooShort", "namespaceStrings_1_1Errors.html#ae6111a2276780dbfa54046e3c1d6a511", null ],
+      [ "PromptTooShortAdvice", "namespaceStrings_1_1Errors.html#a4568b3d3c1a8fe94a09c26583bd4d9ca", null ],
       [ "SessionExpired", "namespaceStrings_1_1Errors.html#ab0f12251e9e15b8154bdb9809feb3817", null ],
+      [ "SessionExpiredAdvice", "namespaceStrings_1_1Errors.html#a738e6a4d5aaa8653c86ce8e74a2f9c6c", null ],
       [ "ThemeUpdateFailed", "namespaceStrings_1_1Errors.html#a739a922113d6083a9862814f6e8f4c28", null ],
       [ "UnknownError", "namespaceStrings_1_1Errors.html#ac4894cade2db4978029094f2b7a36ccb", null ],
       [ "UnreadableAIResponse", "namespaceStrings_1_1Errors.html#ad642bc9bfc2212b2729cf6e01e3e0132", null ]
+    ] ],
+    [ "History", "namespaceStrings_1_1History.html", [
+      [ "DefaultTip", "namespaceStrings_1_1History.html#a2b6076165a9ed25bd65220ca75f8de91", null ],
+      [ "EmptyTip", "namespaceStrings_1_1History.html#a90c98badfe1438794d2a83a2135c86a7", null ],
+      [ "GuestTip", "namespaceStrings_1_1History.html#a152146da039a91837ca1adced7e377d1", null ],
+      [ "OfflineAdvice", "namespaceStrings_1_1History.html#a728539872115342dcef9d94bbde62646", null ],
+      [ "OfflineTip", "namespaceStrings_1_1History.html#a3c527ece55d47da299709c5e243c6ad7", null ],
+      [ "OfflineTitle", "namespaceStrings_1_1History.html#a34730119d7ac654d1015327f1f67ef1c", null ]
+    ] ],
+    [ "Signup", "namespaceStrings_1_1Signup.html", [
+      [ "EmailRule", "namespaceStrings_1_1Signup.html#a6aa41edb022c04b9d89988fa5df87609", null ],
+      [ "InvalidEmailTitle", "namespaceStrings_1_1Signup.html#a48d286a0adbc7315bc0c46aefbc0c168", null ],
+      [ "InvalidPasswordTitle", "namespaceStrings_1_1Signup.html#ade95cd8febf542f4c6bab2b33d8badc2", null ],
+      [ "InvalidUsernameTitle", "namespaceStrings_1_1Signup.html#adfd3537d8b0fe7c056eb6502017666c4", null ],
+      [ "NameTooLong", "namespaceStrings_1_1Signup.html#a0dc7c5f3fa116cbb11b0951f9f814777", null ],
+      [ "NameTooLongTitle", "namespaceStrings_1_1Signup.html#a4e11f3062c07d393aa1b04f6e7ec65b9", null ],
+      [ "PasswordRule", "namespaceStrings_1_1Signup.html#af13af7b4bfd5cae31dfe7279ec4962c8", null ],
+      [ "PasswordTooLong", "namespaceStrings_1_1Signup.html#aa4432b900b289f1a786e65ceb78f6ffa", null ],
+      [ "UsernameRule", "namespaceStrings_1_1Signup.html#a21541c77b98a59cfbbc0d79a43a4dc01", null ]
     ] ],
     [ "Success", "namespaceStrings_1_1Success.html", [
       [ "AccountCreated", "namespaceStrings_1_1Success.html#aec55199cd1107ca00bd3b2d4835e7037", null ],
@@ -37,6 +60,7 @@ var namespaceStrings =
       [ "Subtitle", "namespaceStrings_1_1Titles.html#a62133f45f4433c7db29411f2b28b3344", null ]
     ] ],
     [ "Labels", "namespaceStrings_1_1Labels.html", [
+      [ "Dx7Explanation", "namespaceStrings_1_1Labels.html#a1bf9644d2a677a342968e35304e0beef", null ],
       [ "Filter", "namespaceStrings_1_1Labels.html#a63eb8e427dad0960646b1a357be709b2", null ],
       [ "GeneratingPreset", "namespaceStrings_1_1Labels.html#a1fc08bf6e82405f90f62cc72d602bbd0", null ],
       [ "GuestMode", "namespaceStrings_1_1Labels.html#a50553d7cccce8f2cab6aeabeb99a3020", null ],
@@ -50,6 +74,7 @@ var namespaceStrings =
       [ "FirstName", "namespaceStrings_1_1Placeholders.html#a34558c41c65e8bb46affce51ff274ebf", null ],
       [ "identifier", "namespaceStrings_1_1Placeholders.html#a3a633e92f89a1c63e09e5131cef2d2bf", null ],
       [ "LastName", "namespaceStrings_1_1Placeholders.html#aa06b732789d24055187f3d199858a7ec", null ],
+      [ "NewPassword", "namespaceStrings_1_1Placeholders.html#a76c79e54c8c65f2b39589683ae33f1fb", null ],
       [ "Password", "namespaceStrings_1_1Placeholders.html#a78685f8486cd09c7c8fa653348c07059", null ],
       [ "PasswordChar", "namespaceStrings_1_1Placeholders.html#a87b805d3aaa27a6c81ef95b61673e7bb", null ],
       [ "Prompt", "namespaceStrings_1_1Placeholders.html#aff04d4054aca28ecc2c4684579efe8b4", null ],
@@ -60,6 +85,7 @@ var namespaceStrings =
       [ "Back", "namespaceStrings_1_1Buttons.html#a3885bc8f0f6aa19b9d4e39eb60825f7a", null ],
       [ "Clear", "namespaceStrings_1_1Buttons.html#a36372bd54ed571536ef6c5f4206ecc2b", null ],
       [ "CreateAccount", "namespaceStrings_1_1Buttons.html#a538693f8ff52ae7dd0d20964b8a946e2", null ],
+      [ "CreatingAccount", "namespaceStrings_1_1Buttons.html#ab02855d5b9ea31e3fdb96c59f76a2890", null ],
       [ "Export", "namespaceStrings_1_1Buttons.html#a3e2764f98724ef643a26506b10abf4e8", null ],
       [ "Generate", "namespaceStrings_1_1Buttons.html#a09c67e034b5fd42fda5f9b27503958c9", null ],
       [ "GuestMode", "namespaceStrings_1_1Buttons.html#a3f2b498969fb1cd707bf81fc69388d7a", null ],
@@ -69,6 +95,7 @@ var namespaceStrings =
       [ "Refine", "namespaceStrings_1_1Buttons.html#aa9235c360dd771d977f6811679315eb3", null ],
       [ "ResetMissingParams", "namespaceStrings_1_1Buttons.html#a632005a1710f25370383d2cc41d7e347", null ],
       [ "SignIn", "namespaceStrings_1_1Buttons.html#a3825148a29dbe84f25a3bea0d98bd405", null ],
+      [ "SigningIn", "namespaceStrings_1_1Buttons.html#a19b24e4e7e914d1052d21e28f74ae1bb", null ],
       [ "SignUp", "namespaceStrings_1_1Buttons.html#ac8738ac8efba46b17ce72cc80712d29e", null ],
       [ "Theme", "namespaceStrings_1_1Buttons.html#ab83eb8e33da314f55eac7eeee6842af8", null ]
     ] ],

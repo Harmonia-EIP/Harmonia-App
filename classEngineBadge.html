@@ -98,9 +98,11 @@ Inheritance diagram for EngineBadge:</div>
 <div class="dyncontent">
 <div class="center"><img src="classEngineBadge__inherit__graph.png" border="0" usemap="#aEngineBadge_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="aEngineBadge_inherit__map" id="aEngineBadge_inherit__map">
-<area shape="rect" title=" " alt="" coords="18,81,124,109"/>
+<area shape="rect" title=" " alt="" coords="96,81,203,109"/>
 <area shape="rect" title=" " alt="" coords="5,5,137,33"/>
-<area shape="poly" title=" " alt="" coords="73,47,74,81,68,80,69,51"/>
+<area shape="poly" title=" " alt="" coords="97,41,138,80,133,81,95,46"/>
+<area shape="rect" title=" " alt="" coords="161,5,298,33"/>
+<area shape="poly" title=" " alt="" coords="207,43,165,83,162,78,202,45"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <div class="dynheader">
@@ -108,20 +110,26 @@ Collaboration diagram for EngineBadge:</div>
 <div class="dyncontent">
 <div class="center"><img src="classEngineBadge__coll__graph.png" border="0" usemap="#aEngineBadge_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aEngineBadge_coll__map" id="aEngineBadge_coll__map">
-<area shape="rect" title=" " alt="" coords="18,81,124,109"/>
+<area shape="rect" title=" " alt="" coords="96,81,203,109"/>
 <area shape="rect" title=" " alt="" coords="5,5,137,33"/>
-<area shape="poly" title=" " alt="" coords="73,47,74,81,68,80,69,51"/>
+<area shape="poly" title=" " alt="" coords="97,41,138,80,133,81,95,46"/>
+<area shape="rect" title=" " alt="" coords="161,5,298,33"/>
+<area shape="poly" title=" " alt="" coords="207,43,165,83,162,78,202,45"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a38d71562df8f2e07807c75094bd70e42" id="r_a38d71562df8f2e07807c75094bd70e42"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38d71562df8f2e07807c75094bd70e42">EngineBadge</a> ()</td></tr>
+<tr class="memitem:a957493ef10897f28ff33fe31c4344cf4" id="r_a957493ef10897f28ff33fe31c4344cf4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a957493ef10897f28ff33fe31c4344cf4">setExplanation</a> (const juce::String &amp;newText)</td></tr>
+<tr class="memdesc:a957493ef10897f28ff33fe31c4344cf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explication affichée au survol (ex.  <br /></td></tr>
+<tr class="memitem:a0b9a33eca903bff3fa07c1dd257ef598" id="r_a0b9a33eca903bff3fa07c1dd257ef598"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b9a33eca903bff3fa07c1dd257ef598">getTooltip</a> () override</td></tr>
 <tr class="memitem:afb6f6859d4181a4a18ed26867ac426d6" id="r_afb6f6859d4181a4a18ed26867ac426d6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb6f6859d4181a4a18ed26867ac426d6">setText</a> (const juce::String &amp;newText)</td></tr>
 <tr class="memitem:a8d67e6e6ae590c6fd9bab5599b7c12de" id="r_a8d67e6e6ae590c6fd9bab5599b7c12de"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d67e6e6ae590c6fd9bab5599b7c12de">paint</a> (juce::Graphics &amp;g) override</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
+<tr class="memitem:a8d411041e33f254e69b9444a181d513d" id="r_a8d411041e33f254e69b9444a181d513d"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d411041e33f254e69b9444a181d513d">explanation</a></td></tr>
 <tr class="memitem:afbeb8dc86de8c8f16a2c184ae2a42713" id="r_afbeb8dc86de8c8f16a2c184ae2a42713"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbeb8dc86de8c8f16a2c184ae2a42713">text</a></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -151,6 +159,31 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a0b9a33eca903bff3fa07c1dd257ef598" name="a0b9a33eca903bff3fa07c1dd257ef598"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b9a33eca903bff3fa07c1dd257ef598">&#9670;&#160;</a></span>getTooltip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">juce::String EngineBadge::getTooltip </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a8d67e6e6ae590c6fd9bab5599b7c12de" name="a8d67e6e6ae590c6fd9bab5599b7c12de"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8d67e6e6ae590c6fd9bab5599b7c12de">&#9670;&#160;</a></span>paint()</h2>
 
@@ -173,6 +206,34 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a957493ef10897f28ff33fe31c4344cf4" name="a957493ef10897f28ff33fe31c4344cf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a957493ef10897f28ff33fe31c4344cf4">&#9670;&#160;</a></span>setExplanation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void EngineBadge::setExplanation </td>
+          <td>(</td>
+          <td class="paramtype">const juce::String &amp;</td>          <td class="paramname"><span class="paramname"><em>newText</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Explication affichée au survol (ex. </p>
+<p>"ce son vient d'un DX7..."). </p>
 
 </div>
 </div>
@@ -202,6 +263,28 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a8d411041e33f254e69b9444a181d513d" name="a8d411041e33f254e69b9444a181d513d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d411041e33f254e69b9444a181d513d">&#9670;&#160;</a></span>explanation</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">juce::String EngineBadge::explanation</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="afbeb8dc86de8c8f16a2c184ae2a42713" name="afbeb8dc86de8c8f16a2c184ae2a42713"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afbeb8dc86de8c8f16a2c184ae2a42713">&#9670;&#160;</a></span>text</h2>
 

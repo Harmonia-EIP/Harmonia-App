@@ -1,11 +1,7 @@
 <map id="ModelPicker" name="ModelPicker">
-<area shape="rect" id="Node000001" title=" " alt="" coords="206,183,306,211"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,82,137,110"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,115,234,181,229,184,108,120"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="161,82,352,110"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="258,124,259,184,254,181,254,127"/>
-<area shape="rect" id="Node000004" href="$classModelMenuLookAndFeel.html" title=" " alt="" coords="376,82,556,110"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="427,117,285,185,283,180,422,117"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="384,5,547,33"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="467,46,468,84,463,81,464,50"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="113,81,213,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,137,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,40,149,80,144,81,98,45"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="161,5,352,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="230,42,181,83,178,78,225,44"/>
 </map>

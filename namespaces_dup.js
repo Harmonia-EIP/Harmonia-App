@@ -1,5 +1,10 @@
 var namespaces_dup =
 [
+    [ "AiConfig", "namespaceAiConfig.html", [
+      [ "isPromptLongEnough", "namespaceAiConfig.html#aab02d2549587c715e0a04a373d61f870", null ],
+      [ "maxPromptLength", "namespaceAiConfig.html#acba8f4262c1d6307017be318e2135e46", null ],
+      [ "minPromptLength", "namespaceAiConfig.html#a2822319aac6c45ba41ba40365d025c86", null ]
+    ] ],
     [ "AppColourIds", "namespaceAppColourIds.html", null ],
     [ "AppConfig", "namespaceAppConfig.html", "namespaceAppConfig" ],
     [ "AppPaths", "namespaceAppPaths.html", [
@@ -21,9 +26,12 @@ var namespaces_dup =
     [ "BackendStrings", "namespaceBackendStrings.html", [
       [ "forErrorCode", "namespaceBackendStrings.html#a80e9120d77057a9ec95a2b5a9d81ed9b", null ],
       [ "passwordTooShort", "namespaceBackendStrings.html#a50369e26a08547947c0cb9f442ebc599", null ],
+      [ "promptTooLong", "namespaceBackendStrings.html#a437ce1d14b05fbfc09ac8908bfc473d6", null ],
       [ "AiBadResponse", "namespaceBackendStrings.html#a0a9fe69a7316a55447b28977e578c852", null ],
+      [ "AiModelNotResponding", "namespaceBackendStrings.html#aad0f3e323e099db6a1a0164e8dcc5ab1", null ],
       [ "AiNotConfigured", "namespaceBackendStrings.html#a853785dbc287dfd2e1f5558f93d8194a", null ],
       [ "AiUnavailable", "namespaceBackendStrings.html#ac3277f44852990153243371b9da5f93b", null ],
+      [ "AiUnreachable", "namespaceBackendStrings.html#a46f13d29d44afaadde1c2c4f40f24322", null ],
       [ "EmptyPrompt", "namespaceBackendStrings.html#a3602a3a4d95b0447df19d23834831e84", null ],
       [ "InvalidCredentials", "namespaceBackendStrings.html#ab0f21cce01f14f17f2ce07b05f0155b4", null ],
       [ "InvalidCurrentPreset", "namespaceBackendStrings.html#a94e1371cd78f77d579477472f4876f55", null ],
@@ -36,8 +44,10 @@ var namespaces_dup =
       [ "NoPermission", "namespaceBackendStrings.html#aba7bfb209ab2a2a9ee655fb059b2f6b6", null ],
       [ "NotAllowed", "namespaceBackendStrings.html#aa8e268df4a0c1e7e2cf1daf8468bce64", null ],
       [ "ProfileNotFound", "namespaceBackendStrings.html#a9ccb7d7180a76f8746442cba7fd4a76d", null ],
+      [ "RateLimited", "namespaceBackendStrings.html#aaae33aa3efd880aec89f259fee3f9c18", null ],
       [ "ServerError", "namespaceBackendStrings.html#a80b9db651c56ec11fb481ae02e2e8d3f", null ],
       [ "SessionExpired", "namespaceBackendStrings.html#aa804365d1477eb0eca184c97a930b083", null ],
+      [ "Timeout", "namespaceBackendStrings.html#a345d33ab84b70856144c7724ce3fba46", null ],
       [ "UserAlreadyExists", "namespaceBackendStrings.html#ac2549ae340e848ebec807401cacfd1a6", null ],
       [ "UserNotFound", "namespaceBackendStrings.html#ac763fc339fa4ad4d358bcfb90eec3fc0", null ]
     ] ],
@@ -55,6 +65,7 @@ var namespaces_dup =
       [ "MissingParam", "namespaceErrorCodes.html#aa41397c7f4d9820dd6f40a5c768663c6", null ],
       [ "NoPermission", "namespaceErrorCodes.html#ae5eed8d8c72605dfd23bec111c0c4b99", null ],
       [ "ProfileNotFound", "namespaceErrorCodes.html#a29cec0de3eb63e1451919fe4ef4873ab", null ],
+      [ "RateLimited", "namespaceErrorCodes.html#afd5256a426706e74050af326dd37a84a", null ],
       [ "TokenExpired", "namespaceErrorCodes.html#aee57943b28995735b436e239764cd9f3", null ],
       [ "TokenInvalid", "namespaceErrorCodes.html#acee2b3681369e4baac7fe61a316ddc1e", null ],
       [ "TokenMissing", "namespaceErrorCodes.html#a2068615be746be6269fd787fd49d6856", null ],
@@ -163,7 +174,22 @@ var namespaces_dup =
       [ "toFileJson", "namespaceSessionMapper.html#afb6595013ce430feb94fb28fe4b626f7", null ],
       [ "sessionLifetimeHours", "namespaceSessionMapper.html#ae7dbf1b5b6198e037ea0a291f3163ced", null ]
     ] ],
+    [ "SignupRules", "namespaceSignupRules.html", "namespaceSignupRules" ],
     [ "Strings", "namespaceStrings.html", "namespaceStrings" ],
+    [ "Tooltips", "namespaceTooltips.html", [
+      [ "Kind", "namespaceTooltips.html#a4ff043bc30e4092ff23fa353bac63bb9", [
+        [ "Audio", "namespaceTooltips.html#a4ff043bc30e4092ff23fa353bac63bb9ab22f0418e8ac915eb66f829d262d14a2", null ],
+        [ "Interface", "namespaceTooltips.html#a4ff043bc30e4092ff23fa353bac63bb9a3c1aac82863ed9e5a9aca8ce687f711d", null ]
+      ] ],
+      [ "Level", "namespaceTooltips.html#a12b256969aab3e79374d6b93d9ce6319", [
+        [ "All", "namespaceTooltips.html#a12b256969aab3e79374d6b93d9ce6319ab1c94ca2fbc3e78fc30069c8d0f01680", null ],
+        [ "AudioOnly", "namespaceTooltips.html#a12b256969aab3e79374d6b93d9ce6319ab9d4248c090a6c8049241b68c6dd205f", null ],
+        [ "None", "namespaceTooltips.html#a12b256969aab3e79374d6b93d9ce6319a6adf97f83acf6453d4a6a4b1070f3754", null ]
+      ] ],
+      [ "filter", "namespaceTooltips.html#a6225cd5db25402e76dfa4b8878ed250a", null ],
+      [ "shows", "namespaceTooltips.html#ab2b6131912379c4e7e7596aa83cebc8e", null ],
+      [ "level", "namespaceTooltips.html#a3399e380adfc1b8c6286719de26a0cd0", null ]
+    ] ],
     [ "Tunings", "namespaceTunings.html", "namespaceTunings" ],
     [ "UiState", "namespaceUiState.html", [
       [ "customColour", "namespaceUiState.html#a8b2feb0067f6460be97ea49400cb1df4", null ],

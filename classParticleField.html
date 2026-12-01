@@ -129,8 +129,14 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a5a35a8a73afd56a28f46f4017395d369" id="r_a5a35a8a73afd56a28f46f4017395d369"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a35a8a73afd56a28f46f4017395d369">ParticleField</a> ()</td></tr>
+<tr class="memitem:af4aa99c5c2b11136622d43c353f8ecb9" id="r_af4aa99c5c2b11136622d43c353f8ecb9"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4aa99c5c2b11136622d43c353f8ecb9">getNumBursts</a> () const noexcept</td></tr>
 <tr class="memitem:aaa6c65ceda1f2514a2b14a2ae97c6ddb" id="r_aaa6c65ceda1f2514a2b14a2ae97c6ddb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa6c65ceda1f2514a2b14a2ae97c6ddb">emitBurst</a> (juce::Point&lt; float &gt; origin, int count=5, juce::Colour col=<a class="el" href="namespaceHarmoniaPalette.html#a0c04aca4dcf228ab423bd1fc8a2df4ae">HarmoniaPalette::accent</a>)</td></tr>
 <tr class="memitem:a4a8fc1cad1db79df248caaefb60860d8" id="r_a4a8fc1cad1db79df248caaefb60860d8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a8fc1cad1db79df248caaefb60860d8">paint</a> (juce::Graphics &amp;g) override</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:ac4661c691be1f86b66e57149102990f2" id="r_ac4661c691be1f86b66e57149102990f2"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac4661c691be1f86b66e57149102990f2">maxBursts</a> = 400</td></tr>
+<tr class="memdesc:ac4661c691be1f86b66e57149102990f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plafond de particules vivantes : même en agitant tous les knobs très vite, la mémoire et le temps de dessin restent bornés (les plus anciennes laissent la place).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -204,6 +210,31 @@ Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af4aa99c5c2b11136622d43c353f8ecb9" name="af4aa99c5c2b11136622d43c353f8ecb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4aa99c5c2b11136622d43c353f8ecb9">&#9670;&#160;</a></span>getNumBursts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t ParticleField::getNumBursts </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -302,6 +333,30 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac4661c691be1f86b66e57149102990f2" name="ac4661c691be1f86b66e57149102990f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4661c691be1f86b66e57149102990f2">&#9670;&#160;</a></span>maxBursts</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t ParticleField::maxBursts = 400</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Plafond de particules vivantes : même en agitant tous les knobs très vite, la mémoire et le temps de dessin restent bornés (les plus anciennes laissent la place). </p>
 
 </div>
 </div>

@@ -1,20 +1,22 @@
 <map id="SignupPage" name="SignupPage">
-<area shape="rect" id="Node000001" title="Authentication page — create a new Harmonia account." alt="" coords="314,207,410,234"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,137,134"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,136,325,204,321,208,123,142"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="161,106,256,134"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="242,140,344,206,338,206,240,145"/>
-<area shape="rect" id="Node000004" href="$classAppLookAndFeel.html" title=" " alt="" coords="469,106,598,134"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="500,141,386,209,384,204,495,142"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="288,5,451,33"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="405,39,514,105,509,106,404,44"/>
-<area shape="rect" id="Node000007" href="$classAuthPageLookAndFeel.html" title="Shared LookAndFeel for LoginPage and SignupPage (buttons + text fields)." alt="" coords="279,106,444,134"/>
-<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="369,46,365,107,360,104,366,50"/>
-<area shape="rect" id="Node000006" href="$structThemePalette.html" title=" " alt="" coords="478,5,589,33"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="535,47,536,107,531,104,532,51"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="364,148,364,208,359,205,360,151"/>
-<area shape="rect" id="Node000008" href="$classBackendManager.html" title=" " alt="" coords="623,106,756,134"/>
-<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="664,143,631,167,595,185,547,200,498,210,410,220,410,215,497,205,546,195,593,180,629,162,659,144"/>
-<area shape="rect" id="Node000009" href="$classHttpClient.html" title="Sans état modifiable : copiable, utilisable depuis n&#39;importe quel thread." alt="" coords="646,5,733,33"/>
-<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="691,47,692,107,687,104,688,51"/>
+<area shape="rect" id="Node000001" title="Authentication page — create a new Harmonia account." alt="" coords="673,107,769,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="357,5,488,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="503,23,576,37,650,62,682,82,709,107,703,106,679,87,648,67,575,42,504,29"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="375,57,470,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="484,69,564,74,650,89,693,106,688,106,648,94,563,80,485,74"/>
+<area shape="rect" id="Node000004" href="$classAppLookAndFeel.html" title=" " alt="" coords="358,163,487,190"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="502,171,574,164,648,150,690,136,696,134,650,155,575,170,503,177"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="40,109,203,137"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="218,138,360,164,355,166,219,143"/>
+<area shape="rect" id="Node000007" href="$classAuthPageLookAndFeel.html" title="Shared LookAndFeel for LoginPage and SignupPage (buttons + text fields)." alt="" coords="340,109,505,137"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="218,121,341,122,337,125,219,126"/>
+<area shape="rect" id="Node000006" href="$structThemePalette.html" title=" " alt="" coords="66,175,177,202"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="192,187,316,184,360,183,354,184,316,189,193,192"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="520,120,675,120,670,122,521,125"/>
+<area shape="rect" id="Node000008" href="$classBackendManager.html" title="Toujours créé par std::make_shared (voir HarmoniaAudioProcessor) : un thread de fond garde une copie ..." alt="" coords="356,235,489,262"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="504,242,576,228,613,216,648,199,667,185,685,167,709,136,714,133,689,170,671,189,650,204,615,221,578,233,505,247"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="5,226,238,271"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="253,246,358,248,353,249,253,251"/>
+<area shape="rect" id="Node000010" href="$classHttpClient.html" title="Sans état modifiable : copiable, utilisable depuis n&#39;importe quel thread." alt="" coords="78,295,165,322"/>
+<area shape="poly" id="edge10_Node000008_Node000010" title=" " alt="" coords="180,299,315,276,373,263,378,262,316,281,181,304"/>
 </map>

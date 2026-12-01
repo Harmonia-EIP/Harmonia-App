@@ -1,0 +1,29 @@
+<map id="src/tools/PatchUndo.h" name="src/tools/PatchUndo.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="156,5,317,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,157,190,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="227,31,128,147,124,143,223,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="214,165,277,193"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="239,31,246,150,241,149,235,35"/>
+<area shape="rect" id="Node000004" href="$HarmoniaParameters_8h.html" title="Point d&#39;entree unique des parametres Harmonia (46 analogiques + 145 DX7 + engine)." alt="" coords="273,81,535,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="266,31,363,74,358,75,266,36"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="353,111,195,155,193,150,357,107"/>
+<area shape="poly" id="edge9_Node000004_Node000003" title=" " alt="" coords="381,108,286,160,283,155,376,110"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="780,249,836,277"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="536,104,619,123,661,137,700,154,728,172,753,193,792,238,787,236,749,197,724,176,698,159,659,142,618,128,536,110"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="300,165,367,193"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="395,108,356,156,353,152,391,111"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="373,249,435,277"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="406,107,407,235,402,233,402,111"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="442,165,518,193"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="417,107,460,154,455,153,416,112"/>
+<area shape="rect" id="Node000009" href="$HarmoniaCharter_8h.html" title=" " alt="" coords="543,165,687,193"/>
+<area shape="poly" id="edge10_Node000004_Node000009" title=" " alt="" coords="438,107,569,159,564,159,438,112"/>
+<area shape="poly" id="edge12_Node000009_Node000005" title=" " alt="" coords="646,191,769,244,764,244,645,196"/>
+<area shape="poly" id="edge13_Node000009_Node000007" title=" " alt="" coords="584,193,451,247,449,242,578,194"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="673,249,757,277"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="632,191,690,240,685,239,630,196"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="459,249,528,277"/>
+<area shape="poly" id="edge14_Node000009_Node000011" title=" " alt="" coords="598,193,526,243,524,238,593,194"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="552,249,648,277"/>
+<area shape="poly" id="edge15_Node000009_Node000012" title=" " alt="" coords="615,192,607,236,603,232,610,195"/>
+</map>

@@ -138,17 +138,20 @@ This graph shows which files directly or indirectly include this file:</div>
 Namespaces</h2></td></tr>
 <tr class="memitem:harmonia" id="r_harmonia"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceharmonia.html">harmonia</a></td></tr>
 <tr class="memitem:harmonia_3A_3Aoutput" id="r_harmonia_3A_3Aoutput"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceharmonia_1_1output.html">harmonia::output</a></td></tr>
-<tr class="memdesc:namespaceharmonia_1_1output"><td class="mdescLeft">&#160;</td><td class="mdescRight">Étage de sortie du plugin (C++ pur, sans JUCE) : volume puis limiteur doux. <br /></td></tr>
+<tr class="memdesc:namespaceharmonia_1_1output"><td class="mdescLeft">&#160;</td><td class="mdescRight">Étage de sortie du plugin (C++ pur, sans JUCE) : marge, volume, puis limiteur doux. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a5a5370ce57393755b6a0a4f371a23f9a" id="r_a5a5370ce57393755b6a0a4f371a23f9a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceharmonia_1_1output.html#a5a5370ce57393755b6a0a4f371a23f9a">harmonia::output::dbToGain</a> (float db) noexcept</td></tr>
+<tr class="memitem:a84cfd0f9bd01549e2dcbc0d68eeccdf4" id="r_a84cfd0f9bd01549e2dcbc0d68eeccdf4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceharmonia_1_1output.html#a84cfd0f9bd01549e2dcbc0d68eeccdf4">harmonia::output::sanitize</a> (float x) noexcept</td></tr>
+<tr class="memdesc:a84cfd0f9bd01549e2dcbc0d68eeccdf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">NaN / infini -&gt; silence.  <br /></td></tr>
 <tr class="memitem:a66dba2f7eecbf30dd50dbbc4e751bd78" id="r_a66dba2f7eecbf30dd50dbbc4e751bd78"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceharmonia_1_1output.html#a66dba2f7eecbf30dd50dbbc4e751bd78">harmonia::output::softLimit</a> (float x) noexcept</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:ab20481adfaffd3a7e1f33a7e4e6456e1" id="r_ab20481adfaffd3a7e1f33a7e4e6456e1"><td class="memItemLeft" align="right" valign="top">constexpr float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceharmonia_1_1output.html#ab20481adfaffd3a7e1f33a7e4e6456e1">harmonia::output::limiterThreshold</a> = 0.891f</td></tr>
 <tr class="memitem:afc3b503dc414a651eed9eff2dea2c182" id="r_afc3b503dc414a651eed9eff2dea2c182"><td class="memItemLeft" align="right" valign="top">constexpr float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceharmonia_1_1output.html#afc3b503dc414a651eed9eff2dea2c182">harmonia::output::silenceDb</a> = -60.0f</td></tr>
+<tr class="memitem:ab06b7a3b8a91896a79c872a8032aa32f" id="r_ab06b7a3b8a91896a79c872a8032aa32f"><td class="memItemLeft" align="right" valign="top">constexpr float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceharmonia_1_1output.html#ab06b7a3b8a91896a79c872a8032aa32f">harmonia::output::engineHeadroomDb</a> = -12.0f</td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

@@ -19,7 +19,6 @@ var hierarchy =
     [ "AuthService", "classAuthService.html", null ],
     [ "BackendAuthManager", "classBackendAuthManager.html", null ],
     [ "BackendLogger", "classBackendLogger.html", null ],
-    [ "BackendManager", "classBackendManager.html", null ],
     [ "ParticleField::Burst", "structParticleField_1_1Burst.html", null ],
     [ "juce::Button", null, [
       [ "ActionButton", "classActionButton.html", null ],
@@ -62,6 +61,7 @@ var hierarchy =
       [ "SectionPanel", "classSectionPanel.html", null ],
       [ "SignupPage", "classSignupPage.html", null ],
       [ "SynthComponent", "classSynthComponent.html", null ],
+      [ "TooltipVeil", "classTooltipVeil.html", null ],
       [ "WelcomePage", "classWelcomePage.html", null ]
     ] ],
     [ "juce::ComponentListener", null, [
@@ -71,6 +71,9 @@ var hierarchy =
     [ "Dx7Note", "classDx7Note.html", null ],
     [ "harmonia::Dx7Voice", "classharmonia_1_1Dx7Voice.html", null ],
     [ "harmonia::Effects", "classharmonia_1_1Effects.html", null ],
+    [ "std::enable_shared_from_this", null, [
+      [ "BackendManager", "classBackendManager.html", null ]
+    ] ],
     [ "Env", "classEnv.html", null ],
     [ "harmonia::AnalogVoice::Envelope", "structharmonia_1_1AnalogVoice_1_1Envelope.html", null ],
     [ "Exp2", "classExp2.html", null ],
@@ -117,8 +120,10 @@ var hierarchy =
     [ "Module", "classModule.html", null ],
     [ "PaletteState", "structPaletteState.html", null ],
     [ "HarmoniaCharter::Param", "structHarmoniaCharter_1_1Param.html", null ],
+    [ "PatchUndo", "classPatchUndo.html", null ],
     [ "PitchEnv", "classPitchEnv.html", null ],
     [ "Porta", "structPorta.html", null ],
+    [ "SignupRules::Problem", "structSignupRules_1_1Problem.html", null ],
     [ "ProfileResult", "structProfileResult.html", null ],
     [ "ProfileService", "classProfileService.html", null ],
     [ "ProfileSnapshot", "structProfileSnapshot.html", null ],
@@ -153,6 +158,7 @@ var hierarchy =
       [ "LfoVisualizer", "classLfoVisualizer.html", null ],
       [ "LoginPage", "classLoginPage.html", null ],
       [ "LogoButton", "classLogoButton.html", null ],
+      [ "MainComponent", "classMainComponent.html", null ],
       [ "OscilloscopeComponent", "classOscilloscopeComponent.html", null ],
       [ "ParticleField", "classParticleField.html", null ],
       [ "RandomizeButton", "classRandomizeButton.html", null ],
@@ -160,8 +166,11 @@ var hierarchy =
       [ "WelcomePage", "classWelcomePage.html", null ]
     ] ],
     [ "juce::TooltipClient", null, [
+      [ "EngineBadge", "classEngineBadge.html", null ],
       [ "HarmoniaKeyboard", "classHarmoniaKeyboard.html", null ],
-      [ "HistoryPanel", "classHistoryPanel.html", null ]
+      [ "HistoryPanel", "classHistoryPanel.html", null ],
+      [ "IconChoiceSelector", "classIconChoiceSelector.html", null ],
+      [ "TooltipVeil", "classTooltipVeil.html", null ]
     ] ],
     [ "Tunings::Tuning", "structTunings_1_1Tuning.html", null ],
     [ "TuningState", "classTuningState.html", null ],

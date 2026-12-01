@@ -1,5 +1,7 @@
 <map id="BackendManager" name="BackendManager">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,106,139,134"/>
-<area shape="rect" id="Node000002" href="$classHttpClient.html" title="Sans état modifiable : copiable, utilisable depuis n&#39;importe quel thread." alt="" coords="28,5,116,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,47,75,106,69,105,70,50"/>
+<area shape="rect" id="Node000001" title="Toujours créé par std::make_shared (voir HarmoniaAudioProcessor) : un thread de fond garde une copie ..." alt="" coords="147,123,280,151"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,238,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,60,205,122,200,123,149,64"/>
+<area shape="rect" id="Node000003" href="$classHttpClient.html" title="Sans état modifiable : copiable, utilisable depuis n&#39;importe quel thread." alt="" coords="262,14,349,42"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="287,53,227,124,223,120,282,54"/>
 </map>

@@ -92,15 +92,30 @@ $(function(){initNavTree('classBackendManager.html','','classBackendManager-memb
 </div><!--header-->
 <div class="contents">
 
+<p>Toujours créé par std::make_shared (voir <a class="el" href="classHarmoniaAudioProcessor.html" title="Main JUCE audio processor for the Harmonia synthesizer.">HarmoniaAudioProcessor</a>) : un thread de fond garde une copie (shared_from_this()) et le backend vit jusqu'à la fin de la requête, même si la fenêtre se ferme, qu'on se déconnecte ou que le plugin est retiré entre-temps.  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="BackendManager_8h_source.html">BackendManager.h</a>&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for BackendManager:</div>
+<div class="dyncontent">
+<div class="center"><img src="classBackendManager__inherit__graph.png" border="0" usemap="#aBackendManager_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
+<map name="aBackendManager_inherit__map" id="aBackendManager_inherit__map">
+<area shape="rect" title="Toujours créé par std::make_shared (voir HarmoniaAudioProcessor) : un thread de fond garde une copie ..." alt="" coords="55,98,188,126"/>
+<area shape="rect" title=" " alt="" coords="5,5,238,50"/>
+<area shape="poly" title=" " alt="" coords="123,64,124,99,119,96,120,68"/>
+</map>
+<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <div class="dynheader">
 Collaboration diagram for BackendManager:</div>
 <div class="dyncontent">
 <div class="center"><img src="classBackendManager__coll__graph.png" border="0" usemap="#aBackendManager_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aBackendManager_coll__map" id="aBackendManager_coll__map">
-<area shape="rect" title=" " alt="" coords="5,106,139,134"/>
-<area shape="rect" href="classHttpClient.html" title="Sans état modifiable : copiable, utilisable depuis n&#39;importe quel thread." alt="" coords="28,5,116,33"/>
-<area shape="poly" title=" " alt="" coords="74,47,75,106,69,105,70,50"/>
+<area shape="rect" title="Toujours créé par std::make_shared (voir HarmoniaAudioProcessor) : un thread de fond garde une copie ..." alt="" coords="147,123,280,151"/>
+<area shape="rect" title=" " alt="" coords="5,5,238,50"/>
+<area shape="poly" title=" " alt="" coords="151,60,205,122,200,123,149,64"/>
+<area shape="rect" href="classHttpClient.html" title="Sans état modifiable : copiable, utilisable depuis n&#39;importe quel thread." alt="" coords="262,14,349,42"/>
+<area shape="poly" title=" " alt="" coords="287,53,227,124,223,120,282,54"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -124,8 +139,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a7025c430fbbc875ec4b81ab333647228"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retourne le JSON brut (format charter), à passer au <a class="el" href="namespacePresetLoader.html">PresetLoader</a>.  <br /></td></tr>
 <tr class="memitem:ae21b50d7e7f6365cbf74c9ab3213e822" id="r_ae21b50d7e7f6365cbf74c9ab3213e822"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structAiResult.html">AiResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae21b50d7e7f6365cbf74c9ab3213e822">refinePreset</a> (const juce::String &amp;prompt, const juce::String &amp;currentJson, const juce::StringArray &amp;lockedParamIds, const juce::String &amp;backendName)</td></tr>
 <tr class="memitem:a45da484953210bee5b8baa2fafd463f6" id="r_a45da484953210bee5b8baa2fafd463f6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structProfileResult.html">ProfileResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a45da484953210bee5b8baa2fafd463f6">getProfile</a> ()</td></tr>
-<tr class="memitem:a7c146df936ee487d6f7d731f1c2c70a6" id="r_a7c146df936ee487d6f7d731f1c2c70a6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c146df936ee487d6f7d731f1c2c70a6">syncProfileParamsInBackground</a> (const <a class="el" href="structUserSession.html">UserSession</a> &amp;session, std::function&lt; void(<a class="el" href="structProfileSnapshot.html">ProfileSnapshot</a>)&gt; onDone)</td></tr>
-<tr class="memdesc:a7c146df936ee487d6f7d731f1c2c70a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resync de la session depuis GET /profile/me, sur un thread de fond.  <br /></td></tr>
+<tr class="memitem:ac65fb8b43eaa477042d88e40d9e371e5" id="r_ac65fb8b43eaa477042d88e40d9e371e5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac65fb8b43eaa477042d88e40d9e371e5">syncProfileParamsInBackground</a> (const <a class="el" href="structUserSession.html">UserSession</a> &amp;session, std::function&lt; void(<a class="el" href="structProfileSnapshot.html">ProfileSnapshot</a>)&gt; onDone, std::function&lt; void(bool networkError)&gt; onFailed={})</td></tr>
+<tr class="memdesc:ac65fb8b43eaa477042d88e40d9e371e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resync de la session depuis GET /profile/me, sur un thread de fond.  <br /></td></tr>
 <tr class="memitem:a46f9b491d0d3adc079a3d75192fb2bfb" id="r_a46f9b491d0d3adc079a3d75192fb2bfb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structProfileResult.html">ProfileResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46f9b491d0d3adc079a3d75192fb2bfb">updatePalette</a> (const juce::StringArray &amp;colours, int slot)</td></tr>
 <tr class="memdesc:a46f9b491d0d3adc079a3d75192fb2bfb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Palette, bloquant.  <br /></td></tr>
 <tr class="memitem:aaa1882520bf0d605dabfd018742ac11c" id="r_aaa1882520bf0d605dabfd018742ac11c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa1882520bf0d605dabfd018742ac11c">updatePaletteAsync</a> (const juce::StringArray &amp;colours, int slot)</td></tr>
@@ -151,7 +166,10 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a3a9d9602e4ac1ee75aaa190864c921ad" id="r_a3a9d9602e4ac1ee75aaa190864c921ad"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classProfileService.html">ProfileService</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a9d9602e4ac1ee75aaa190864c921ad">profileService</a></td></tr>
 <tr class="memitem:a7bfa8aaac3f39d9a58cb78334d7704b0" id="r_a7bfa8aaac3f39d9a58cb78334d7704b0"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classAiService.html">AiService</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7bfa8aaac3f39d9a58cb78334d7704b0">aiService</a></td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Toujours créé par std::make_shared (voir <a class="el" href="classHarmoniaAudioProcessor.html" title="Main JUCE audio processor for the Harmonia synthesizer.">HarmoniaAudioProcessor</a>) : un thread de fond garde une copie (shared_from_this()) et le backend vit jusqu'à la fin de la requête, même si la fenêtre se ferme, qu'on se déconnecte ou que le plugin est retiré entre-temps. </p>
+<p>Ne jamais capturer <span class="tt">this</span> (un composant) ni une référence au backend dans un thread. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ab9ef9e48bbc4984d1ea3ab0724be4f96" name="ab9ef9e48bbc4984d1ea3ab0724be4f96"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab9ef9e48bbc4984d1ea3ab0724be4f96">&#9670;&#160;</a></span>BackendManager() <span class="overload">[1/2]</span></h2>
 
@@ -581,8 +599,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a7c146df936ee487d6f7d731f1c2c70a6" name="a7c146df936ee487d6f7d731f1c2c70a6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7c146df936ee487d6f7d731f1c2c70a6">&#9670;&#160;</a></span>syncProfileParamsInBackground()</h2>
+<a id="ac65fb8b43eaa477042d88e40d9e371e5" name="ac65fb8b43eaa477042d88e40d9e371e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac65fb8b43eaa477042d88e40d9e371e5">&#9670;&#160;</a></span>syncProfileParamsInBackground()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -595,12 +613,18 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::function&lt; void(<a class="el" href="structProfileSnapshot.html">ProfileSnapshot</a>)&gt;</td>          <td class="paramname"><span class="paramname"><em>onDone</em></span>&#160;)</td>
+          <td class="paramtype">std::function&lt; void(<a class="el" href="structProfileSnapshot.html">ProfileSnapshot</a>)&gt;</td>          <td class="paramname"><span class="paramname"><em>onDone</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::function&lt; void(bool networkError)&gt;</td>          <td class="paramname"><span class="paramname"><em>onFailed</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Resync de la session depuis GET /profile/me, sur un thread de fond. </p>
+<p>onFailed (optionnel, thread de fond) : profil non chargé ; true = serveur injoignable. </p>
 
 </div>
 </div>

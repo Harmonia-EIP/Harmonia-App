@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['tunings_0',['Tunings',['../namespaceTunings.html',1,'']]]
+  ['tooltips_0',['Tooltips',['../namespaceTooltips.html',1,'']]],
+  ['tunings_1',['Tunings',['../namespaceTunings.html',1,'']]]
 ];

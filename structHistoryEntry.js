@@ -7,5 +7,6 @@ var structHistoryEntry =
     [ "modelName", "structHistoryEntry.html#a5b678d310990c063e4cd8d3796f097d9", null ],
     [ "name", "structHistoryEntry.html#a17692ab0bf79cf59173b4c4e4218bd66", null ],
     [ "parameters", "structHistoryEntry.html#a43373df08514843048ea217724c287ce", null ],
+    [ "prompt", "structHistoryEntry.html#a701b94e9612533fa9277b0193e692d51", null ],
     [ "type", "structHistoryEntry.html#a87a0d3f5a98f8587d13b46401055f68c", null ]
 ];

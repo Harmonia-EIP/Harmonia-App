@@ -6,6 +6,7 @@ var ErrorCodes_8h =
     [ "ErrorCodes::MissingParam", "namespaceErrorCodes.html#aa41397c7f4d9820dd6f40a5c768663c6", null ],
     [ "ErrorCodes::NoPermission", "namespaceErrorCodes.html#ae5eed8d8c72605dfd23bec111c0c4b99", null ],
     [ "ErrorCodes::ProfileNotFound", "namespaceErrorCodes.html#a29cec0de3eb63e1451919fe4ef4873ab", null ],
+    [ "ErrorCodes::RateLimited", "namespaceErrorCodes.html#afd5256a426706e74050af326dd37a84a", null ],
     [ "ErrorCodes::TokenExpired", "namespaceErrorCodes.html#aee57943b28995735b436e239764cd9f3", null ],
     [ "ErrorCodes::TokenInvalid", "namespaceErrorCodes.html#acee2b3681369e4baac7fe61a316ddc1e", null ],
     [ "ErrorCodes::TokenMissing", "namespaceErrorCodes.html#a2068615be746be6269fd787fd49d6856", null ],

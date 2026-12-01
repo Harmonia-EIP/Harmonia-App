@@ -1,0 +1,5 @@
+<map id="BackendManager" name="BackendManager">
+<area shape="rect" id="Node000001" title="Toujours créé par std::make_shared (voir HarmoniaAudioProcessor) : un thread de fond garde une copie ..." alt="" coords="55,98,188,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,238,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,64,124,99,119,96,120,68"/>
+</map>

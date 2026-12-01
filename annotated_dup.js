@@ -20,6 +20,9 @@ var annotated_dup =
     [ "PresetLoader", "namespacePresetLoader.html", [
       [ "LoadResult", "structPresetLoader_1_1LoadResult.html", "structPresetLoader_1_1LoadResult" ]
     ] ],
+    [ "SignupRules", "namespaceSignupRules.html", [
+      [ "Problem", "structSignupRules_1_1Problem.html", "structSignupRules_1_1Problem" ]
+    ] ],
     [ "Tunings", "namespaceTunings.html", [
       [ "Tuning", "structTunings_1_1Tuning.html", null ]
     ] ],
@@ -92,6 +95,7 @@ var annotated_dup =
     [ "PaletteSelector", "classPaletteSelector.html", "classPaletteSelector" ],
     [ "PaletteState", "structPaletteState.html", "structPaletteState" ],
     [ "ParticleField", "classParticleField.html", "classParticleField" ],
+    [ "PatchUndo", "classPatchUndo.html", "classPatchUndo" ],
     [ "PitchEnv", "classPitchEnv.html", "classPitchEnv" ],
     [ "Porta", "structPorta.html", "structPorta" ],
     [ "PresetLabel", "classPresetLabel.html", "classPresetLabel" ],
@@ -107,6 +111,7 @@ var annotated_dup =
     [ "SynthComponent", "classSynthComponent.html", "classSynthComponent" ],
     [ "Tanh", "classTanh.html", "classTanh" ],
     [ "ThemePalette", "structThemePalette.html", "structThemePalette" ],
+    [ "TooltipVeil", "classTooltipVeil.html", "classTooltipVeil" ],
     [ "TuningState", "classTuningState.html", "classTuningState" ],
     [ "UserProfile", "structUserProfile.html", "structUserProfile" ],
     [ "UserSession", "structUserSession.html", "structUserSession" ],

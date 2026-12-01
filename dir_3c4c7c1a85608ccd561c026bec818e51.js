@@ -23,5 +23,6 @@ var dir_3c4c7c1a85608ccd561c026bec818e51 =
     [ "Synth.h", "Synth_8h.html", "Synth_8h" ],
     [ "SynthComponent.cpp", "SynthComponent_8cpp.html", null ],
     [ "SynthComponent.h", "SynthComponent_8h.html", "SynthComponent_8h" ],
+    [ "TooltipVeil.h", "TooltipVeil_8h.html", "TooltipVeil_8h" ],
     [ "WaveformSelector.h", "WaveformSelector_8h.html", "WaveformSelector_8h" ]
 ];

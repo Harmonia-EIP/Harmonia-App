@@ -92,21 +92,25 @@ $(function(){initNavTree('namespaceharmonia_1_1output.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Étage de sortie du plugin (C++ pur, sans JUCE) : volume puis limiteur doux.  
+<p>Étage de sortie du plugin (C++ pur, sans JUCE) : marge, volume, puis limiteur doux.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a5a5370ce57393755b6a0a4f371a23f9a" id="r_a5a5370ce57393755b6a0a4f371a23f9a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a5370ce57393755b6a0a4f371a23f9a">dbToGain</a> (float db) noexcept</td></tr>
+<tr class="memitem:a84cfd0f9bd01549e2dcbc0d68eeccdf4" id="r_a84cfd0f9bd01549e2dcbc0d68eeccdf4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a84cfd0f9bd01549e2dcbc0d68eeccdf4">sanitize</a> (float x) noexcept</td></tr>
+<tr class="memdesc:a84cfd0f9bd01549e2dcbc0d68eeccdf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">NaN / infini -&gt; silence.  <br /></td></tr>
 <tr class="memitem:a66dba2f7eecbf30dd50dbbc4e751bd78" id="r_a66dba2f7eecbf30dd50dbbc4e751bd78"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66dba2f7eecbf30dd50dbbc4e751bd78">softLimit</a> (float x) noexcept</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:ab20481adfaffd3a7e1f33a7e4e6456e1" id="r_ab20481adfaffd3a7e1f33a7e4e6456e1"><td class="memItemLeft" align="right" valign="top">constexpr float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab20481adfaffd3a7e1f33a7e4e6456e1">limiterThreshold</a> = 0.891f</td></tr>
 <tr class="memitem:afc3b503dc414a651eed9eff2dea2c182" id="r_afc3b503dc414a651eed9eff2dea2c182"><td class="memItemLeft" align="right" valign="top">constexpr float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc3b503dc414a651eed9eff2dea2c182">silenceDb</a> = -60.0f</td></tr>
+<tr class="memitem:ab06b7a3b8a91896a79c872a8032aa32f" id="r_ab06b7a3b8a91896a79c872a8032aa32f"><td class="memItemLeft" align="right" valign="top">constexpr float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab06b7a3b8a91896a79c872a8032aa32f">engineHeadroomDb</a> = -12.0f</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Étage de sortie du plugin (C++ pur, sans JUCE) : volume puis limiteur doux. </p>
+<div class="textblock"><p>Étage de sortie du plugin (C++ pur, sans JUCE) : marge, volume, puis limiteur doux. </p>
+<p>Marge (engineHeadroomDb) : les moteurs sortent chaud (une seule note vers +2 dBFS), donc un accord ou un preset IA fort passait presque toujours dans le limiteur, qui écrasait la dynamique et colorait le son. -12 dB fixes avant le volume laissent la place aux accords : le limiteur ne sert plus qu'aux vrais excès. Même valeur pour les deux moteurs (analogique et DX7) : leur équilibre ne change pas.</p>
 <p>Le limiteur est transparent sous -1 dBFS ; au-dessus, il arrondit les crêtes (courbe tanh) sans jamais dépasser 0 dBFS. Il protège des presets générés ou aléatoires trop forts (unisson, résonance, distorsion empilés), pas un outil de son. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a5a5370ce57393755b6a0a4f371a23f9a" name="a5a5370ce57393755b6a0a4f371a23f9a"></a>
@@ -131,6 +135,34 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a84cfd0f9bd01549e2dcbc0d68eeccdf4" name="a84cfd0f9bd01549e2dcbc0d68eeccdf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84cfd0f9bd01549e2dcbc0d68eeccdf4">&#9670;&#160;</a></span>sanitize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float harmonia::output::sanitize </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>NaN / infini -&gt; silence. </p>
+<p>Un NaN qui entre dans une boucle de réinjection (réverbération, écho) y reste pour toujours : il ne doit jamais atteindre la sortie de l'hôte. </p>
 
 </div>
 </div>
@@ -160,6 +192,28 @@ Variables</h2></td></tr>
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="ab06b7a3b8a91896a79c872a8032aa32f" name="ab06b7a3b8a91896a79c872a8032aa32f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab06b7a3b8a91896a79c872a8032aa32f">&#9670;&#160;</a></span>engineHeadroomDb</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float harmonia::output::engineHeadroomDb = -12.0f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ab20481adfaffd3a7e1f33a7e4e6456e1" name="ab20481adfaffd3a7e1f33a7e4e6456e1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab20481adfaffd3a7e1f33a7e4e6456e1">&#9670;&#160;</a></span>limiterThreshold</h2>
 

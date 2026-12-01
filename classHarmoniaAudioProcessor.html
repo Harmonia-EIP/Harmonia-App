@@ -111,19 +111,23 @@ Collaboration diagram for HarmoniaAudioProcessor:</div>
 <div class="dyncontent">
 <div class="center"><img src="classHarmoniaAudioProcessor__coll__graph.png" border="0" usemap="#aHarmoniaAudioProcessor_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aHarmoniaAudioProcessor_coll__map" id="aHarmoniaAudioProcessor_coll__map">
-<area shape="rect" title="Main JUCE audio processor for the Harmonia synthesizer." alt="" coords="518,113,703,141"/>
-<area shape="rect" title=" " alt="" coords="205,5,361,33"/>
-<area shape="poly" title=" " alt="" coords="376,26,436,38,495,55,549,82,593,113,588,113,546,87,493,60,435,43,377,32"/>
-<area shape="rect" href="structHarmoniaParams_1_1AtomicRefs.html" title="Acces temps reel : pointeurs nommes (refs.filterCutoff&#45;&gt;load()) ou indexes." alt="" coords="175,57,391,85"/>
-<area shape="poly" title=" " alt="" coords="406,84,494,98,554,113,549,113,494,103,406,89"/>
-<area shape="rect" href="structHarmoniaPatches.html" title="What the voices play, filled by the processor at the start of each block (audio thread)." alt="" coords="215,113,350,141"/>
-<area shape="poly" title=" " alt="" coords="366,125,520,126,515,128,367,130"/>
-<area shape="rect" href="classharmonia_1_1Effects.html" title="Chorus &#45;&gt; delay &#45;&gt; reverb on the stereo mix of the voices, as the reference applies them to one note." alt="" coords="215,169,350,197"/>
-<area shape="poly" title=" " alt="" coords="366,173,494,155,558,142,563,141,494,160,367,178"/>
-<area shape="rect" href="classBackendManager.html" title=" " alt="" coords="216,225,350,253"/>
-<area shape="poly" title=" " alt="" coords="364,229,428,217,493,198,547,169,589,143,594,141,550,174,495,203,429,222,365,234"/>
-<area shape="rect" href="classHttpClient.html" title="Sans état modifiable : copiable, utilisable depuis n&#39;importe quel thread." alt="" coords="5,225,93,253"/>
-<area shape="poly" title=" " alt="" coords="108,237,217,237,214,241,109,242"/>
+<area shape="rect" title="Main JUCE audio processor for the Harmonia synthesizer." alt="" coords="538,141,724,169"/>
+<area shape="rect" title=" " alt="" coords="216,5,372,33"/>
+<area shape="poly" title=" " alt="" coords="388,23,452,35,515,57,547,75,576,97,620,141,614,140,573,101,544,80,513,62,451,40,388,28"/>
+<area shape="rect" href="classPatchUndo.html" title="Annuler / rétablir (Ctrl+Z / Ctrl+Y) sur le patch : uniquement les ACTIONS de l&#39;utilisateur,..." alt="" coords="249,57,339,85"/>
+<area shape="poly" title=" " alt="" coords="354,75,432,87,515,106,602,141,597,141,514,111,431,92,355,80"/>
+<area shape="rect" href="structHarmoniaParams_1_1AtomicRefs.html" title="Acces temps reel : pointeurs nommes (refs.filterCutoff&#45;&gt;load()) ou indexes." alt="" coords="186,113,402,141"/>
+<area shape="poly" title=" " alt="" coords="417,135,540,147,535,148,418,140"/>
+<area shape="rect" href="structHarmoniaPatches.html" title="What the voices play, filled by the processor at the start of each block (audio thread)." alt="" coords="226,169,362,197"/>
+<area shape="poly" title=" " alt="" coords="377,181,514,174,562,169,557,170,515,179,378,186"/>
+<area shape="rect" href="classharmonia_1_1Effects.html" title="Chorus &#45;&gt; delay &#45;&gt; reverb on the stereo mix of the voices, as the reference applies them to one note." alt="" coords="226,225,362,253"/>
+<area shape="poly" title=" " alt="" coords="377,233,444,225,514,210,563,190,604,171,609,169,566,195,515,215,445,230,378,238"/>
+<area shape="rect" href="classOscilloscopeComponent.html" title="Real&#45;time oscilloscope waveform display." alt="" coords="205,281,383,309"/>
+<area shape="poly" title=" " alt="" coords="398,288,457,278,513,258,546,238,575,213,616,171,621,168,578,217,549,242,515,263,458,283,399,294"/>
+<area shape="rect" title=" " alt="" coords="5,255,137,282"/>
+<area shape="poly" title=" " alt="" coords="152,276,207,284,202,285,153,281"/>
+<area shape="rect" title=" " alt="" coords="24,307,118,334"/>
+<area shape="poly" title=" " alt="" coords="133,311,207,305,202,306,134,316"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -173,22 +177,32 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a9ee856de444282ab01de375d3afabaec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the shared MIDI keyboard state.  <br /></td></tr>
 <tr class="memitem:aaaae53b13f5a6000288df71faa2b63ed" id="r_aaaae53b13f5a6000288df71faa2b63ed"><td class="memItemLeft" align="right" valign="top">juce::AudioProcessorValueTreeState &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaaae53b13f5a6000288df71faa2b63ed">getAPVTS</a> ()</td></tr>
 <tr class="memdesc:aaaae53b13f5a6000288df71faa2b63ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the parameter tree state.  <br /></td></tr>
+<tr class="memitem:a96f7f7071b610e6117851d076767f0e1" id="r_a96f7f7071b610e6117851d076767f0e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classPatchUndo.html">PatchUndo</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96f7f7071b610e6117851d076767f0e1">getPatchUndo</a> () noexcept</td></tr>
+<tr class="memdesc:a96f7f7071b610e6117851d076767f0e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the backend (auth, session, AI, palette sync).  <br /></td></tr>
 <tr class="memitem:a6f94642a2ed0c19c7dede26b58fc4ff4" id="r_a6f94642a2ed0c19c7dede26b58fc4ff4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBackendManager.html">BackendManager</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f94642a2ed0c19c7dede26b58fc4ff4">getBackend</a> ()</td></tr>
-<tr class="memdesc:a6f94642a2ed0c19c7dede26b58fc4ff4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the backend (auth, session, AI, palette sync).  <br /></td></tr>
 <tr class="memitem:a37f4f276d331c7fcaccb602aaad1626c" id="r_a37f4f276d331c7fcaccb602aaad1626c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37f4f276d331c7fcaccb602aaad1626c">setOscilloscope</a> (<a class="el" href="classOscilloscopeComponent.html">OscilloscopeComponent</a> *osc)</td></tr>
 <tr class="memdesc:a37f4f276d331c7fcaccb602aaad1626c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attaches an oscilloscope component.  <br /></td></tr>
 <tr class="memitem:a4d40c713f5812c15b66c3f14da989cab" id="r_a4d40c713f5812c15b66c3f14da989cab"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d40c713f5812c15b66c3f14da989cab">takeOutputPeak</a> () noexcept</td></tr>
 <tr class="memdesc:a4d40c713f5812c15b66c3f14da989cab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crête de sortie (0..1, après volume et limiteur) depuis le dernier appel, puis remise à zéro.  <br /></td></tr>
+<tr class="memitem:a16e75d18ddcc8740b354ff79403cb0ec" id="r_a16e75d18ddcc8740b354ff79403cb0ec"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16e75d18ddcc8740b354ff79403cb0ec">getNonFiniteRecoveries</a> () const noexcept</td></tr>
+<tr class="memdesc:a16e75d18ddcc8740b354ff79403cb0ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nombre de fois où une valeur non finie (NaN, infini) a été interceptée en sortie (voix et effets remis à zéro à chaque fois).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a1f063eb694088528c3e24de7d87786c2" id="r_a1f063eb694088528c3e24de7d87786c2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f063eb694088528c3e24de7d87786c2">applyOutputStage</a> (juce::AudioBuffer&lt; float &gt; &amp;buffer, int numSamples) noexcept</td></tr>
-<tr class="memdesc:a1f063eb694088528c3e24de7d87786c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Volume + limiteur doux sur tout le buffer (les deux moteurs).  <br /></td></tr>
+<tr class="memitem:a08bd43b8e907201f70f2d335542b9314" id="r_a08bd43b8e907201f70f2d335542b9314"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08bd43b8e907201f70f2d335542b9314">applyOutputStage</a> (juce::AudioBuffer&lt; float &gt; &amp;buffer, int numSamples) noexcept</td></tr>
+<tr class="memdesc:a08bd43b8e907201f70f2d335542b9314"><td class="mdescLeft">&#160;</td><td class="mdescRight">Volume + limiteur doux sur tout le buffer (les deux moteurs).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Static Private Member Functions</h2></td></tr>
+<tr class="memitem:a1f0e2a2bf0dea0c2d674c8361d3785fb" id="r_a1f0e2a2bf0dea0c2d674c8361d3785fb"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f0e2a2bf0dea0c2d674c8361d3785fb">outputGainFor</a> (float volumeDb) noexcept</td></tr>
+<tr class="memdesc:a1f0e2a2bf0dea0c2d674c8361d3785fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gain total de sortie : marge moteur (-12 dB) + volume choisi.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:ad8768fee42b798a2fd476132d8295dc2" id="r_ad8768fee42b798a2fd476132d8295dc2"><td class="memItemLeft" align="right" valign="top">juce::AudioProcessorValueTreeState&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8768fee42b798a2fd476132d8295dc2">apvts</a></td></tr>
 <tr class="memdesc:ad8768fee42b798a2fd476132d8295dc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">AudioProcessorValueTreeState storing all plugin parameters.  <br /></td></tr>
+<tr class="memitem:a44e1b25ecdd32f809b454289daa85888" id="r_a44e1b25ecdd32f809b454289daa85888"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classPatchUndo.html">PatchUndo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44e1b25ecdd32f809b454289daa85888">patchUndo</a> { <a class="el" href="#ad8768fee42b798a2fd476132d8295dc2">apvts</a> }</td></tr>
+<tr class="memdesc:a44e1b25ecdd32f809b454289daa85888"><td class="mdescLeft">&#160;</td><td class="mdescRight">Historique annuler / rétablir des actions de l'utilisateur (après apvts : il le lit).  <br /></td></tr>
 <tr class="memitem:a12ec5f5c119393db248fa6cdb4ce56be" id="r_a12ec5f5c119393db248fa6cdb4ce56be"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structHarmoniaParams_1_1AtomicRefs.html">HarmoniaParams::AtomicRefs</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12ec5f5c119393db248fa6cdb4ce56be">paramRefs</a></td></tr>
 <tr class="memdesc:a12ec5f5c119393db248fa6cdb4ce56be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Physical value of every charter v3 parameter (audio thread).  <br /></td></tr>
 <tr class="memitem:a9d25e9f3a8532e98cc5f49ac8627c1bf" id="r_a9d25e9f3a8532e98cc5f49ac8627c1bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structHarmoniaPatches.html">HarmoniaPatches</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d25e9f3a8532e98cc5f49ac8627c1bf">patches</a></td></tr>
@@ -207,12 +221,13 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:aa0101db8330f6309a12aba96cc4a0326" id="r_aa0101db8330f6309a12aba96cc4a0326"><td class="memItemLeft" align="right" valign="top">juce::SmoothedValue&lt; float, juce::ValueSmoothingTypes::Linear &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0101db8330f6309a12aba96cc4a0326">outputGain</a></td></tr>
 <tr class="memitem:aecbe1d602b6a54c25e8a25192e33f763" id="r_aecbe1d602b6a54c25e8a25192e33f763"><td class="memItemLeft" align="right" valign="top">std::atomic&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aecbe1d602b6a54c25e8a25192e33f763">outputPeak</a> { 0.0f }</td></tr>
 <tr class="memdesc:aecbe1d602b6a54c25e8a25192e33f763"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plus haute crête de sortie depuis la dernière lecture du vumètre.  <br /></td></tr>
-<tr class="memitem:a7949413ae3bce514758b7441c0c3b056" id="r_a7949413ae3bce514758b7441c0c3b056"><td class="memItemLeft" align="right" valign="top">juce::Component::SafePointer&lt; <a class="el" href="classOscilloscopeComponent.html">OscilloscopeComponent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7949413ae3bce514758b7441c0c3b056">oscilloscope</a> = nullptr</td></tr>
-<tr class="memdesc:a7949413ae3bce514758b7441c0c3b056"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional oscilloscope visualization target.  <br /></td></tr>
+<tr class="memitem:af42c020d021ef1378c888a7092cb450c" id="r_af42c020d021ef1378c888a7092cb450c"><td class="memItemLeft" align="right" valign="top">std::atomic&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af42c020d021ef1378c888a7092cb450c">nonFiniteRecoveries</a> { 0 }</td></tr>
+<tr class="memitem:a265c748989db26b655dec1ec635f2526" id="r_a265c748989db26b655dec1ec635f2526"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classOscilloscopeComponent.html">OscilloscopeComponent</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a265c748989db26b655dec1ec635f2526">oscilloscope</a> = nullptr</td></tr>
+<tr class="memdesc:a265c748989db26b655dec1ec635f2526"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional oscilloscope visualization target.  <br /></td></tr>
 <tr class="memitem:a61cf09b3ab1ddbc40d290414609adfe4" id="r_a61cf09b3ab1ddbc40d290414609adfe4"><td class="memItemLeft" align="right" valign="top">juce::CriticalSection&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61cf09b3ab1ddbc40d290414609adfe4">oscLock</a></td></tr>
 <tr class="memdesc:a61cf09b3ab1ddbc40d290414609adfe4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synchronization lock protecting oscilloscope access.  <br /></td></tr>
-<tr class="memitem:a47a0a01923f264a9ffc7e471fe532047" id="r_a47a0a01923f264a9ffc7e471fe532047"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBackendManager.html">BackendManager</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47a0a01923f264a9ffc7e471fe532047">backend</a></td></tr>
-<tr class="memdesc:a47a0a01923f264a9ffc7e471fe532047"><td class="mdescLeft">&#160;</td><td class="mdescRight">Backend facade (auth, session, AI, palette sync).  <br /></td></tr>
+<tr class="memitem:ad995596ff921f1085275e209838c1ffc" id="r_ad995596ff921f1085275e209838c1ffc"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classBackendManager.html">BackendManager</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad995596ff921f1085275e209838c1ffc">backend</a> = std::make_shared&lt;<a class="el" href="classBackendManager.html">BackendManager</a>&gt;()</td></tr>
+<tr class="memdesc:ad995596ff921f1085275e209838c1ffc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Backend facade (auth, session, AI, palette sync).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Main JUCE audio processor for the Harmonia synthesizer. </p>
@@ -308,8 +323,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a1f063eb694088528c3e24de7d87786c2" name="a1f063eb694088528c3e24de7d87786c2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1f063eb694088528c3e24de7d87786c2">&#9670;&#160;</a></span>applyOutputStage()</h2>
+<a id="a08bd43b8e907201f70f2d335542b9314" name="a08bd43b8e907201f70f2d335542b9314"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08bd43b8e907201f70f2d335542b9314">&#9670;&#160;</a></span>applyOutputStage()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -318,7 +333,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void HarmoniaAudioProcessor::applyOutputStage </td>
+          <td class="memname">bool HarmoniaAudioProcessor::applyOutputStage </td>
           <td>(</td>
           <td class="paramtype">juce::AudioBuffer&lt; float &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
         </tr>
@@ -336,6 +351,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Volume + limiteur doux sur tout le buffer (les deux moteurs). </p>
+<p>Renvoie false si une valeur non finie a été remplacée par du silence. </p>
 
 </div>
 </div>
@@ -455,9 +471,6 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Returns the backend (auth, session, AI, palette sync). </p>
-<p>Lives as long as the processor. Call it from the message thread or from background threads, never from <a class="el" href="#ab27fa8266e17700fd481991f59f2f1ad" title="Main real-time audio processing callback.">processBlock()</a>. Callbacks to UI components must go through juce::Component::SafePointer + MessageManager::callAsync, because the editor can be closed while a request is in flight. </p>
-
 </div>
 </div>
 <a id="af7fead5b20f7ff059b4fdbc112ef069b" name="af7fead5b20f7ff059b4fdbc112ef069b"></a>
@@ -533,6 +546,34 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a16e75d18ddcc8740b354ff79403cb0ec" name="a16e75d18ddcc8740b354ff79403cb0ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16e75d18ddcc8740b354ff79403cb0ec">&#9670;&#160;</a></span>getNonFiniteRecoveries()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int HarmoniaAudioProcessor::getNonFiniteRecoveries </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Nombre de fois où une valeur non finie (NaN, infini) a été interceptée en sortie (voix et effets remis à zéro à chaque fois). </p>
+<p>0 en temps normal. </p>
+
+</div>
+</div>
 <a id="abd998afaed106bc555f50d09932a93bf" name="abd998afaed106bc555f50d09932a93bf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abd998afaed106bc555f50d09932a93bf">&#9670;&#160;</a></span>getNumPrograms()</h2>
 
@@ -557,6 +598,34 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Returns the number of programs. </p>
+
+</div>
+</div>
+<a id="a96f7f7071b610e6117851d076767f0e1" name="a96f7f7071b610e6117851d076767f0e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96f7f7071b610e6117851d076767f0e1">&#9670;&#160;</a></span>getPatchUndo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classPatchUndo.html">PatchUndo</a> &amp; HarmoniaAudioProcessor::getPatchUndo </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the backend (auth, session, AI, palette sync). </p>
+<p>Lives as long as the processor. Call it from the message thread or from background threads, never from <a class="el" href="#ab27fa8266e17700fd481991f59f2f1ad" title="Main real-time audio processing callback.">processBlock()</a>. Callbacks to UI components must go through juce::Component::SafePointer + MessageManager::callAsync, because the editor can be closed while a request is in flight. Annuler / rétablir sur le patch (Ctrl+Z / Ctrl+Y). Vit avec le plugin, pas avec la fenêtre. </p>
 
 </div>
 </div>
@@ -749,6 +818,34 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Indicates whether the plugin is a MIDI effect. </p>
+
+</div>
+</div>
+<a id="a1f0e2a2bf0dea0c2d674c8361d3785fb" name="a1f0e2a2bf0dea0c2d674c8361d3785fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f0e2a2bf0dea0c2d674c8361d3785fb">&#9670;&#160;</a></span>outputGainFor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float HarmoniaAudioProcessor::outputGainFor </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>volumeDb</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel private">private</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gain total de sortie : marge moteur (-12 dB) + volume choisi. </p>
+<p>Le volume au minimum (-60 dB ou moins) coupe toujours complètement le son. </p>
 
 </div>
 </div>
@@ -1044,8 +1141,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a47a0a01923f264a9ffc7e471fe532047" name="a47a0a01923f264a9ffc7e471fe532047"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a47a0a01923f264a9ffc7e471fe532047">&#9670;&#160;</a></span>backend</h2>
+<a id="ad995596ff921f1085275e209838c1ffc" name="ad995596ff921f1085275e209838c1ffc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad995596ff921f1085275e209838c1ffc">&#9670;&#160;</a></span>backend</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1054,7 +1151,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classBackendManager.html">BackendManager</a> HarmoniaAudioProcessor::backend</td>
+          <td class="memname">std::shared_ptr&lt;<a class="el" href="classBackendManager.html">BackendManager</a>&gt; HarmoniaAudioProcessor::backend = std::make_shared&lt;<a class="el" href="classBackendManager.html">BackendManager</a>&gt;()</td>
         </tr>
       </table>
   </td>
@@ -1163,8 +1260,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a7949413ae3bce514758b7441c0c3b056" name="a7949413ae3bce514758b7441c0c3b056"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7949413ae3bce514758b7441c0c3b056">&#9670;&#160;</a></span>oscilloscope</h2>
+<a id="af42c020d021ef1378c888a7092cb450c" name="af42c020d021ef1378c888a7092cb450c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af42c020d021ef1378c888a7092cb450c">&#9670;&#160;</a></span>nonFiniteRecoveries</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1173,7 +1270,29 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">juce::Component::SafePointer&lt;<a class="el" href="classOscilloscopeComponent.html">OscilloscopeComponent</a>&gt; HarmoniaAudioProcessor::oscilloscope = nullptr</td>
+          <td class="memname">std::atomic&lt;int&gt; HarmoniaAudioProcessor::nonFiniteRecoveries { 0 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a265c748989db26b655dec1ec635f2526" name="a265c748989db26b655dec1ec635f2526"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a265c748989db26b655dec1ec635f2526">&#9670;&#160;</a></span>oscilloscope</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classOscilloscopeComponent.html">OscilloscopeComponent</a>* HarmoniaAudioProcessor::oscilloscope = nullptr</td>
         </tr>
       </table>
   </td>
@@ -1326,6 +1445,30 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>What the voices play in the current block (analog patch, DX7 voice, engine), shared with the effects. </p>
+
+</div>
+</div>
+<a id="a44e1b25ecdd32f809b454289daa85888" name="a44e1b25ecdd32f809b454289daa85888"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44e1b25ecdd32f809b454289daa85888">&#9670;&#160;</a></span>patchUndo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classPatchUndo.html">PatchUndo</a> HarmoniaAudioProcessor::patchUndo { <a class="el" href="#ad8768fee42b798a2fd476132d8295dc2">apvts</a> }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Historique annuler / rétablir des actions de l'utilisateur (après apvts : il le lit). </p>
 
 </div>
 </div>

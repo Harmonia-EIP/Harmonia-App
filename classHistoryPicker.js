@@ -6,6 +6,7 @@ var classHistoryPicker =
     [ "clearAll", "classHistoryPicker.html#ab677be12d5785fae313b9a0bdfbd43e0", null ],
     [ "closeMenu", "classHistoryPicker.html#a429041d721a448d4ac83af616c5c662e", null ],
     [ "getValueText", "classHistoryPicker.html#a984c6f3e2fc41d86481531e682ea1fe4", null ],
+    [ "isUnavailable", "classHistoryPicker.html#aa8712cba335d83a71b0cda43bee26905", null ],
     [ "mouseDown", "classHistoryPicker.html#abd05a1569941810d009224858afe1e4e", null ],
     [ "mouseEnter", "classHistoryPicker.html#a20fd533742cdb3068d5f128e05500bf8", null ],
     [ "mouseExit", "classHistoryPicker.html#a83a003eafe81d3d5c41f3a385ec30038", null ],
@@ -13,6 +14,7 @@ var classHistoryPicker =
     [ "removeEntry", "classHistoryPicker.html#abea5f548cd13cd983476e66b028a41f3", null ],
     [ "setInteractive", "classHistoryPicker.html#aacbdc847b8a008a01b4a8f7de2ce7357", null ],
     [ "setItems", "classHistoryPicker.html#a7d70c8e49513653c0fac227c3346ad64", null ],
+    [ "setUnavailable", "classHistoryPicker.html#aa102002c91cfa0ac80ec83cbd188bf90", null ],
     [ "showMenu", "classHistoryPicker.html#a80549d080ee2724b74615401a46d3431", null ],
     [ "timerCallback", "classHistoryPicker.html#a50991a1bda8b4dfe50d2e3b4407ec1a4", null ],
     [ "hoverAnim", "classHistoryPicker.html#a9a32039cdf327f40327bb45ae53b07f7", null ],
@@ -22,7 +24,9 @@ var classHistoryPicker =
     [ "onClear", "classHistoryPicker.html#aec14aa3b5bbd0caf5a5f6f065b606c99", null ],
     [ "onDelete", "classHistoryPicker.html#a50f0e16e5bdef600705fd30fbb1b71d0", null ],
     [ "onSelect", "classHistoryPicker.html#a8e82d524ea3e496ed5c82cc56dea1097", null ],
+    [ "onUnavailableClick", "classHistoryPicker.html#a50834f8827633aa76bac854c7c1d5dfa", null ],
     [ "openAnim", "classHistoryPicker.html#a3ad11cee3f573fef4148fad71d2fd90b", null ],
     [ "overlay", "classHistoryPicker.html#ac09b0bad48137d91bfae24c41b7ec8d0", null ],
-    [ "pushToPanel", "classHistoryPicker.html#aa39c3164e190aea417e778e2db7f6762", null ]
+    [ "pushToPanel", "classHistoryPicker.html#aa39c3164e190aea417e778e2db7f6762", null ],
+    [ "unavailable", "classHistoryPicker.html#a242052fae20cf88453444045a55f436a", null ]
 ];

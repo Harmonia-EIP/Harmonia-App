@@ -1,18 +1,20 @@
 <map id="src/sections/header_components/ModelPicker.cpp" name="src/sections/header_components/ModelPicker.cpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="153,5,370,50"/>
-<area shape="rect" id="Node000002" href="$ModelPicker_8h.html" title=" " alt="" coords="111,98,223,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,52,195,89,192,86,239,48"/>
-<area shape="rect" id="Node000007" href="$HarmoniaPalette_8h.html" title=" " alt="" coords="323,98,542,126"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="307,48,394,90,389,92,307,53"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="76,266,231,311"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,121,85,129,59,140,35,155,16,175,8,196,16,217,37,241,65,259,60,262,33,245,11,220,3,196,11,172,31,151,56,135,83,124,113,118"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="25,182,111,210"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="149,128,97,174,93,171,153,124"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="136,182,198,210"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="168,124,169,168,164,166,166,129"/>
-<area shape="rect" id="Node000006" href="$ModelMenuLookAndFeel_8h.html" title=" " alt="" coords="223,182,415,210"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="192,124,284,174,279,175,191,129"/>
-<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="297,210,207,261,205,256,292,211"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="439,174,580,218"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="445,124,481,162,476,162,444,129"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="207,5,425,50"/>
+<area shape="rect" id="Node000002" href="$ModelPicker_8h.html" title=" " alt="" coords="166,98,277,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="289,52,250,90,246,86,293,49"/>
+<area shape="rect" id="Node000008" href="$HarmoniaPalette_8h.html" title=" " alt="" coords="401,98,620,126"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="368,48,468,91,463,92,368,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="127,266,281,311"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="164,124,77,145,39,159,17,175,9,191,9,204,16,217,28,229,66,249,114,266,110,269,64,254,25,233,12,220,4,205,4,189,13,172,37,154,75,140,167,120"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="26,182,113,210"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="195,128,109,177,106,172,198,124"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="137,182,213,210"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="216,124,192,171,187,167,212,128"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="237,182,299,210"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="230,124,256,169,251,169,228,129"/>
+<area shape="rect" id="Node000007" href="$ModelMenuLookAndFeel_8h.html" title=" " alt="" coords="324,182,516,210"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="254,124,377,175,372,177,253,129"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="391,210,271,262,269,257,386,211"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="540,174,681,218"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="527,124,575,164,570,163,526,129"/>
 </map>

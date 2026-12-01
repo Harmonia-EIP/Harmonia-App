@@ -98,6 +98,7 @@ $(function(){initNavTree('namespaceBackendStrings.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a50369e26a08547947c0cb9f442ebc599" id="r_a50369e26a08547947c0cb9f442ebc599"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50369e26a08547947c0cb9f442ebc599">passwordTooShort</a> (int minLength)</td></tr>
+<tr class="memitem:a437ce1d14b05fbfc09ac8908bfc473d6" id="r_a437ce1d14b05fbfc09ac8908bfc473d6"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a437ce1d14b05fbfc09ac8908bfc473d6">promptTooLong</a> (int maxLength)</td></tr>
 <tr class="memitem:a80e9120d77057a9ec95a2b5a9d81ed9b" id="r_a80e9120d77057a9ec95a2b5a9d81ed9b"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80e9120d77057a9ec95a2b5a9d81ed9b">forErrorCode</a> (const juce::String &amp;code)</td></tr>
 <tr class="memdesc:a80e9120d77057a9ec95a2b5a9d81ed9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message affichable pour un error_code backend.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -115,11 +116,15 @@ Variables</h2></td></tr>
 <tr class="memitem:af62f9fdd52521ecc4c86bb9f2abb5154" id="r_af62f9fdd52521ecc4c86bb9f2abb5154"><td class="memItemLeft" align="right" valign="top">const juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af62f9fdd52521ecc4c86bb9f2abb5154">InvalidPalette</a> { &quot;The palette must contain exactly 3 colours (#RRGGBB).&quot; }</td></tr>
 <tr class="memitem:ac2549ae340e848ebec807401cacfd1a6" id="r_ac2549ae340e848ebec807401cacfd1a6"><td class="memItemLeft" align="right" valign="top">const juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2549ae340e848ebec807401cacfd1a6">UserAlreadyExists</a> { &quot;An account with this email already exists.&quot; }</td></tr>
 <tr class="memitem:ac763fc339fa4ad4d358bcfb90eec3fc0" id="r_ac763fc339fa4ad4d358bcfb90eec3fc0"><td class="memItemLeft" align="right" valign="top">const juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac763fc339fa4ad4d358bcfb90eec3fc0">UserNotFound</a> { &quot;User not found.&quot; }</td></tr>
-<tr class="memitem:ab0f21cce01f14f17f2ce07b05f0155b4" id="r_ab0f21cce01f14f17f2ce07b05f0155b4"><td class="memItemLeft" align="right" valign="top">const juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0f21cce01f14f17f2ce07b05f0155b4">InvalidCredentials</a> { &quot;Incorrect email or password.&quot; }</td></tr>
+<tr class="memitem:ab0f21cce01f14f17f2ce07b05f0155b4" id="r_ab0f21cce01f14f17f2ce07b05f0155b4"><td class="memItemLeft" align="right" valign="top">const juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0f21cce01f14f17f2ce07b05f0155b4">InvalidCredentials</a> { &quot;Incorrect email/username or password.&quot; }</td></tr>
 <tr class="memitem:aa8e268df4a0c1e7e2cf1daf8468bce64" id="r_aa8e268df4a0c1e7e2cf1daf8468bce64"><td class="memItemLeft" align="right" valign="top">const juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8e268df4a0c1e7e2cf1daf8468bce64">NotAllowed</a> { &quot;This action is not allowed.&quot; }</td></tr>
 <tr class="memitem:aba7bfb209ab2a2a9ee655fb059b2f6b6" id="r_aba7bfb209ab2a2a9ee655fb059b2f6b6"><td class="memItemLeft" align="right" valign="top">const juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba7bfb209ab2a2a9ee655fb059b2f6b6">NoPermission</a> { &quot;You do not have permission to do this.&quot; }</td></tr>
 <tr class="memitem:a9ccb7d7180a76f8746442cba7fd4a76d" id="r_a9ccb7d7180a76f8746442cba7fd4a76d"><td class="memItemLeft" align="right" valign="top">const juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ccb7d7180a76f8746442cba7fd4a76d">ProfileNotFound</a> { &quot;Profile not found.&quot; }</td></tr>
 <tr class="memitem:ac3277f44852990153243371b9da5f93b" id="r_ac3277f44852990153243371b9da5f93b"><td class="memItemLeft" align="right" valign="top">const juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3277f44852990153243371b9da5f93b">AiUnavailable</a> { &quot;The AI service is unavailable. Please try again later.&quot; }</td></tr>
+<tr class="memitem:aad0f3e323e099db6a1a0164e8dcc5ab1" id="r_aad0f3e323e099db6a1a0164e8dcc5ab1"><td class="memItemLeft" align="right" valign="top">const juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad0f3e323e099db6a1a0164e8dcc5ab1">AiModelNotResponding</a> { &quot;The selected AI model is not responding right now. Try another model, or try again later.&quot; }</td></tr>
+<tr class="memitem:a46f13d29d44afaadde1c2c4f40f24322" id="r_a46f13d29d44afaadde1c2c4f40f24322"><td class="memItemLeft" align="right" valign="top">const juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46f13d29d44afaadde1c2c4f40f24322">AiUnreachable</a> { &quot;The AI server can't be reached right now. Try again in a moment.&quot; }</td></tr>
+<tr class="memitem:aaae33aa3efd880aec89f259fee3f9c18" id="r_aaae33aa3efd880aec89f259fee3f9c18"><td class="memItemLeft" align="right" valign="top">const juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaae33aa3efd880aec89f259fee3f9c18">RateLimited</a> { &quot;Too many requests in a short time. Wait a few seconds, then try again.&quot; }</td></tr>
+<tr class="memitem:a345d33ab84b70856144c7724ce3fba46" id="r_a345d33ab84b70856144c7724ce3fba46"><td class="memItemLeft" align="right" valign="top">const juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a345d33ab84b70856144c7724ce3fba46">Timeout</a> { &quot;The server took too long to answer. Try again, or try another AI model.&quot; }</td></tr>
 <tr class="memitem:a0a9fe69a7316a55447b28977e578c852" id="r_a0a9fe69a7316a55447b28977e578c852"><td class="memItemLeft" align="right" valign="top">const juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a9fe69a7316a55447b28977e578c852">AiBadResponse</a> { &quot;The AI service returned an invalid response.&quot; }</td></tr>
 <tr class="memitem:a853785dbc287dfd2e1f5558f93d8194a" id="r_a853785dbc287dfd2e1f5558f93d8194a"><td class="memItemLeft" align="right" valign="top">const juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a853785dbc287dfd2e1f5558f93d8194a">AiNotConfigured</a> { &quot;The AI service is not configured.&quot; }</td></tr>
 </table>
@@ -180,6 +185,31 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a437ce1d14b05fbfc09ac8908bfc473d6" name="a437ce1d14b05fbfc09ac8908bfc473d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a437ce1d14b05fbfc09ac8908bfc473d6">&#9670;&#160;</a></span>promptTooLong()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">juce::String BackendStrings::promptTooLong </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>maxLength</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="a0a9fe69a7316a55447b28977e578c852" name="a0a9fe69a7316a55447b28977e578c852"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0a9fe69a7316a55447b28977e578c852">&#9670;&#160;</a></span>AiBadResponse</h2>
@@ -192,6 +222,28 @@ Variables</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">const juce::String BackendStrings::AiBadResponse { &quot;The AI service returned an invalid response.&quot; }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aad0f3e323e099db6a1a0164e8dcc5ab1" name="aad0f3e323e099db6a1a0164e8dcc5ab1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad0f3e323e099db6a1a0164e8dcc5ab1">&#9670;&#160;</a></span>AiModelNotResponding</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const juce::String BackendStrings::AiModelNotResponding { &quot;The selected AI model is not responding right now. Try another model, or try again later.&quot; }</td>
         </tr>
       </table>
   </td>
@@ -247,6 +299,28 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a46f13d29d44afaadde1c2c4f40f24322" name="a46f13d29d44afaadde1c2c4f40f24322"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46f13d29d44afaadde1c2c4f40f24322">&#9670;&#160;</a></span>AiUnreachable</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const juce::String BackendStrings::AiUnreachable { &quot;The AI server can't be reached right now. Try again in a moment.&quot; }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a3602a3a4d95b0447df19d23834831e84" name="a3602a3a4d95b0447df19d23834831e84"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3602a3a4d95b0447df19d23834831e84">&#9670;&#160;</a></span>EmptyPrompt</h2>
 
@@ -279,7 +353,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const juce::String BackendStrings::InvalidCredentials { &quot;Incorrect email or password.&quot; }</td>
+          <td class="memname">const juce::String BackendStrings::InvalidCredentials { &quot;Incorrect email/username or password.&quot; }</td>
         </tr>
       </table>
   </td>
@@ -511,6 +585,28 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="aaae33aa3efd880aec89f259fee3f9c18" name="aaae33aa3efd880aec89f259fee3f9c18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaae33aa3efd880aec89f259fee3f9c18">&#9670;&#160;</a></span>RateLimited</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const juce::String BackendStrings::RateLimited { &quot;Too many requests in a short time. Wait a few seconds, then try again.&quot; }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a80b9db651c56ec11fb481ae02e2e8d3f" name="a80b9db651c56ec11fb481ae02e2e8d3f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a80b9db651c56ec11fb481ae02e2e8d3f">&#9670;&#160;</a></span>ServerError</h2>
 
@@ -544,6 +640,28 @@ Variables</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">const juce::String BackendStrings::SessionExpired { &quot;Session expired&quot; }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a345d33ab84b70856144c7724ce3fba46" name="a345d33ab84b70856144c7724ce3fba46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a345d33ab84b70856144c7724ce3fba46">&#9670;&#160;</a></span>Timeout</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const juce::String BackendStrings::Timeout { &quot;The server took too long to answer. Try again, or try another AI model.&quot; }</td>
         </tr>
       </table>
   </td>

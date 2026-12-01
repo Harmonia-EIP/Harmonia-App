@@ -2,7 +2,7 @@ var searchData=
 [
   ['back_0',['Back',['../classAuthPageLookAndFeel.html#a7e20376b27ead7b897276e0523ce4e8ca0557fa923dcee4d0f86b1409f5c2167f',1,'AuthPageLookAndFeel::Back'],['../namespaceStrings_1_1Buttons.html#a3885bc8f0f6aa19b9d4e39eb60825f7a',1,'Strings::Buttons::Back']]],
   ['backbutton_1',['backButton',['../classLoginPage.html#ad8510ec52ffdcba2dbb5e9799f3122d3',1,'LoginPage::backButton'],['../classSignupPage.html#a3c8d4626499ab361ef15d7dc3978b00c',1,'SignupPage::backButton']]],
-  ['backend_2',['backend',['../classAppController.html#a0e323e048a71fdf7ff10a930087d0056',1,'AppController::backend'],['../classMainComponent.html#a406af97f9c54dcb7c7c13c0d7504372a',1,'MainComponent::backend'],['../classLoginPage.html#ad467ba7fe5a4f10a28ea37ca0883c16d',1,'LoginPage::backend'],['../classSignupPage.html#a4d9b97ef56922877a2326617e75fdbbc',1,'SignupPage::backend'],['../classHarmoniaAudioProcessor.html#a47a0a01923f264a9ffc7e471fe532047',1,'HarmoniaAudioProcessor::backend']]],
+  ['backend_2',['backend',['../classAppController.html#a0e323e048a71fdf7ff10a930087d0056',1,'AppController::backend'],['../classMainComponent.html#a406af97f9c54dcb7c7c13c0d7504372a',1,'MainComponent::backend'],['../classLoginPage.html#ad467ba7fe5a4f10a28ea37ca0883c16d',1,'LoginPage::backend'],['../classSignupPage.html#a4d9b97ef56922877a2326617e75fdbbc',1,'SignupPage::backend'],['../classHarmoniaAudioProcessor.html#ad995596ff921f1085275e209838c1ffc',1,'HarmoniaAudioProcessor::backend']]],
   ['backendauthmanager_3',['BackendAuthManager',['../classBackendAuthManager.html',1,'']]],
   ['backendauthmanager_2eh_4',['BackendAuthManager.h',['../BackendAuthManager_8h.html',1,'']]],
   ['backendlogger_5',['BackendLogger',['../classBackendLogger.html',1,'BackendLogger'],['../classBackendLogger.html#a43a05daa494947cce420b76d7e00654a',1,'BackendLogger::BackendLogger()']]],
@@ -58,6 +58,7 @@ var searchData=
   ['burst_55',['Burst',['../structParticleField_1_1Burst.html',1,'ParticleField']]],
   ['burst_56',['burst',['../classModelPicker.html#a6cab80d4905c493e8d2975bd4a56fad4',1,'ModelPicker']]],
   ['bursts_57',['bursts',['../classParticleField.html#afcc910ebd26f4203f393bf37baa012c8',1,'ParticleField']]],
-  ['button_58',['Button',['../classKeyboardChip.html#aa55b8cb467ce0bc780a505fb4e366009a87b7760f14fbff78d8819291f36ab9a0',1,'KeyboardChip']]],
-  ['buttonstatechanged_59',['buttonStateChanged',['../classIconButton.html#a17a3a2ef3e9bab0bdb3b9a6530f53579',1,'IconButton::buttonStateChanged()'],['../classLogoButton.html#a809fe2b1cd03f9fca7a30423b83d67a7',1,'LogoButton::buttonStateChanged()']]]
+  ['busy_58',['busy',['../classLoginPage.html#a51dd0da78d15018e9990206558bb0ffc',1,'LoginPage::busy'],['../classSignupPage.html#aea395a5bd5c2ee0ae5ceeb54bc1a95bd',1,'SignupPage::busy']]],
+  ['button_59',['Button',['../classKeyboardChip.html#aa55b8cb467ce0bc780a505fb4e366009a87b7760f14fbff78d8819291f36ab9a0',1,'KeyboardChip']]],
+  ['buttonstatechanged_60',['buttonStateChanged',['../classIconButton.html#a17a3a2ef3e9bab0bdb3b9a6530f53579',1,'IconButton::buttonStateChanged()'],['../classLogoButton.html#a809fe2b1cd03f9fca7a30423b83d67a7',1,'LogoButton::buttonStateChanged()']]]
 ];

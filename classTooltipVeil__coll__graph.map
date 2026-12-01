@@ -1,0 +1,7 @@
+<map id="TooltipVeil" name="TooltipVeil">
+<area shape="rect" id="Node000001" title="Calque transparent posé sur un panneau désactivé, qui porte une info&#45;bulle." alt="" coords="106,81,194,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,137,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,41,138,80,133,81,95,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="161,5,298,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="207,43,165,83,162,78,202,45"/>
+</map>

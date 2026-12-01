@@ -2,7 +2,7 @@ var searchData=
 [
   ['back_0',['Back',['../namespaceStrings_1_1Buttons.html#a3885bc8f0f6aa19b9d4e39eb60825f7a',1,'Strings::Buttons']]],
   ['backbutton_1',['backButton',['../classLoginPage.html#ad8510ec52ffdcba2dbb5e9799f3122d3',1,'LoginPage::backButton'],['../classSignupPage.html#a3c8d4626499ab361ef15d7dc3978b00c',1,'SignupPage::backButton']]],
-  ['backend_2',['backend',['../classAppController.html#a0e323e048a71fdf7ff10a930087d0056',1,'AppController::backend'],['../classMainComponent.html#a406af97f9c54dcb7c7c13c0d7504372a',1,'MainComponent::backend'],['../classLoginPage.html#ad467ba7fe5a4f10a28ea37ca0883c16d',1,'LoginPage::backend'],['../classSignupPage.html#a4d9b97ef56922877a2326617e75fdbbc',1,'SignupPage::backend'],['../classHarmoniaAudioProcessor.html#a47a0a01923f264a9ffc7e471fe532047',1,'HarmoniaAudioProcessor::backend']]],
+  ['backend_2',['backend',['../classAppController.html#a0e323e048a71fdf7ff10a930087d0056',1,'AppController::backend'],['../classMainComponent.html#a406af97f9c54dcb7c7c13c0d7504372a',1,'MainComponent::backend'],['../classLoginPage.html#ad467ba7fe5a4f10a28ea37ca0883c16d',1,'LoginPage::backend'],['../classSignupPage.html#a4d9b97ef56922877a2326617e75fdbbc',1,'SignupPage::backend'],['../classHarmoniaAudioProcessor.html#ad995596ff921f1085275e209838c1ffc',1,'HarmoniaAudioProcessor::backend']]],
   ['background_3',['background',['../structThemePalette.html#a5185e50af37421b0ddd1557e367a174f',1,'ThemePalette::background'],['../namespaceHarmoniaPalette.html#ad75c5c033fc4b3e7fc1d3c3e1945c2c9',1,'HarmoniaPalette::background']]],
   ['bandpass_4',['BandPass',['../namespaceStrings_1_1Filter.html#a8a1345caeddb6ce69ad25802020d38d8',1,'Strings::Filter']]],
   ['basefrequency_5',['baseFrequency',['../classharmonia_1_1AnalogVoice.html#ad26f42804e81d48e5ecff7800d0bfd46',1,'harmonia::AnalogVoice']]],
@@ -29,5 +29,6 @@ var searchData=
   ['buf_5f_26',['buf_',['../classFmCore.html#af35e61b72aa8f57b6df0d8a77de0f0e3',1,'FmCore']]],
   ['buffersize_27',['BufferSize',['../namespaceAppConfig_1_1Oscilloscope.html#a1e135db023421b9515e73aa5ffde2ea2',1,'AppConfig::Oscilloscope']]],
   ['burst_28',['burst',['../classModelPicker.html#a6cab80d4905c493e8d2975bd4a56fad4',1,'ModelPicker']]],
-  ['bursts_29',['bursts',['../classParticleField.html#afcc910ebd26f4203f393bf37baa012c8',1,'ParticleField']]]
+  ['bursts_29',['bursts',['../classParticleField.html#afcc910ebd26f4203f393bf37baa012c8',1,'ParticleField']]],
+  ['busy_30',['busy',['../classLoginPage.html#a51dd0da78d15018e9990206558bb0ffc',1,'LoginPage::busy'],['../classSignupPage.html#aea395a5bd5c2ee0ae5ceeb54bc1a95bd',1,'SignupPage::busy']]]
 ];

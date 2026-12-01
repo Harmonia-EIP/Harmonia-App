@@ -67,18 +67,18 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ActionButton_8cpp.html",
-"classActionButton.html#abefeba9e05ce18944b19852907db5c81",
-"classFmCore.html#ac86220f89fe4c2984eeb4aeda24e2cbd",
-"classHeaderComponent.html#a893d006bb2f74d42db8e2b5c81d6f935",
-"classLevelMeter.html",
-"classOutputStrip.html#a725e62b842801eddfc52ddf3409685ff",
-"classharmonia_1_1AnalogVoice.html#a1f46d6513dbc63ab45d745faee4666f4",
-"fm__op__kernel_8cc.html#a33659fee90def6287064360913524674",
-"namespaceHarmoniaCharter.html#a4b50e3e01df637f77b78e8ccce774c9bac26f15e86e3de4c398a8273272aba034",
-"namespaceHarmoniaPalette.html",
-"namespaceStrings_1_1Sections.html#a24610a20a39ecbab4777b5aed7645e7c",
-"structHarmoniaKeyboard_1_1LayoutKeys.html#a5bf71c0014e0244f62f73dfc4c2b4bb0",
-"structharmonia_1_1Dx7Voice_1_1Impl.html#aa33005d5559fb194df64c5896cba1cd8"
+"aligned__buf_8h_source.html",
+"classFilterSlopeSelector.html",
+"classHeaderComponent.html#a550c1fd2de24092a7fc12a598163ae2c",
+"classKeyboardChip.html#ade6c34c81f4ba9503d6feadb0528ef32",
+"classModelPicker.html#a5f7e5473de691382923ded5f9c6bac3a",
+"classSynthComponent.html#a6269e57f5e2e7bc248dcce9f9ed9d4eb",
+"classharmonia_1_1Random.html#a4ede932657eb2f1ddabf18ffb8571090",
+"namespaceAvatarLoader.html#a6d75b7ca7ba4d3755b635557a57d0b43",
+"namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667facfb29cefebde45540571bdbc7f59b791",
+"namespaceSignupRules.html#a2b6b675f5dc376bf230949db8d952fee",
+"pitchenv_8h_source.html",
+"structHttpResponse.html#a80e39d7aa50b631f9e6e1a2a07721e73"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

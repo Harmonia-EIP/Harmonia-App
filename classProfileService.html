@@ -118,7 +118,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a469109719f30355e848a86e54e578a27" id="r_a469109719f30355e848a86e54e578a27"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a469109719f30355e848a86e54e578a27">ProfileService</a> (<a class="el" href="classHttpClient.html">HttpClient</a> &amp;<a class="el" href="#a5b7fc9007d62ddf10be9e7e265ff1f39">http</a>, <a class="el" href="classSessionStore.html">SessionStore</a> &amp;<a class="el" href="#a29f15525a2b699db25b61fa74f2d04b9">store</a>, <a class="el" href="classBackendLogger.html">BackendLogger</a> &amp;<a class="el" href="#ac85992a7ab6b72c70c32ca66a3a07088">logger</a>)</td></tr>
 <tr class="memitem:a77c9a9658354ce8f08104ed92a777e89" id="r_a77c9a9658354ce8f08104ed92a777e89"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77c9a9658354ce8f08104ed92a777e89">~ProfileService</a> ()</td></tr>
 <tr class="memitem:a252c7662bd86031c062f10a519fd8309" id="r_a252c7662bd86031c062f10a519fd8309"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structProfileResult.html">ProfileResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a252c7662bd86031c062f10a519fd8309">getProfile</a> ()</td></tr>
-<tr class="memitem:ae85ec0dbe5e2cf4a7253abe77e8e27f7" id="r_ae85ec0dbe5e2cf4a7253abe77e8e27f7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae85ec0dbe5e2cf4a7253abe77e8e27f7">refreshSessionAsync</a> (const <a class="el" href="structUserSession.html">UserSession</a> &amp;session, std::function&lt; void(<a class="el" href="structProfileSnapshot.html">ProfileSnapshot</a>)&gt; onDone)</td></tr>
+<tr class="memitem:a2de12b636710503ebb24d081a94b522d" id="r_a2de12b636710503ebb24d081a94b522d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2de12b636710503ebb24d081a94b522d">refreshSessionAsync</a> (const <a class="el" href="structUserSession.html">UserSession</a> &amp;session, std::function&lt; void(<a class="el" href="structProfileSnapshot.html">ProfileSnapshot</a>)&gt; onDone, std::function&lt; void(bool networkError)&gt; onFailed={})</td></tr>
+<tr class="memdesc:a2de12b636710503ebb24d081a94b522d"><td class="mdescLeft">&#160;</td><td class="mdescRight">onFailed (optionnel, appelé depuis le thread de fond) : le profil n'a pas pu être chargé ; true = problème de réseau (serveur injoignable).  <br /></td></tr>
 <tr class="memitem:a865ce751f32f1c8b95be3a85ee8428b0" id="r_a865ce751f32f1c8b95be3a85ee8428b0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a865ce751f32f1c8b95be3a85ee8428b0">deleteHistoryEntry</a> (int entryId)</td></tr>
 <tr class="memdesc:a865ce751f32f1c8b95be3a85ee8428b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">DELETE d'une entrée.  <br /></td></tr>
 <tr class="memitem:a0dc886ea711291bf6941b6b68719e2ca" id="r_a0dc886ea711291bf6941b6b68719e2ca"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0dc886ea711291bf6941b6b68719e2ca">clearHistory</a> ()</td></tr>
@@ -135,7 +136,8 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:aeaa150b81bed2c6fae3eaf05e6f301ea" id="r_aeaa150b81bed2c6fae3eaf05e6f301ea"><td class="memItemLeft" align="right" valign="top">static std::optional&lt; <a class="el" href="structProfileSnapshot.html">ProfileSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeaa150b81bed2c6fae3eaf05e6f301ea">fetchAndStoreProfile</a> (const <a class="el" href="classHttpClient.html">HttpClient</a> &amp;, <a class="el" href="classSessionStore.html">SessionStore</a> &amp;, <a class="el" href="classBackendLogger.html">BackendLogger</a> &amp;, const <a class="el" href="structUserSession.html">UserSession</a> &amp;)</td></tr>
+<tr class="memitem:a0aed96d9da542765d882d281b24402f7" id="r_a0aed96d9da542765d882d281b24402f7"><td class="memItemLeft" align="right" valign="top">static std::optional&lt; <a class="el" href="structProfileSnapshot.html">ProfileSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0aed96d9da542765d882d281b24402f7">fetchAndStoreProfile</a> (const <a class="el" href="classHttpClient.html">HttpClient</a> &amp;, <a class="el" href="classSessionStore.html">SessionStore</a> &amp;, <a class="el" href="classBackendLogger.html">BackendLogger</a> &amp;, const <a class="el" href="structUserSession.html">UserSession</a> &amp;, bool *networkError=nullptr)</td></tr>
+<tr class="memdesc:a0aed96d9da542765d882d281b24402f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">networkError (optionnel) : mis à true si l'échec vient du réseau (pas de connexion, timeout).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -160,7 +162,7 @@ Private Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Profil utilisateur et synchronisation de la palette. </p>
 <p>Endpoints : GET /profile/me, PUT /profile/{id}/palette</p>
-<p>Reprend la synchronisation de profil qui vivait (en 3 variantes) dans l'ancien <a class="el" href="classBackendAuthManager.html" title="SHIM DE COMPATIBILITÉ - à supprimer à l&#39;étape 5.">BackendAuthManager</a> : une seule implémentation, <a class="el" href="#aeaa150b81bed2c6fae3eaf05e6f301ea">fetchAndStoreProfile()</a>.</p>
+<p>Reprend la synchronisation de profil qui vivait (en 3 variantes) dans l'ancien <a class="el" href="classBackendAuthManager.html" title="SHIM DE COMPATIBILITÉ - à supprimer à l&#39;étape 5.">BackendAuthManager</a> : une seule implémentation, <a class="el" href="#a0aed96d9da542765d882d281b24402f7" title="networkError (optionnel) : mis à true si l&#39;échec vient du réseau (pas de connexion,...">fetchAndStoreProfile()</a>.</p>
 <p>Stratégie de sync de la palette (inchangée) :</p><ul>
 <li>debounce long (2,5 s) : un seul PUT quand l'utilisateur arrête de toucher ;</li>
 <li>filtre "inchangé" : pas de PUT si la palette == dernier état connu du serveur ;</li>
@@ -282,8 +284,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="aeaa150b81bed2c6fae3eaf05e6f301ea" name="aeaa150b81bed2c6fae3eaf05e6f301ea"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeaa150b81bed2c6fae3eaf05e6f301ea">&#9670;&#160;</a></span>fetchAndStoreProfile()</h2>
+<a id="a0aed96d9da542765d882d281b24402f7" name="a0aed96d9da542765d882d281b24402f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0aed96d9da542765d882d281b24402f7">&#9670;&#160;</a></span>fetchAndStoreProfile()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -309,7 +311,12 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structUserSession.html">UserSession</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>session</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="structUserSession.html">UserSession</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>session</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>networkError</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -318,6 +325,8 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>networkError (optionnel) : mis à true si l'échec vient du réseau (pas de connexion, timeout). </p>
 
 </div>
 </div>
@@ -407,8 +416,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="ae85ec0dbe5e2cf4a7253abe77e8e27f7" name="ae85ec0dbe5e2cf4a7253abe77e8e27f7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae85ec0dbe5e2cf4a7253abe77e8e27f7">&#9670;&#160;</a></span>refreshSessionAsync()</h2>
+<a id="a2de12b636710503ebb24d081a94b522d" name="a2de12b636710503ebb24d081a94b522d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2de12b636710503ebb24d081a94b522d">&#9670;&#160;</a></span>refreshSessionAsync()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -421,10 +430,17 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::function&lt; void(<a class="el" href="structProfileSnapshot.html">ProfileSnapshot</a>)&gt;</td>          <td class="paramname"><span class="paramname"><em>onDone</em></span>&#160;)</td>
+          <td class="paramtype">std::function&lt; void(<a class="el" href="structProfileSnapshot.html">ProfileSnapshot</a>)&gt;</td>          <td class="paramname"><span class="paramname"><em>onDone</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::function&lt; void(bool networkError)&gt;</td>          <td class="paramname"><span class="paramname"><em>onFailed</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>onFailed (optionnel, appelé depuis le thread de fond) : le profil n'a pas pu être chargé ; true = problème de réseau (serveur injoignable). </p>
 
 </div>
 </div>
