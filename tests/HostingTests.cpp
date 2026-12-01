@@ -255,8 +255,14 @@ TEST_CASE ("VST3 : changements de configuration audio, comme dans le menu Audio 
         }
     }
 
-    // rendu hors temps réel (export / bounce)
+    // rendu hors temps réel (export / bounce) : comme un DAW, on passe en hors temps réel PUIS
+    // on re-prépare avec la taille de bloc de l'export. Avant, le test envoyait des blocs de
+    // 4096 à un plugin préparé pour 512 : interdit par VST3 (le wrapper de JUCE déborde de ses
+    // tampons), d'où un plantage aléatoire selon la mémoire.
+    p->releaseResources();
     p->setNonRealtime (true);
+    p->setRateAndBufferSizeDetails (48000.0, 4096);
+    p->prepareToPlay (48000.0, 4096);
     CHECK (play (*p, 200, 4096, chordOn));
     p->setNonRealtime (false);
 
