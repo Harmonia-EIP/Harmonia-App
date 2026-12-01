@@ -1,4 +1,5 @@
 #include "MainComponent.h"
+#include "backend/core/BackendStrings.h"
 
 MainComponent::MainComponent (HarmoniaAudioProcessor& p,
                               BackendManager& be,
@@ -110,12 +111,12 @@ MainComponent::MainComponent (HarmoniaAudioProcessor& p,
         loadHistoryEntry (entry);
     };
 
-        headerComponent->onHistoryDeleted = [safe = juce::Component::SafePointer<MainComponent> (this),
-                                         &be = backend] (const HeaderComponent::HistoryList::value_type& entry)
+    headerComponent->onHistoryDeleted = [safe = juce::Component::SafePointer<MainComponent> (this),
+                                         be = backend.shared_from_this()] (const HeaderComponent::HistoryList::value_type& entry)
     {
-        juce::Thread::launch ([safe, &be, id = entry.id]
+        juce::Thread::launch ([safe, be, id = entry.id]
         {
-            if (be.deleteHistoryEntry (id))
+            if (be->deleteHistoryEntry (id))
                 return;
 
             juce::MessageManager::callAsync ([safe]
@@ -133,11 +134,11 @@ MainComponent::MainComponent (HarmoniaAudioProcessor& p,
     };
 
     headerComponent->onHistoryCleared = [safe = juce::Component::SafePointer<MainComponent> (this),
-                                         &be = backend]
+                                         be = backend.shared_from_this()]
     {
-        juce::Thread::launch ([safe, &be]
+        juce::Thread::launch ([safe, be]
         {
-            if (be.clearHistory())
+            if (be->clearHistory())
                 return;
 
             juce::MessageManager::callAsync ([safe]
@@ -183,6 +184,9 @@ MainComponent::MainComponent (HarmoniaAudioProcessor& p,
     // Clic sur un knob / bouton / sélecteur : le clavier d'ordinateur rejoue des notes tout de suite
     addMouseListener (this, true);
 
+    // Retour sur la fenêtre : resynchronisation du profil (voir timerCallback)
+    startTimerHz (2);
+
     setSize (AppConfig::DefaultWidth, AppConfig::DefaultHeight);
 
     // Récupère la liste des modèles IA sans bloquer l'ouverture de la fenêtre.
@@ -199,6 +203,7 @@ MainComponent::~MainComponent()
     backend.flushPaletteIfPending();
 
     removeMouseListener (this);
+    stopTimer();
     processor.setOscilloscope (nullptr);
     setLookAndFeel(nullptr);
 }
@@ -206,6 +211,34 @@ MainComponent::~MainComponent()
 //==============================================================================
 // Focus du clavier
 //==============================================================================
+void MainComponent::mouseDown (const juce::MouseEvent& e)
+{
+    for (auto* c = e.originalComponent; c != nullptr && c != this; c = c->getParentComponent())
+        if (dynamic_cast<LockableControl*> (c) != nullptr)
+        {
+            processor.getPatchUndo().checkpoint();
+            return;
+        }
+}
+
+bool MainComponent::keyPressed (const juce::KeyPress& key)
+{
+    const auto mods = key.getModifiers();
+
+    if (! mods.isCommandDown())
+        return false;
+
+    const auto code = juce::CharacterFunctions::toUpperCase ((juce::juce_wchar) key.getKeyCode());
+
+    if (code == 'Z' && ! mods.isShiftDown())
+        return processor.getPatchUndo().undo();
+
+    if (code == 'Y' || (code == 'Z' && mods.isShiftDown()))
+        return processor.getPatchUndo().redo();
+
+    return false;
+}
+
 void MainComponent::mouseUp (const juce::MouseEvent& e)
 {
     auto* origin = e.originalComponent;
@@ -266,6 +299,9 @@ bool MainComponent::nudgeArrowTarget (int dir, bool fine)
                                                          : (fine ? 0.002f : 0.01f);     // % de la course
 
     const float next = juce::jlimit (0.0f, 1.0f, param->getValue() + (float) dir * step);
+
+    // flèche maintenue sur le même contrôle : une seule étape d'annulation
+    processor.getPatchUndo().checkpoint ("arrow:" + lockable->getParamId());
 
     if (next != param->getValue())
     {
@@ -419,6 +455,11 @@ void MainComponent::buildControls()
     fxPanel->addAndMakeVisible (*reverbSizeKnob);
 
     screenPanel->addChildComponent (engineBadge);
+    engineBadge.setExplanation (Strings::Labels::Dx7Explanation);
+
+    // un calque par panneau analogique, au-dessus d'eux, visible seulement en mode DX7
+    for (size_t i = 0; i < analogPanels().size(); ++i)
+        addChildComponent (*dx7Veils.emplace_back (std::make_unique<TooltipVeil> (Strings::Labels::Dx7Explanation)));
     engineBadge.setText ("DX7");
 
     if (auto* engine = a.getParameter ("engine"))
@@ -487,16 +528,37 @@ void MainComponent::buildControls()
     }
 }
 
+std::vector<SectionPanel*> MainComponent::analogPanels() const
+{
+    return { oscMixPanel.get(), filterPanel.get(), lfoPanel.get(),
+             osc2Panel.get(), fxPanel.get(), ampPanel.get() };
+}
+
 void MainComponent::showEngine (bool dx7)
 {
     // a DX7 voice ignores the analog panels: dim them rather than hide them, so the layout stays put
-    for (auto* panel : { oscMixPanel.get(), filterPanel.get(), lfoPanel.get(),
-                         osc2Panel.get(), fxPanel.get(), ampPanel.get() })
+    for (auto* panel : analogPanels())
     {
         panel->setEnabled (! dx7);
         panel->setAlpha (dx7 ? 0.35f : 1.0f);
     }
     engineBadge.setVisible (dx7);
+
+    // au survol d'un panneau grisé : "ce son vient d'un DX7, c'est pour ça..."
+    for (auto& veil : dx7Veils)
+        veil->setVisible (dx7);
+    layoutDx7Veils();
+}
+
+void MainComponent::layoutDx7Veils()
+{
+    const auto panels = analogPanels();
+
+    for (size_t i = 0; i < dx7Veils.size() && i < panels.size(); ++i)
+    {
+        dx7Veils[i]->setBounds (panels[i]->getBounds());
+        dx7Veils[i]->toFront (false);
+    }
 }
 
 void MainComponent::wireHeaderButtons()
@@ -523,6 +585,7 @@ void MainComponent::wireHeaderButtons()
         if (auto* engine = processor.getAPVTS().getParameter ("engine"))
             engine->setValueNotifyingHost (0.0f);
 
+        processor.getPatchUndo().checkpoint();
         ParamRandomizer::randomize (processor.getAPVTS(), locked);
         setPresetName ("Random");
     };
@@ -577,6 +640,7 @@ void MainComponent::doLoadPreset()
                                     ? safe->getLockedParamIds()
                                     : juce::StringArray();
 
+            safe->processor.getPatchUndo().checkpoint();
             auto result = PresetLoader::loadFromFile (file, safe->processor.getAPVTS(), locked);
 
             if (result.success)
@@ -602,6 +666,7 @@ void MainComponent::loadHistoryEntry (const HeaderComponent::HistoryList::value_
                             ? getLockedParamIds()
                             : juce::StringArray();
 
+    processor.getPatchUndo().checkpoint();
     auto r = PresetLoader::loadFromParameters (entry.parameters, entry.name,
                                                processor.getAPVTS(), locked);
 
@@ -616,6 +681,10 @@ void MainComponent::loadHistoryEntry (const HeaderComponent::HistoryList::value_
 
     setPresetName (r.presetName);
     touchHistoryAsync (entry.id);
+
+    // le prompt de cette génération revient dans la barre (pour le retoucher / le relancer)
+    if (entry.prompt.isNotEmpty())
+        headerComponent->setPromptText (entry.prompt);
 
     // le panneau d'historique est hors de ce composant : on rend la main au clavier ici
     focusKeyboardSoon();
@@ -693,9 +762,9 @@ void MainComponent::refreshModelsAsync()
         return;
 
     juce::Thread::launch ([safe = juce::Component::SafePointer<MainComponent> (this),
-                           &be = backend]
+                           be = backend.shared_from_this()]
     {
-        const auto result = be.fetchAiModels();
+        const auto result = be->fetchAiModels();
 
         juce::MessageManager::callAsync ([safe, result]
         {
@@ -721,7 +790,8 @@ void MainComponent::refreshHistoryAsync()
                 if (safe != nullptr)
                     safe->headerComponent->setHistory (history);
             });
-        });
+        },
+        profileFailedHandler());
 }
 
 // Prévient le serveur que l'entrée vient d'être utilisée, puis recharge la liste.
@@ -733,9 +803,9 @@ void MainComponent::touchHistoryAsync (int entryId)
     headerComponent->moveHistoryToTop (entryId);   // mise à jour locale immédiate
 
     juce::Thread::launch ([safe = juce::Component::SafePointer<MainComponent> (this),
-                           &be = backend, entryId]
+                           be = backend.shared_from_this(), entryId]
     {
-        if (be.touchHistoryEntry (entryId))
+        if (be->touchHistoryEntry (entryId))
             return;
 
         juce::MessageManager::callAsync ([safe]
@@ -754,10 +824,37 @@ void MainComponent::touchHistoryAsync (int entryId)
 
 // Récupère GET /profile/me en arrière-plan (palette serveur + historique),
 // puis met à jour le header. Invité : rien à faire.
+bool MainComponent::isWindowActive() const
+{
+    // la fenêtre du plugin (ou de l'appli Standalone) a le focus de Windows
+    if (auto* peer = getPeer())
+        return peer->isFocused();
+
+    return false;
+}
+
+void MainComponent::timerCallback()
+{
+    const bool active = isWindowActive();
+    const bool justActivated = active && ! windowActive;
+    windowActive = active;
+
+    if (! justActivated || session.isGuest)
+        return;
+
+    const auto now = juce::Time::getMillisecondCounter();
+    if (now - lastProfileSyncMs < profileResyncMinMs)
+        return;   // on vient de le faire : pas de requête à chaque aller-retour entre fenêtres
+
+    refreshProfileAsync();
+}
+
 void MainComponent::refreshProfileAsync()
 {
     if (session.isGuest)
         return;
+
+    lastProfileSyncMs = juce::Time::getMillisecondCounter();
 
     backend.syncProfileParamsInBackground (session,
         [safe = juce::Component::SafePointer<MainComponent> (this)] (ProfileSnapshot snap)
@@ -772,13 +869,39 @@ void MainComponent::refreshProfileAsync()
                 safe->backend.resetPaletteSyncState (snap.session.paletteColours,
                                                      snap.session.paletteSlot);
 
+                // Profil du serveur : pseudo / e-mail modifiés sur le site depuis la dernière
+                // ouverture (avant, seul le fichier de session était mis à jour, pas l'affichage)
+                if (snap.session.pseudo.isNotEmpty())
+                    safe->session.pseudo = snap.session.pseudo;   // aussi l'auteur des presets exportés
+                if (snap.session.email.isNotEmpty())
+                    safe->session.email = snap.session.email;
+                safe->headerComponent->setUsername (safe->session.pseudo);
+
                 // <<< C'est ici que ça part au header >>>
                 safe->headerComponent->setPaletteFromServer (snap.session.paletteColours,
                                                              snap.session.paletteSlot);
                 safe->headerComponent->setAvatarUrl (snap.session.avatarUrl);
                 safe->headerComponent->setHistory (snap.history);
             });
+        },
+        profileFailedHandler());
+}
+
+std::function<void (bool)> MainComponent::profileFailedHandler()
+{
+    // thread de fond -> message thread. Seulement si le serveur est injoignable :
+    // un 401 (session expirée) a déjà son propre message au moment d'utiliser l'IA.
+    return [safe = juce::Component::SafePointer<MainComponent> (this)] (bool networkError)
+    {
+        if (! networkError)
+            return;
+
+        juce::MessageManager::callAsync ([safe]
+        {
+            if (safe != nullptr)
+                safe->headerComponent->setHistoryUnavailable (true);
         });
+    };
 }
 
 //==============================================================================
@@ -805,6 +928,26 @@ bool MainComponent::getAiPrompt (juce::String& prompt)
         return false;
     }
 
+    // trop long : refusé avant l'envoi, même limite que le backend (PROMPT_MAX_LENGTH)
+    if (prompt.trim().length() > AiConfig::maxPromptLength)
+    {
+        HarmoniaAlert::warning (this,
+                                Strings::Errors::PromptTooLong,
+                                BackendStrings::promptTooLong (AiConfig::maxPromptLength),
+                                HarmoniaAlert::Position::TopCenter);
+        return false;
+    }
+
+    // 1 ou 2 caractères ("a", "ok") : refusé avant d'appeler l'IA
+    if (! AiConfig::isPromptLongEnough (prompt))
+    {
+        HarmoniaAlert::warning (this,
+                                Strings::Errors::PromptTooShort,
+                                Strings::Errors::PromptTooShortAdvice,
+                                HarmoniaAlert::Position::TopCenter);
+        return false;
+    }
+
     return true;
 }
 
@@ -819,11 +962,13 @@ void MainComponent::doGenerateWithAi()
     // "latest" ou l'id du modele choisi dans le menu
     const juce::String backendName = headerComponent->getSelectedBackendName();
 
-    runAiRequest ([this, prompt, backendName]
+    // le thread garde le backend vivant ; il ne touche JAMAIS à `this` (la fenêtre peut
+    // se fermer, ou l'utilisateur se déconnecter, pendant les 5-12 s d'une génération)
+    runAiRequest ([be = backend.shared_from_this(), prompt, backendName]
                   {
-                      return backend.generatePreset (prompt, backendName);
+                      return be->generatePreset (prompt, backendName);
                   },
-                  {});
+                  {}, prompt);
 }
 
 //------------------------------------------------------------------------------
@@ -842,18 +987,19 @@ void MainComponent::doRefineWithAi()
     const juce::String currentJson =
         PresetLoader::saveToJsonString (processor.getAPVTS(), "current", pseudo);
 
-    runAiRequest ([this, prompt, currentJson, locked, backendName]
+    runAiRequest ([be = backend.shared_from_this(), prompt, currentJson, locked, backendName]
                   {
-                      return backend.refinePreset (prompt, currentJson, locked, backendName);
+                      return be->refinePreset (prompt, currentJson, locked, backendName);
                   },
-                  locked);
+                  locked, prompt);
 }
 
 //------------------------------------------------------------------------------
 // Partage entre Generate et Refine :
 // thread -> requete -> chargement du preset -> restauration des verrous.
 void MainComponent::runAiRequest (std::function<AiResult()> request,
-                                  juce::StringArray lockedIds)
+                                  juce::StringArray lockedIds,
+                                  const juce::String& prompt)
 {
     // Valeurs des parametres verrouilles AVANT la requete (thread UI)
     std::vector<std::pair<juce::String, float>> keep;
@@ -864,13 +1010,18 @@ void MainComponent::runAiRequest (std::function<AiResult()> request,
 
     headerComponent->setPresetName (Strings::Labels::GeneratingPreset);
 
+    // Requête lancée (clic sur Generate OU Entrée dans le prompt) : le clavier d'ordinateur
+    // rejoue des notes tout de suite. Prompt refusé (vide, trop court...) : on n'arrive pas
+    // ici, le focus reste dans le prompt pour le corriger.
+    focusKeyboardSoon();
+
     juce::Thread::launch ([safe = juce::Component::SafePointer<MainComponent> (this),
                            request = std::move (request),
-                           keep = std::move (keep)]
+                           keep = std::move (keep), prompt]
     {
         const auto result = request();
 
-        juce::MessageManager::callAsync ([safe, result, keep]
+        juce::MessageManager::callAsync ([safe, result, keep, prompt]
         {
             if (safe == nullptr)
                 return;
@@ -885,6 +1036,7 @@ void MainComponent::runAiRequest (std::function<AiResult()> request,
             for (const auto& [id, value] : keep)
                 locked.add (id);
 
+            safe->processor.getPatchUndo().checkpoint();   // Ctrl+Z revient au patch d'avant la génération
             auto r = PresetLoader::loadFromJsonString (result.json,
                                                     safe->processor.getAPVTS(),
                                                     locked,
@@ -913,7 +1065,15 @@ void MainComponent::runAiRequest (std::function<AiResult()> request,
 
             // Le serveur a renvoye l'entree creee : pas besoin de GET /profile/me.
             if (result.historyEntry.has_value())
-                safe->headerComponent->addHistoryEntry (*result.historyEntry);
+            {
+                // le serveur ne renvoie pas le prompt : on le joint, pour le remettre
+                // dans la barre quand on rechargera cette entrée
+                auto entry = *result.historyEntry;
+                if (entry.prompt.isEmpty())
+                    entry.prompt = prompt.trim();
+
+                safe->headerComponent->addHistoryEntry (entry);
+            }
             else
                 safe->refreshHistoryAsync();   // filet de securite
         });
@@ -929,18 +1089,26 @@ void MainComponent::showAiError (const AiResult& result)
     switch (result.error)
     {
         case AiResult::Error::Network:
-            message = Strings::Errors::NetworkError;
-            advice  = Strings::Errors::NetworkErrorAdvice;
+            // pas de connexion, ou serveur trop lent (le message le dit et dit quoi faire)
+            message = result.errorMessage.isNotEmpty() ? result.errorMessage : Strings::Errors::NetworkError;
+            advice  = message == Strings::Errors::NetworkError ? Strings::Errors::NetworkErrorAdvice : juce::String();
             break;
 
         case AiResult::Error::HttpError:
-            message = Strings::Errors::AiServerError;
+            // message précis venu du code d'erreur du backend (limite de requêtes, modèle qui ne
+            // répond pas, prompt trop long...) ; il dit déjà quoi faire
+            message = result.errorMessage.isNotEmpty() ? result.errorMessage : Strings::Errors::AiServerError;
+            advice  = result.errorMessage.isNotEmpty() ? juce::String() : Strings::Errors::PleaseTryAgainLater;
             break;
 
         case AiResult::Error::SessionExpired:
-            message = "Session expired";
-            advice  = "Please log in again.";
-            break;
+            // Simple alerte : on reste sur le synthé (son, presets, aléatoire marchent encore),
+            // seule l'IA a besoin d'une nouvelle connexion
+            HarmoniaAlert::warning (this, Strings::Errors::SessionExpired,
+                                    Strings::Errors::SessionExpiredAdvice,
+                                    HarmoniaAlert::Position::Center);
+            restorePresetLabel();
+            return;
 
         case AiResult::Error::NoSession:
             message = "Not connected";
@@ -963,7 +1131,9 @@ void MainComponent::showAiError (const AiResult& result)
             break;
     }
 
-    HarmoniaAlert::error (this, Strings::Errors::AiError, message + "\n\n" + advice, HarmoniaAlert::Position::Center);
+    HarmoniaAlert::error (this, Strings::Errors::AiError,
+                          advice.isNotEmpty() ? message + "\n\n" + advice : message,
+                          HarmoniaAlert::Position::Center);
 
     restorePresetLabel();
 }
@@ -1044,6 +1214,7 @@ void MainComponent::resized()
     layoutLfo();
     layoutOsc2();
     layoutFx();
+    layoutDx7Veils();
 }
 
 //==============================================================================

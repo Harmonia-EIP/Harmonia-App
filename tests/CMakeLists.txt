@@ -19,7 +19,10 @@ add_executable(Harmonia_Tests EXCLUDE_FROM_ALL
     FocusTests.cpp
     KeyboardTests.cpp
     OutputTests.cpp
+    ThemeTests.cpp
     SnapshotTests.cpp
+    StressTests.cpp
+    HostingTests.cpp
     ${PLUGIN_SOURCES}
     ${MSFA_SOURCES})
 
@@ -32,7 +35,14 @@ target_compile_definitions(Harmonia_Tests PRIVATE
     $<TARGET_PROPERTY:Harmonia,COMPILE_DEFINITIONS>
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
-    JUCE_MODAL_LOOPS_PERMITTED=1)
+    JUCE_MODAL_LOOPS_PERMITTED=1
+    # HostingTests : les tests chargent le VRAI Harmonia.vst3 comme le fait un DAW
+    JUCE_PLUGINHOST_VST3=1
+    # chemin du bundle .vst3 tel que JUCE le construit (propriété posée par juce_add_plugin)
+    HARMONIA_VST3_PATH="$<GENEX_EVAL:$<TARGET_PROPERTY:Harmonia_VST3,JUCE_PLUGIN_ARTEFACT_FILE>>")
+
+# le bundle VST3 doit exister avant de lancer les tests qui le chargent
+add_dependencies(Harmonia_Tests Harmonia_VST3)
 
 target_link_libraries(Harmonia_Tests PRIVATE
     HarmoniaAssets
@@ -46,6 +56,11 @@ target_link_libraries(Harmonia_Tests PRIVATE
     juce::juce_core
     juce::juce_dsp
     Catch2::Catch2)   # pas WithMain : on a notre propre main
+
+# StressTests : mesure de la mémoire du process (GetProcessMemoryInfo)
+if (WIN32)
+    target_link_libraries(Harmonia_Tests PRIVATE psapi)
+endif()
 
 # Étape 1 : compiler l'exécutable de tests
 add_test(NAME build_tests

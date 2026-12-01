@@ -40,12 +40,28 @@ void HistoryPicker::setItems (const HistoryItems& newItems)
 void HistoryPicker::setInteractive (bool shouldBeInteractive)
 {
     interactive = shouldBeInteractive;
-    setMouseCursor (interactive ? juce::MouseCursor::PointingHandCursor
+    setMouseCursor (interactive || unavailable ? juce::MouseCursor::PointingHandCursor
                                 : juce::MouseCursor::NormalCursor);
 
     if (! interactive)
         closeMenu();
 
+    repaint();
+}
+
+void HistoryPicker::setUnavailable (bool shouldBeUnavailable)
+{
+    if (unavailable == shouldBeUnavailable)
+        return;
+
+    unavailable = shouldBeUnavailable;
+
+    if (unavailable)
+        closeMenu();
+
+    // cliquable pour lire le message, même si la liste est vide
+    setMouseCursor (unavailable || interactive ? juce::MouseCursor::PointingHandCursor
+                                               : juce::MouseCursor::NormalCursor);
     repaint();
 }
 
@@ -219,10 +235,12 @@ void HistoryPicker::paint (juce::Graphics& g)
     g.setColour (HarmoniaPalette::border.interpolatedWith (acc.withAlpha (0.85f), lit));
     g.drawRoundedRectangle (b.reduced (0.5f), r, 1.0f);
 
-    if (! interactive)
+    if (! interactive && ! unavailable)   // hors ligne : le "!" reste bien lisible
         g.beginTransparencyLayer (0.55f);
 
-    const auto txt = items.size() > 99 ? juce::String ("99+") : getValueText();
+    // hors ligne : "!" à la place du nombre (le nombre affiché serait faux)
+    const auto txt = unavailable ? juce::String ("!")
+                                 : items.size() > 99 ? juce::String ("99+") : getValueText();
     const auto font = juce::Font (juce::FontOptions (12.5f).withStyle ("Bold"));
     const float textW = (float) juce::GlyphArrangement::getStringWidthInt (font, txt);
 
@@ -252,13 +270,14 @@ void HistoryPicker::paint (juce::Graphics& g)
         card (0.0f,            7.0f,            acc.brighter (0.25f * lit).withAlpha (0.95f), acc.withAlpha (0.14f));
     }
 
-    auto valueCol = HarmoniaPalette::textPrimary.interpolatedWith (acc.brighter (0.3f), h);
+    auto valueCol = unavailable ? HarmoniaPalette::warm
+                                : HarmoniaPalette::textPrimary.interpolatedWith (acc.brighter (0.3f), h);
 
     g.setColour (valueCol);
     g.setFont (font);
     g.drawText (txt, juce::Rectangle<float> (startX + iconW + gapIT, b.getY(), textW + 4.0f, b.getHeight()),
                 juce::Justification::centredLeft, false);
 
-    if (! interactive)
+    if (! interactive && ! unavailable)   // hors ligne : le "!" reste bien lisible
         g.endTransparencyLayer();
 }

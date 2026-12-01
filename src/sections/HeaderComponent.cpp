@@ -9,16 +9,11 @@ HeaderComponent::HeaderComponent (const UserSession& s, AIModelList initialModel
     : session (s), models (std::move (initialModels))
 {
     // Titre
-    juce::String username = session.pseudo.isNotEmpty()
-        ? session.pseudo
-        : Strings::Errors::NoUserConnected;
-
-    titleLabel.setText (username.toUpperCase(), juce::dontSendNotification);
+    setUsername (session.pseudo);
     titleLabel.setFont (juce::Font (juce::FontOptions (17.0f).withStyle ("Bold"))
                             .withExtraKerningFactor (0.10f));
     titleLabel.setBorderSize ({ 0, 0, 0, 5 });
     titleLabel.setMinimumHorizontalScale (1.0f);
-    titleLabel.setTooltip (username);
     addAndMakeVisible (titleLabel);
 
     // Preset
@@ -45,8 +40,15 @@ HeaderComponent::HeaderComponent (const UserSession& s, AIModelList initialModel
 
     // Historique : vide au départ, rempli par setHistory() quand le profil arrive
     historyPicker.setInteractive (false);
-    historyPicker.setTooltip (session.isGuest ? "Sign in to see your history"
-                                              : "Generation & Refinement History");
+    updateHistoryTooltip();
+
+    // Serveur injoignable : un clic explique pourquoi l'historique est vide
+    historyPicker.onUnavailableClick = [this]
+    {
+        HarmoniaAlert::warning (this, Strings::History::OfflineTitle,
+                                Strings::History::OfflineAdvice,
+                                HarmoniaAlert::Position::TopCenter);
+    };
 
     // Le picker ne renvoie que des index : on les traduit ici en entrées complètes
     historyPicker.onSelect = [this] (int index)
@@ -229,6 +231,17 @@ void HeaderComponent::setHistory (const HistoryList& entries)
 {
     historyEntries = entries;
 
+    // prompts connus localement, pour les entrées que le serveur renvoie sans prompt
+    for (auto& e : historyEntries)
+    {
+        if (e.prompt.isNotEmpty())
+            knownPrompts[e.id] = e.prompt;
+        else if (const auto it = knownPrompts.find (e.id); it != knownPrompts.end())
+            e.prompt = it->second;
+    }
+
+    historyPicker.setUnavailable (false);   // une liste est arrivée : le serveur répond
+
     DBG ("HeaderComponent: " << (int) historyEntries.size() << " history entries received");
 
     HistoryItems items;
@@ -246,6 +259,38 @@ void HeaderComponent::setHistory (const HistoryList& entries)
 
     historyPicker.setItems (items);
     historyPicker.setInteractive (! session.isGuest && ! items.empty());
+    updateHistoryTooltip();
+}
+
+void HeaderComponent::setHistoryUnavailable (bool unavailable)
+{
+    if (session.isGuest)
+        return;
+
+    historyPicker.setUnavailable (unavailable);
+    updateHistoryTooltip();
+}
+
+void HeaderComponent::updateHistoryTooltip()
+{
+    namespace H = Strings::History;
+
+    if (session.isGuest)
+        historyPicker.setTooltip (H::GuestTip);
+    else if (historyPicker.isUnavailable())
+        historyPicker.setTooltip (H::OfflineTip);
+    else if (historyEntries.empty())
+        historyPicker.setTooltip (H::EmptyTip);
+    else
+        historyPicker.setTooltip (H::DefaultTip);
+}
+
+void HeaderComponent::setPromptText (const juce::String& text)
+{
+    promptEditor.setText (text, false);
+    promptEditor.applyFontToAllText (PromptFont::make (mode == Mode::Refine));
+    promptEditor.moveCaretToEnd();
+    startTimerHz (60);   // l'égaliseur s'efface : il y a du texte
 }
 
 void HeaderComponent::moveHistoryToTop (int id)
@@ -270,6 +315,20 @@ void HeaderComponent::addHistoryEntry (const HistoryEntry& e)
         historyEntries.resize (maxHistoryEntries);
 
     setHistory (historyEntries);
+}
+
+void HeaderComponent::setUsername (const juce::String& username)
+{
+    const auto shown = username.isNotEmpty() ? username : Strings::Errors::NoUserConnected;
+
+    if (shown.toUpperCase() == titleLabel.getText())
+        return;
+
+    titleLabel.setText (shown.toUpperCase(), juce::dontSendNotification);
+    titleLabel.setTooltip (shown);   // pseudo complet, s'il est coupé à l'affichage
+
+    if (getWidth() > 0)
+        resized();   // la largeur du pseudo est bornée par le layout de gauche
 }
 
 void HeaderComponent::setPaletteFromServer (const juce::StringArray& hexColours, int activeSlot)

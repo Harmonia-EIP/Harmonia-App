@@ -313,3 +313,221 @@ TEST_CASE ("Volume : jamais verrouillable pour l'IA, jamais cible des flèches",
     pump();
     CHECK (f.ui.getArrowTarget() == nullptr);
 }
+
+TEST_CASE ("Info-bulles : le choix survolé d'un sélecteur, selon le niveau", "[ui][selector][tooltips]")
+{
+    HarmoniaAudioProcessor proc;
+    auto& a = proc.getAPVTS();
+
+    FilterTypeSelector filter (a, HarmoniaParams::IDs::filterType);
+    WaveformSelector   wave   (a, HarmoniaParams::IDs::osc1Waveform);
+
+    filter.setHoveredIndexForTest (0);
+    CHECK (filter.getTooltip() == "Filter Type: Low-pass");
+
+    wave.setHoveredIndexForTest (2);
+    CHECK (wave.getTooltip().endsWith ("Saw"));
+
+    wave.setHoveredIndexForTest (-1);   // rien de survolé (ou bande du cadenas)
+    CHECK (wave.getTooltip().isEmpty());
+
+    // niveaux : "seulement l'audio" garde ces info-bulles, "aucune" les retire
+    Tooltips::level = Tooltips::Level::AudioOnly;
+    CHECK (filter.getTooltip() == "Filter Type: Low-pass");
+    CHECK (Tooltips::filter (Tooltips::Kind::Interface, "x").isEmpty());
+
+    Tooltips::level = Tooltips::Level::None;
+    CHECK (filter.getTooltip().isEmpty());
+
+    Tooltips::level = Tooltips::Level::All;   // ne pas laisser l'état global modifié
+}
+
+TEST_CASE ("Header : le pseudo affiché suit le profil du serveur", "[ui]")
+{
+    UserSession s;
+    s.isGuest = false;
+    s.pseudo  = "old_name";
+
+    HeaderComponent header (s, {});
+    header.setSize (900, 76);
+    CHECK (header.getDisplayedUsername() == "OLD_NAME");
+
+    header.setUsername ("new_name");
+    CHECK (header.getDisplayedUsername() == "NEW_NAME");
+}
+
+TEST_CASE ("Ctrl+Z / Ctrl+Y depuis l'interface (le piano a le focus)", "[ui][undo]")
+{
+    OnScreen f;
+    auto* knob = findByParam<KnobControl> (f.ui, HarmoniaParams::IDs::oscMix);
+    auto* param = f.proc.getAPVTS().getParameter (HarmoniaParams::IDs::oscMix);
+    REQUIRE (knob != nullptr);
+
+    param->setValueNotifyingHost (0.3f);
+
+    // clic sur le knob (point d'annulation) puis changement
+    const auto pos = knob->getLocalBounds().getCentre().toFloat();
+    const auto now = juce::Time::getCurrentTime();
+    f.ui.mouseDown (juce::MouseEvent (juce::Desktop::getInstance().getMainMouseSource(), pos, juce::ModifierKeys(),
+                                      0.0f, 0.0f, 0.0f, 0.0f, 0.0f, knob, knob, now, pos, now, 1, false));
+    param->setValueNotifyingHost (0.8f);
+
+    const juce::ModifierKeys ctrl (juce::ModifierKeys::commandModifier);
+    CHECK (f.ui.keyPressed (juce::KeyPress ('Z', ctrl, 0)));
+    CHECK (param->getValue() == Catch::Approx (0.3f).margin (1e-4));
+
+    CHECK (f.ui.keyPressed (juce::KeyPress ('Y', ctrl, 0)));
+    CHECK (param->getValue() == Catch::Approx (0.8f).margin (1e-4));
+
+    // sans Ctrl : pas pour nous
+    CHECK_FALSE (f.ui.keyPressed (juce::KeyPress ('Z', {}, 'z')));
+}
+
+TEST_CASE ("DX7 : badge et panneaux grisés expliquent pourquoi au survol", "[ui][tooltips]")
+{
+    OnScreen f;
+    f.proc.getAPVTS().getParameter (HarmoniaParams::IDs::engine)->setValueNotifyingHost (1.0f);   // patch DX7
+    pump();
+
+    std::vector<TooltipVeil*> veils;
+    std::function<void (juce::Component&)> collect = [&] (juce::Component& c)
+    {
+        for (auto* child : c.getChildren())
+        {
+            if (auto* v = dynamic_cast<TooltipVeil*> (child)) veils.push_back (v);
+            collect (*child);
+        }
+    };
+    collect (f.ui);
+
+    REQUIRE (veils.size() == 6);   // Osc 1, Filter, LFO, Osc 2, Effects, Amp Envelope
+    for (auto* v : veils)
+    {
+        CHECK (v->isVisible());
+        CHECK (v->getTooltip().contains ("DX7"));
+    }
+
+    auto* badge = findFirst<EngineBadge> (f.ui);
+    REQUIRE (badge != nullptr);
+    CHECK (badge->getTooltip().contains ("DX7"));
+
+    // retour en analogique : plus de calques
+    f.proc.getAPVTS().getParameter (HarmoniaParams::IDs::engine)->setValueNotifyingHost (0.0f);
+    pump();
+    for (auto* v : veils)
+        CHECK_FALSE (v->isVisible());
+}
+
+// ============================================================
+// Retours ATP : prompt de l'historique, historique hors ligne
+// ============================================================
+
+namespace
+{
+    UserSession account()
+    {
+        UserSession s;
+        s.isGuest = false;
+        s.pseudo  = "user";
+        s.accessToken = "token";
+        return s;
+    }
+}
+
+TEST_CASE ("Historique : charger une entrée remet son prompt dans la barre", "[ui][history]")
+{
+    OnScreen f;
+    auto* header = findFirst<HeaderComponent> (f.ui);
+    REQUIRE (header != nullptr);
+    REQUIRE (header->onHistorySelected);
+
+    auto& prompt = header->getPromptEditor();
+    prompt.setText ("something else", false);
+
+    HistoryEntry e;
+    e.id = 7;
+    e.name = "Warm Pad";
+    e.type = "generate";
+    e.prompt = "warm analog pad with slow attack";
+    e.parameters = { { "osc_mix", 0.25f } };
+
+    header->onHistorySelected (e);
+    pump();
+    CHECK (prompt.getText() == e.prompt);
+
+    // entrée sans prompt (ancienne entrée du serveur) : la barre n'est pas vidée
+    HistoryEntry old = e;
+    old.id = 8;
+    old.prompt = {};
+    header->onHistorySelected (old);
+    pump();
+    CHECK (prompt.getText() == e.prompt);
+}
+
+TEST_CASE ("Historique : le prompt d'une génération survit au rechargement de la liste", "[ui][history]")
+{
+    HeaderComponent header (account(), {});
+    header.setSize (1200, 76);
+
+    // génération faite depuis le plugin : le prompt est joint à l'entrée
+    HistoryEntry fresh;
+    fresh.id = 42;
+    fresh.name = "Bass";
+    fresh.type = "generate";
+    fresh.prompt = "deep sub bass";
+    header.addHistoryEntry (fresh);
+
+    // puis GET /profile/me renvoie la même entrée, sans prompt (le serveur ne le stocke pas)
+    HistoryEntry fromServer = fresh;
+    fromServer.prompt = {};
+
+    HistoryEntry selected;
+    header.onHistorySelected = [&] (const HistoryEntry& e) { selected = e; };
+    header.setHistory ({ fromServer });
+
+    header.getHistoryPicker().onSelect (0);
+    CHECK (selected.id == 42);
+    CHECK (selected.prompt == "deep sub bass");
+}
+
+TEST_CASE ("Historique : serveur injoignable = état clair, puis retour à la normale", "[ui][history]")
+{
+    HeaderComponent header (account(), {});
+    header.setSize (1200, 76);
+    auto& picker = header.getHistoryPicker();
+
+    CHECK_FALSE (picker.isUnavailable());
+    CHECK (picker.getTooltip() == Strings::History::EmptyTip);
+
+    header.setHistoryUnavailable (true);
+    CHECK (picker.isUnavailable());
+    CHECK (picker.getTooltip() == Strings::History::OfflineTip);
+    CHECK (picker.getTooltip().contains ("connection"));
+
+    // cliquable même vide : explique au lieu de ne rien faire
+    bool explained = false;
+    picker.onUnavailableClick = [&] { explained = true; };
+    const juce::Point<float> pos (10.0f, 10.0f);
+    const auto now = juce::Time::getCurrentTime();
+    picker.mouseDown (juce::MouseEvent (juce::Desktop::getInstance().getMainMouseSource(), pos,
+                                        juce::ModifierKeys(), 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+                                        &picker, &picker, now, pos, now, 1, false));
+    CHECK (explained);
+
+    // la connexion revient : la liste arrive et l'état hors ligne disparaît
+    HistoryEntry e;
+    e.id = 1;
+    e.name = "Pad";
+    e.type = "generate";
+    header.setHistory ({ e });
+    CHECK_FALSE (picker.isUnavailable());
+    CHECK (picker.getTooltip() == Strings::History::DefaultTip);
+}
+
+TEST_CASE ("Historique : un invité ne passe jamais en état hors ligne", "[ui][history]")
+{
+    HeaderComponent header (guest(), {});
+    header.setHistoryUnavailable (true);
+    CHECK_FALSE (header.getHistoryPicker().isUnavailable());
+    CHECK (header.getHistoryPicker().getTooltip() == Strings::History::GuestTip);
+}

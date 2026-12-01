@@ -16,6 +16,7 @@ namespace ErrorCodes
     inline const juce::String ProfileNotFound    { "PROFILE_NOT_FOUND" };
     inline const juce::String NoPermission       { "NO_PERMISSION" };
     inline const juce::String ValidationError    { "VALIDATION_ERROR" };
+    inline const juce::String RateLimited        { "RATE_LIMITED" };
 
     inline bool isTokenError (const juce::String& code)
     {

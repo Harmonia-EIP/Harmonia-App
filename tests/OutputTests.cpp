@@ -97,8 +97,8 @@ TEST_CASE ("Sortie: paramètre de volume, défaut 0 dB, texte lisible", "[output
 
 TEST_CASE ("Sortie: baisser le volume baisse le niveau", "[output]")
 {
-    // -12 et -24 dB : assez bas pour que le limiteur ne travaille pas (le moteur sort
-    // déjà vers +2 dBFS sur une note), le rapport doit donc être exactement de 12 dB
+    // -12 et -24 dB (+ la marge moteur de -12 dB) : bien sous le limiteur, le rapport
+    // doit donc être exactement de 12 dB
     HarmoniaAudioProcessor mid, low;
     setDb (mid, -12.0f);
     setDb (low, -24.0f);
@@ -126,8 +126,21 @@ TEST_CASE ("Sortie: patch trop fort + volume max = jamais au-dessus de 0 dBFS", 
 
     const float peak = playPeak (p);
 
-    CHECK (peak > 0.5f);
+    CHECK (peak > 0.1f);    // le son est bien là (la marge de -12 dB le baisse)
     CHECK (peak <= 1.0f);
+}
+
+TEST_CASE ("Sortie: marge de -12 dB, une note seule ne touche plus le limiteur", "[output]")
+{
+    CHECK (harmonia::output::engineHeadroomDb == Catch::Approx (-12.0f));
+
+    // avant : une note à vélocité moyenne sortait vers +2 dBFS et passait dans le limiteur
+    HarmoniaAudioProcessor p;   // volume par défaut (0 dB)
+    const float peak = playPeak (p, 60, { 60 }, 0.4f);
+
+    INFO ("crête : " << peak);
+    CHECK (peak > 0.01f);
+    CHECK (peak < harmonia::output::limiterThreshold);
 }
 
 TEST_CASE ("Sortie: le vumètre reçoit la crête puis repart de zéro", "[output]")

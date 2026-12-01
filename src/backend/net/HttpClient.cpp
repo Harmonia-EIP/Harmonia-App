@@ -17,6 +17,7 @@ namespace
             out.networkError        = true;
             out.networkErrorCode    = (int) r.error.code;
             out.networkErrorMessage = juce::String (r.error.message);
+            out.timedOut            = r.error.code == cpr::ErrorCode::OPERATION_TIMEDOUT;
         }
 
         return out;

@@ -482,6 +482,11 @@ namespace harmonia
 
     void Effects::process (const AnalogPatch& p, float* left, float* right, int numSamples) noexcept
     {
+        // pas encore préparés (hôte qui envoie de l'audio avant prepareToPlay) : les tampons
+        // sont vides, et "index % taille" diviserait par zéro. Le son passe tel quel.
+        if (chorus[0].empty() || echo[0].empty() || lines[0].empty() || predelay.empty() || rate <= 0.0)
+            return;
+
         const double chorusMix = p[chorus_mix];
         const double echoSamples = std::max (1.0, p[delay_time] * 1e-3 * rate);
         const double echoFeedback = p[delay_feedback], echoMix = p[delay_mix];

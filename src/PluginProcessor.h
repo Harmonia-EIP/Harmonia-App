@@ -39,6 +39,7 @@
 #include "components/OscilloscopeComponent.h"
 #include "backend/BackendManager.h"
 #include "engine/OutputStage.h"
+#include "tools/PatchUndo.h"
 
 #include <atomic>
 
@@ -255,9 +256,12 @@ public:
      * juce::Component::SafePointer + MessageManager::callAsync, because
      * the editor can be closed while a request is in flight.
      */
+    /** Annuler / rétablir sur le patch (Ctrl+Z / Ctrl+Y). Vit avec le plugin, pas avec la fenêtre. */
+    PatchUndo& getPatchUndo() noexcept { return patchUndo; }
+
     BackendManager& getBackend()
     {
-        return backend;
+        return *backend;
     }
 
     /**
@@ -276,11 +280,18 @@ public:
      */
     float takeOutputPeak() noexcept { return outputPeak.exchange (0.0f); }
 
+    /** Nombre de fois où une valeur non finie (NaN, infini) a été interceptée en sortie
+        (voix et effets remis à zéro à chaque fois). 0 en temps normal. */
+    int getNonFiniteRecoveries() const noexcept { return nonFiniteRecoveries.load(); }
+
 private:
     /**
      * AudioProcessorValueTreeState storing all plugin parameters.
      */
     juce::AudioProcessorValueTreeState apvts;
+
+    /** Historique annuler / rétablir des actions de l'utilisateur (après apvts : il le lit). */
+    PatchUndo patchUndo { apvts };
 
     /** Physical value of every charter v3 parameter (audio thread). */
     HarmoniaParams::AtomicRefs paramRefs;
@@ -314,13 +325,26 @@ private:
     /** Plus haute crête de sortie depuis la dernière lecture du vumètre. */
     std::atomic<float> outputPeak { 0.0f };
 
-    /** Volume + limiteur doux sur tout le buffer (les deux moteurs). */
-    void applyOutputStage (juce::AudioBuffer<float>& buffer, int numSamples) noexcept;
+    /** Volume + limiteur doux sur tout le buffer (les deux moteurs).
+        Renvoie false si une valeur non finie a été remplacée par du silence. */
+    bool applyOutputStage (juce::AudioBuffer<float>& buffer, int numSamples) noexcept;
+
+    /** Gain total de sortie : marge moteur (-12 dB) + volume choisi. Le volume au minimum
+        (-60 dB ou moins) coupe toujours complètement le son. */
+    static float outputGainFor (float volumeDb) noexcept
+    {
+        if (volumeDb <= harmonia::output::silenceDb)
+            return 0.0f;
+
+        return harmonia::output::dbToGain (volumeDb + harmonia::output::engineHeadroomDb);
+    }
+
+    std::atomic<int> nonFiniteRecoveries { 0 };
 
     /**
      * Optional oscilloscope visualization target.
      */
-    juce::Component::SafePointer<OscilloscopeComponent> oscilloscope = nullptr;
+    OscilloscopeComponent* oscilloscope = nullptr;   // protégé par oscLock (UI : bloquant, audio : try-lock)
 
     /**
      * Synchronization lock protecting oscilloscope access.
@@ -331,7 +355,7 @@ private:
      * Backend facade (auth, session, AI, palette sync).
      * Owned here so it survives the editor being closed and reopened.
      */
-    BackendManager backend;
+    std::shared_ptr<BackendManager> backend = std::make_shared<BackendManager>();
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(HarmoniaAudioProcessor)
 };

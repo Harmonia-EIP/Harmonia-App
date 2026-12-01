@@ -29,7 +29,10 @@ void OscilloscopeComponent::pushBuffer (const juce::AudioBuffer<float>& buffer,
     const float* ch0 = buffer.getReadPointer (0, startSample);
     const float* ch1 = (chs > 1) ? buffer.getReadPointer (1, startSample) : nullptr;
 
-    const juce::ScopedLock sl (lock);
+    // thread audio : jamais bloquant ; si l'interface copie le tampon, on saute ce bloc
+    const juce::ScopedTryLock sl (lock);
+    if (! sl.isLocked())
+        return;
 
     for (int i = 0; i < numSamples; ++i)
     {

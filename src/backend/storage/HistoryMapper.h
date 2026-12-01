@@ -36,6 +36,7 @@ namespace HistoryMapper
         h.modelName  = str ("model_name");
         h.createdAt  = str ("created_at");
         h.lastUsedAt = str ("last_used_at");
+        h.prompt     = str ("prompt");   // absent tant que le backend ne le stocke pas
 
         if (e.contains ("parameters"))
             h.parameters = readParameters (e["parameters"]);

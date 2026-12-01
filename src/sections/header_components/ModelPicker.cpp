@@ -89,8 +89,8 @@ void ModelPicker::showMenu()
     const auto b = getLocalBounds().toFloat().reduced (1.0f);
 
     juce::PopupMenu menu;
-    menu.setLookAndFeel (&menuLnF);
-    menuLnF.setIconColumnWidth ((int) b.getHeight());   // pastille / texte alignés sur le picker
+    menu.setLookAndFeel (menuLnF.get());
+    menuLnF->setIconColumnWidth ((int) b.getHeight());   // pastille / texte alignés sur le picker
 
     for (const auto& it : items)
         menu.addItem (it.id, it.name, true, it.id == selectedId);
@@ -104,8 +104,9 @@ void ModelPicker::showMenu()
                             .withMinimumWidth (getWidth() - 2)
                             .withMaximumNumColumns (1)
                             .withStandardItemHeight (36),
-                        [safe = juce::Component::SafePointer<ModelPicker> (this)] (int result)
+                        [safe = juce::Component::SafePointer<ModelPicker> (this), lnf = menuLnF] (int result)
     {
+        juce::ignoreUnused (lnf);   // garde le look-and-feel vivant jusqu'à la fermeture du menu
         if (safe == nullptr)
             return;
 
