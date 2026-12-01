@@ -3,10 +3,8 @@ name: CI
 on:
   pull_request:
     branches: [dev, main]
-  # chaque push de branche lance la compilation + les tests (sauf main : build-deploy.yml
-  # appelle déjà ce workflow avant de déployer)
   push:
-    branches: ['**', '!main']
+    branches: [dev]
   # Appelé par build-deploy.yml : rien ne part en production sans tests verts
   workflow_call:
 
