@@ -26,6 +26,8 @@
 #include "header_components/PromptEditor.h"
 #include "header_components/RandomizeButton.h"
 
+#include <map>
+
 // Label dont le tooltip est calculé à la demande : toujours à jour,
 // et présent seulement si le texte est coupé par les "..."
 class PresetLabel : public juce::Label
@@ -71,6 +73,7 @@ public:
     juce::Button& getLogoutButton()   { return homeButton; }
     juce::Button& getLogoButton()     { return logoButton; }
     juce::Button& getRandomButton()   { return randomButton; }
+    HistoryPicker& getHistoryPicker() { return historyPicker; }
 
     juce::TextEditor& getPromptEditor()    { return promptEditor; }
     juce::Label&      getPresetLabel()     { return presetLabel; }
@@ -78,6 +81,9 @@ public:
 
     Mode getMode() const { return mode; }
     void setMode (Mode m, bool notify = true);
+
+    /** Remet un texte dans la barre de prompt (chargement d'une entrée de l'historique). */
+    void setPromptText (const juce::String& text);
     void restoreSlot (int slot);
     void reapplyTheme();
 
@@ -126,6 +132,10 @@ public:
     // et remplit le menu déroulant Historique.
     void setHistory (const HistoryList& entries);
 
+    /** Historique impossible à charger (serveur injoignable) : capsule "!" + message au clic.
+        Repasse à false dès qu'un historique arrive (setHistory). */
+    void setHistoryUnavailable (bool unavailable);
+
     // Reçoit la palette du serveur (3 hex "#RRGGBB" + slot actif 0..2).
     // Ignorée si la liste n'a pas exactement 3 couleurs ou si c'est un invité.
     // NE déclenche PAS onPaletteChanged (pas de renvoi inutile au serveur).
@@ -167,6 +177,12 @@ private:
     AIModelList models;          // doit rester APRES `session` (ordre d'initialisation)
 
     HistoryList historyEntries;  // historique reçu du serveur (source de vérité)
+
+    // Prompts des générations faites depuis ce plugin, par id d'entrée : le serveur ne les
+    // renvoie pas (encore) dans l'historique, on les garde pour les remettre dans la barre.
+    std::map<int, juce::String> knownPrompts;
+
+    void updateHistoryTooltip();
 
     // true pendant l'application d'une palette venant du serveur : coupe onPaletteChanged
     bool applyingServerPalette = false;

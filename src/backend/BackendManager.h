@@ -93,7 +93,9 @@ public:
     ProfileResult getProfile();
 
     /** Resync de la session depuis GET /profile/me, sur un thread de fond. */
-    void syncProfileParamsInBackground (const UserSession& session, std::function<void (ProfileSnapshot)> onDone);
+    /** onFailed (optionnel, thread de fond) : profil non chargé ; true = serveur injoignable. */
+    void syncProfileParamsInBackground (const UserSession& session, std::function<void (ProfileSnapshot)> onDone,
+                                        std::function<void (bool networkError)> onFailed = {});
 
     /** Palette, bloquant. Refuse invités et palettes invalides. */
     ProfileResult updatePalette (const juce::StringArray& colours, int slot);

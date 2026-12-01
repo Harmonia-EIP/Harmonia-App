@@ -58,7 +58,7 @@ void HarmoniaAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlo
     effectsScratch.setSize (2, juce::jmax (1, samplesPerBlock));
 
     outputGain.reset (sampleRate, 0.05);   // 50 ms : pas de clic quand on tourne le knob
-    outputGain.setCurrentAndTargetValue (harmonia::output::dbToGain (outputVolumeDb->load()));
+    outputGain.setCurrentAndTargetValue (outputGainFor (outputVolumeDb->load()));
 }
 
 void HarmoniaAudioProcessor::releaseResources() {}
@@ -157,7 +157,7 @@ void HarmoniaAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer,
 bool HarmoniaAudioProcessor::applyOutputStage (juce::AudioBuffer<float>& buffer, int numSamples) noexcept
 {
     bool allFinite = true;
-    outputGain.setTargetValue (harmonia::output::dbToGain (outputVolumeDb->load()));
+    outputGain.setTargetValue (outputGainFor (outputVolumeDb->load()));
 
     const int numChannels = buffer.getNumChannels();
     auto* const* channels = buffer.getArrayOfWritePointers();

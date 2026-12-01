@@ -124,9 +124,10 @@ bool BackendManager::touchHistoryEntry (int entryId)
 // `onDone` est appelé sur un thread du pool : l'appelant doit repasser
 // sur le message thread (SafePointer + MessageManager::callAsync).
 void BackendManager::syncProfileParamsInBackground (const UserSession& session,
-                                                    std::function<void (ProfileSnapshot)> onDone)
+                                                    std::function<void (ProfileSnapshot)> onDone,
+                                                    std::function<void (bool)> onFailed)
 {
-    profileService->refreshSessionAsync (session, std::move (onDone));
+    profileService->refreshSessionAsync (session, std::move (onDone), std::move (onFailed));
 }
 
 //================================================

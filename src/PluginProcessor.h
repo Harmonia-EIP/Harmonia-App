@@ -329,6 +329,16 @@ private:
         Renvoie false si une valeur non finie a été remplacée par du silence. */
     bool applyOutputStage (juce::AudioBuffer<float>& buffer, int numSamples) noexcept;
 
+    /** Gain total de sortie : marge moteur (-12 dB) + volume choisi. Le volume au minimum
+        (-60 dB ou moins) coupe toujours complètement le son. */
+    static float outputGainFor (float volumeDb) noexcept
+    {
+        if (volumeDb <= harmonia::output::silenceDb)
+            return 0.0f;
+
+        return harmonia::output::dbToGain (volumeDb + harmonia::output::engineHeadroomDb);
+    }
+
     std::atomic<int> nonFiniteRecoveries { 0 };
 
     /**

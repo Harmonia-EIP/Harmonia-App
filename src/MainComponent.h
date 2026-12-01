@@ -185,6 +185,9 @@ private:
 
     void refreshProfileAsync();
 
+    /** Échec du chargement du profil : historique marqué "serveur injoignable". */
+    std::function<void (bool)> profileFailedHandler();
+
     /** Fenêtre du plugin redevenue active (retour depuis le navigateur, le DAW...) :
         on redemande le profil, pour un pseudo / une palette changés sur le site entre-temps.
         Détection par le focus de la FENÊTRE (ComponentPeer), vérifié 2 fois par seconde :
@@ -465,7 +468,8 @@ private:
     void doGenerateWithAi();
     void doRefineWithAi();
     bool getAiPrompt (juce::String& prompt);
-    void runAiRequest (std::function<AiResult()> request, juce::StringArray lockedIds);
+    void runAiRequest (std::function<AiResult()> request, juce::StringArray lockedIds,
+                       const juce::String& prompt);
     void showAiError (const AiResult& result);
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MainComponent)

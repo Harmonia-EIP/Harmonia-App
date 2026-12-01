@@ -1,4 +1,5 @@
 #include "SignupPage.h"
+#include "../tools/SignupRules.h"
 #include <BinaryData.h>
 
 SignupPage::SignupPage(BackendManager& be,
@@ -39,7 +40,7 @@ SignupPage::SignupPage(BackendManager& be,
     firstnameField.setTextToShowWhenEmpty(Strings::Placeholders::FirstName, placeholder);
     lastnameField.setTextToShowWhenEmpty(Strings::Placeholders::LastName,   placeholder);
     emailField.setTextToShowWhenEmpty(Strings::Placeholders::Email,         placeholder);
-    passwordField.setTextToShowWhenEmpty(Strings::Placeholders::Password,   placeholder);
+    passwordField.setTextToShowWhenEmpty(Strings::Placeholders::NewPassword, placeholder);   // règle visible
     passwordField.setPasswordCharacter(Strings::Placeholders::PasswordChar);
 
     for (auto* field : { &usernameField, &firstnameField, &lastnameField,
@@ -307,6 +308,16 @@ void SignupPage::handleSignup()
     {
         HarmoniaAlert::warning(this, Strings::Errors::MissingFields,
                                Strings::Errors::MissingFieldsAdvice, HarmoniaAlert::Position::TopRight);
+        return;
+    }
+
+    // Mêmes règles que le serveur, vérifiées ici : message précis (avec la règle) tout de suite,
+    // au lieu d'un aller-retour réseau qui finit en "Invalid input"
+    const auto problem = SignupRules::check (username, firstname, lastname, email, password);
+
+    if (! problem.ok())
+    {
+        HarmoniaAlert::warning(this, problem.title, problem.message, HarmoniaAlert::Position::TopRight);
         return;
     }
 

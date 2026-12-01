@@ -28,7 +28,7 @@ namespace BackendStrings
     // Messages par code d'erreur backend
     inline const juce::String UserAlreadyExists     { "An account with this email already exists." };
     inline const juce::String UserNotFound          { "User not found." };
-    inline const juce::String InvalidCredentials    { "Incorrect email or password." };
+    inline const juce::String InvalidCredentials    { "Incorrect email/username or password." };
     inline const juce::String NotAllowed            { "This action is not allowed." };
     inline const juce::String NoPermission          { "You do not have permission to do this." };
     inline const juce::String ProfileNotFound       { "Profile not found." };

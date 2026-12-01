@@ -32,6 +32,34 @@ namespace Strings
         inline const juce::String NetworkErrorAdvice = "Check your internet connection and try again.";
     }
 
+    namespace History
+    {
+        inline const juce::String DefaultTip  = "Generation & Refinement History";
+        inline const juce::String GuestTip    = "Sign in to see your history";
+        inline const juce::String EmptyTip    = "No generations yet: your AI sounds will show up here";
+        inline const juce::String OfflineTip  = "History unavailable: the Harmonia server can't be reached. "
+                                                "Check your internet connection, it reloads when you come back to the window.";
+        inline const juce::String OfflineTitle = "History unavailable";
+        inline const juce::String OfflineAdvice = "The Harmonia server can't be reached, so your history can't be loaded. "
+                                                  "Check your internet connection: it reloads automatically "
+                                                  "when you come back to the plugin window.";
+    }
+
+    namespace Signup
+    {
+        // Mêmes règles que le backend (schemas/auth.py et schemas/common.py)
+        inline const juce::String UsernameRule = "3 to 30 characters: letters, digits, '_', '.' or '-' (no spaces).";
+        inline const juce::String PasswordRule = "At least 6 characters.";
+        inline const juce::String EmailRule    = "A valid email address, e.g. name@example.com.";
+
+        inline const juce::String InvalidUsernameTitle = "Invalid username";
+        inline const juce::String InvalidEmailTitle    = "Invalid email";
+        inline const juce::String InvalidPasswordTitle = "Invalid password";
+        inline const juce::String NameTooLongTitle     = "Name too long";
+        inline const juce::String NameTooLong          = "First and last name: 50 characters max each.";
+        inline const juce::String PasswordTooLong      = "Password too long: 72 bytes max (about 72 characters).";
+    }
+
     namespace Success
     {
         inline const juce::String Welcome = "Welcome";
@@ -68,11 +96,12 @@ namespace Strings
     namespace Placeholders
     {
         inline const juce::String identifier = "Email or username";
-        inline const juce::String Username  = "Username";
+        inline const juce::String Username  = "Username (3-30 characters)";
         inline const juce::String FirstName = "First name";
         inline const juce::String LastName  = "Last name";
         inline const juce::String Email     = "Email";
         inline const juce::String Password  = "Password";
+        inline const juce::String NewPassword = "Password (6+ characters)";
         inline const juce::juce_wchar PasswordChar = '*';
         inline const juce::String Prompt = "Describe your sound";
         inline const juce::String Refine = "Refine the current sound";

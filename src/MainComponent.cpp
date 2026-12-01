@@ -682,6 +682,10 @@ void MainComponent::loadHistoryEntry (const HeaderComponent::HistoryList::value_
     setPresetName (r.presetName);
     touchHistoryAsync (entry.id);
 
+    // le prompt de cette génération revient dans la barre (pour le retoucher / le relancer)
+    if (entry.prompt.isNotEmpty())
+        headerComponent->setPromptText (entry.prompt);
+
     // le panneau d'historique est hors de ce composant : on rend la main au clavier ici
     focusKeyboardSoon();
 }
@@ -786,7 +790,8 @@ void MainComponent::refreshHistoryAsync()
                 if (safe != nullptr)
                     safe->headerComponent->setHistory (history);
             });
-        });
+        },
+        profileFailedHandler());
 }
 
 // Prévient le serveur que l'entrée vient d'être utilisée, puis recharge la liste.
@@ -878,7 +883,25 @@ void MainComponent::refreshProfileAsync()
                 safe->headerComponent->setAvatarUrl (snap.session.avatarUrl);
                 safe->headerComponent->setHistory (snap.history);
             });
+        },
+        profileFailedHandler());
+}
+
+std::function<void (bool)> MainComponent::profileFailedHandler()
+{
+    // thread de fond -> message thread. Seulement si le serveur est injoignable :
+    // un 401 (session expirée) a déjà son propre message au moment d'utiliser l'IA.
+    return [safe = juce::Component::SafePointer<MainComponent> (this)] (bool networkError)
+    {
+        if (! networkError)
+            return;
+
+        juce::MessageManager::callAsync ([safe]
+        {
+            if (safe != nullptr)
+                safe->headerComponent->setHistoryUnavailable (true);
         });
+    };
 }
 
 //==============================================================================
@@ -945,7 +968,7 @@ void MainComponent::doGenerateWithAi()
                   {
                       return be->generatePreset (prompt, backendName);
                   },
-                  {});
+                  {}, prompt);
 }
 
 //------------------------------------------------------------------------------
@@ -968,14 +991,15 @@ void MainComponent::doRefineWithAi()
                   {
                       return be->refinePreset (prompt, currentJson, locked, backendName);
                   },
-                  locked);
+                  locked, prompt);
 }
 
 //------------------------------------------------------------------------------
 // Partage entre Generate et Refine :
 // thread -> requete -> chargement du preset -> restauration des verrous.
 void MainComponent::runAiRequest (std::function<AiResult()> request,
-                                  juce::StringArray lockedIds)
+                                  juce::StringArray lockedIds,
+                                  const juce::String& prompt)
 {
     // Valeurs des parametres verrouilles AVANT la requete (thread UI)
     std::vector<std::pair<juce::String, float>> keep;
@@ -993,11 +1017,11 @@ void MainComponent::runAiRequest (std::function<AiResult()> request,
 
     juce::Thread::launch ([safe = juce::Component::SafePointer<MainComponent> (this),
                            request = std::move (request),
-                           keep = std::move (keep)]
+                           keep = std::move (keep), prompt]
     {
         const auto result = request();
 
-        juce::MessageManager::callAsync ([safe, result, keep]
+        juce::MessageManager::callAsync ([safe, result, keep, prompt]
         {
             if (safe == nullptr)
                 return;
@@ -1041,7 +1065,15 @@ void MainComponent::runAiRequest (std::function<AiResult()> request,
 
             // Le serveur a renvoye l'entree creee : pas besoin de GET /profile/me.
             if (result.historyEntry.has_value())
-                safe->headerComponent->addHistoryEntry (*result.historyEntry);
+            {
+                // le serveur ne renvoie pas le prompt : on le joint, pour le remettre
+                // dans la barre quand on rechargera cette entrée
+                auto entry = *result.historyEntry;
+                if (entry.prompt.isEmpty())
+                    entry.prompt = prompt.trim();
+
+                safe->headerComponent->addHistoryEntry (entry);
+            }
             else
                 safe->refreshHistoryAsync();   // filet de securite
         });

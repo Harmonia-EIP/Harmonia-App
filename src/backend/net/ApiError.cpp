@@ -39,6 +39,15 @@ namespace
             return BackendStrings::passwordTooShort (minLength);
         }
 
+        if (field == "password")   // trop long (limite bcrypt : 72 octets)
+            return Strings::Signup::PasswordTooLong;
+
+        if (field == "username")   // longueur ou caractère interdit
+            return "Username: " + Strings::Signup::UsernameRule;
+
+        if ((field == "first_name" || field == "last_name") && type == "string_too_long")
+            return Strings::Signup::NameTooLong;
+
         if (type == "missing")
             return BackendStrings::MissingField;
 

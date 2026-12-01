@@ -4,7 +4,13 @@
 #include <cmath>
 
 /**
- * Étage de sortie du plugin (C++ pur, sans JUCE) : volume puis limiteur doux.
+ * Étage de sortie du plugin (C++ pur, sans JUCE) : marge, volume, puis limiteur doux.
+ *
+ * Marge (engineHeadroomDb) : les moteurs sortent chaud (une seule note vers +2 dBFS),
+ * donc un accord ou un preset IA fort passait presque toujours dans le limiteur, qui
+ * écrasait la dynamique et colorait le son. -12 dB fixes avant le volume laissent la
+ * place aux accords : le limiteur ne sert plus qu'aux vrais excès. Même valeur pour les
+ * deux moteurs (analogique et DX7) : leur équilibre ne change pas.
  *
  * Le limiteur est transparent sous -1 dBFS ; au-dessus, il arrondit les crêtes
  * (courbe tanh) sans jamais dépasser 0 dBFS. Il protège des presets générés ou
@@ -14,6 +20,7 @@ namespace harmonia::output
 {
     inline constexpr float limiterThreshold = 0.891f;   // -1 dBFS
     inline constexpr float silenceDb        = -60.0f;
+    inline constexpr float engineHeadroomDb = -12.0f;   // appliqué avant le volume de sortie
 
     inline float dbToGain (float db) noexcept
     {
