@@ -24,6 +24,9 @@
 #include "header_components/ModelPicker.h"
 #include "header_components/HistoryPicker.h"
 #include "header_components/PromptEditor.h"
+#include "header_components/RandomizeButton.h"
+
+#include <map>
 
 // Label dont le tooltip est calculé à la demande : toujours à jour,
 // et présent seulement si le texte est coupé par les "..."
@@ -69,6 +72,8 @@ public:
     juce::Button& getSaveButton()     { return saveButton; }
     juce::Button& getLogoutButton()   { return homeButton; }
     juce::Button& getLogoButton()     { return logoButton; }
+    juce::Button& getRandomButton()   { return randomButton; }
+    HistoryPicker& getHistoryPicker() { return historyPicker; }
 
     juce::TextEditor& getPromptEditor()    { return promptEditor; }
     juce::Label&      getPresetLabel()     { return presetLabel; }
@@ -76,10 +81,17 @@ public:
 
     Mode getMode() const { return mode; }
     void setMode (Mode m, bool notify = true);
+
+    /** Remet un texte dans la barre de prompt (chargement d'une entrée de l'historique). */
+    void setPromptText (const juce::String& text);
     void restoreSlot (int slot);
     void reapplyTheme();
 
     void setAvatarUrl (const juce::String& url);
+
+    /** Pseudo affiché en haut à gauche (mis à jour quand le profil revient du serveur). */
+    void setUsername (const juce::String& username);
+    juce::String getDisplayedUsername() const { return titleLabel.getText(); }
 
     // Remonte une entrée existante en tête de liste (mise à jour locale, sans réseau).
     void moveHistoryToTop (int id);
@@ -89,6 +101,11 @@ public:
 
     std::function<void (HarmoniaPalette::Theme)> onThemeChanged;
     std::function<void (Mode)> onModeChanged;
+
+    // --- Randomisation ------------------------------------------------------
+    // L'utilisateur a cliqué sur l'icône aléatoire. Le header ne connaît ni les
+    // paramètres ni les verrous : le MainComponent appelle ParamRandomizer.
+    std::function<void()> onRandomize;
 
     // --- Historique ---------------------------------------------------------
     // Le header garde la liste complète et renvoie l'ENTRÉE complète (pas un index) :
@@ -114,6 +131,10 @@ public:
     // Reçoit l'historique des générations : le stocke, logue le nombre d'entrées
     // et remplit le menu déroulant Historique.
     void setHistory (const HistoryList& entries);
+
+    /** Historique impossible à charger (serveur injoignable) : capsule "!" + message au clic.
+        Repasse à false dès qu'un historique arrive (setHistory). */
+    void setHistoryUnavailable (bool unavailable);
 
     // Reçoit la palette du serveur (3 hex "#RRGGBB" + slot actif 0..2).
     // Ignorée si la liste n'a pas exactement 3 couleurs ou si c'est un invité.
@@ -157,6 +178,12 @@ private:
 
     HistoryList historyEntries;  // historique reçu du serveur (source de vérité)
 
+    // Prompts des générations faites depuis ce plugin, par id d'entrée : le serveur ne les
+    // renvoie pas (encore) dans l'historique, on les garde pour les remettre dans la barre.
+    std::map<int, juce::String> knownPrompts;
+
+    void updateHistoryTooltip();
+
     // true pendant l'application d'une palette venant du serveur : coupe onPaletteChanged
     bool applyingServerPalette = false;
 
@@ -172,6 +199,7 @@ private:
 
     ModelPicker      modelPicker;
     HistoryPicker    historyPicker;
+    RandomizeButton  randomButton;
     PromptEditor     promptEditor;
     PaletteSelector  paletteSelector;
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "HeaderIncludes.h"
+#include "HistoryItem.h"
 
 #include <functional>
 
@@ -18,11 +19,17 @@ public:
     HistoryPicker();
     ~HistoryPicker() override;
 
-    void setItems (const juce::StringArray& newTitles,
-                   const juce::StringArray& newTypes,
-                   const juce::StringArray& newDates);
+    // Titres nettoyés ici ; date et modèle sont déjà formatés par le header.
+    void setItems (const HistoryItems& newItems);
 
     void setInteractive (bool shouldBeInteractive);
+
+    /** Serveur injoignable : la capsule affiche une icône "hors ligne" à la place du nombre,
+        et un clic appelle onUnavailableClick (le header affiche le message). */
+    void setUnavailable (bool shouldBeUnavailable);
+    bool isUnavailable() const noexcept { return unavailable; }
+
+    std::function<void()> onUnavailableClick;
 
     std::function<void (int)> onSelect;
     std::function<void (int)> onDelete;
@@ -31,7 +38,18 @@ public:
     void paint (juce::Graphics&) override;
     void mouseEnter (const juce::MouseEvent&) override { startTimerHz (60); }
     void mouseExit  (const juce::MouseEvent&) override { startTimerHz (60); }
-    void mouseDown  (const juce::MouseEvent&) override { if (interactive) showMenu(); }
+    void mouseDown  (const juce::MouseEvent&) override
+    {
+        if (unavailable)
+        {
+            if (onUnavailableClick)
+                onUnavailableClick();
+        }
+        else if (interactive)
+        {
+            showMenu();
+        }
+    }
 
 private:
     void timerCallback() override;
@@ -43,17 +61,15 @@ private:
 
     static juce::String clean (const juce::String& s);
 
-    juce::StringArray titles;
-    juce::StringArray types;
-    juce::StringArray dates;
+    HistoryItems items;
 
     juce::Component::SafePointer<HistoryOverlay> overlay;
 
-    std::function<void (const juce::StringArray&, const juce::StringArray&,
-                        const juce::StringArray&)> pushToPanel;
+    std::function<void (const HistoryItems&)> pushToPanel;
 
     bool menuOpen = false;
     bool interactive = true;
+    bool unavailable = false;
     float hoverAnim = 0.0f;
     float openAnim  = 0.0f;
 };

@@ -7,11 +7,18 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 #include "../themes/HarmoniaPalette.h"
+#include "../tools/Tooltips.h"
 
-class EngineBadge : public juce::Component
+class EngineBadge : public juce::Component,
+                    public juce::TooltipClient
 {
 public:
-    EngineBadge() { setInterceptsMouseClicks (false, false); }
+    EngineBadge() { setInterceptsMouseClicks (true, false); }   // survol : info-bulle
+
+    /** Explication affichée au survol (ex. "ce son vient d'un DX7..."). */
+    void setExplanation (const juce::String& newText) { explanation = newText; }
+
+    juce::String getTooltip() override { return Tooltips::filter (Tooltips::Kind::Interface, explanation); }
 
     void setText (const juce::String& newText)
     {
@@ -32,5 +39,6 @@ public:
     }
 
 private:
+    juce::String explanation;
     juce::String text;
 };

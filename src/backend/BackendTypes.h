@@ -40,7 +40,9 @@ struct HistoryEntry
 {
     int id = 0;
     juce::String name, type, createdAt, lastUsedAt;
+    juce::String modelId, modelName;     // modèle IA demandé ("latest", "charter_v1"...), vide si inconnu
     std::map<juce::String, float> parameters;
+    juce::String prompt;                 // prompt d'origine ; vide si le serveur ne l'envoie pas
 };
 
 struct ProfileSnapshot

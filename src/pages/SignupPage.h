@@ -103,5 +103,9 @@ private:
 
     void handleSignup();
 
+    /** Requête en cours : bouton désactivé + "Creating account...", pas de double envoi. */
+    void setBusy (bool isBusy);
+    bool busy = false;
+
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SignupPage)
 };

@@ -18,7 +18,7 @@
 #include <cstdint>
 #include <vector>
 
-#include "../parameters/HarmoniaCharterV3.h"
+#include "../parameters/HarmoniaCharter.h"
 #include "HarmoniaSamples.h"
 
 namespace harmonia

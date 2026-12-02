@@ -69,6 +69,9 @@ void HarmoniaVoice::renderNextBlock (juce::AudioBuffer<float>& buffer, int start
     const int channels = buffer.getNumChannels();
     const int chunkSize = (int) left.size();
 
+    if (chunkSize <= 0 || numSamples <= 0)
+        return;   // voix pas préparée : la boucle ci-dessous n'avancerait jamais
+
     for (int done = 0; done < numSamples && isActive(); done += chunkSize)
     {
         const int n = std::min (chunkSize, numSamples - done);

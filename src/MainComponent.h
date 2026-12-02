@@ -70,6 +70,8 @@
 #include "components/EnvelopeVisualizer.h"
 #include "components/LfoVisualizer.h"
 #include "components/WaveformSelector.h"
+#include "components/OutputStrip.h"
+#include "components/TooltipVeil.h"
 
 #include "sections/HeaderComponent.h"
 
@@ -78,6 +80,7 @@
 #include "parameters/HarmoniaParameters.h"
 #include "tools/PresetLoader.h"
 #include "tools/Alert.h"
+#include "tools/ParamRandomizer.h"
 
 namespace UiState
 {
@@ -86,9 +89,11 @@ namespace UiState
     inline const juce::Identifier customColour { "ui_custom_colour" };
     inline const juce::Identifier paletteSlot  { "ui_palette_slot" };
     inline const juce::Identifier presetName   { "ui_preset_name" };
+    inline const juce::Identifier keyLayout    { "ui_key_layout" };   // "azerty" / "qwerty" (pas lié au compte)
 }
 
-class MainComponent : public juce::Component
+class MainComponent : public juce::Component,
+                      private juce::Timer
 {
 public:
     /**
@@ -149,6 +154,28 @@ public:
     void resized() override;
 
     /**
+     * @brief After a click anywhere in the plugin (knob, button, selector…),
+     *        gives keyboard focus back to the piano so the computer keys play
+     *        notes right away. Clicks in a text field keep their focus.
+     *
+     * Registered on all children with addMouseListener (this, true).
+     */
+    void mouseUp (const juce::MouseEvent& e) override;
+
+    /** Clic sur un knob / sélecteur : point d'annulation (Ctrl+Z revient à avant ce geste). */
+    void mouseDown (const juce::MouseEvent& e) override;
+
+    /** Ctrl+Z : annuler, Ctrl+Y ou Ctrl+Maj+Z : rétablir (remontent du piano focalisé). */
+    bool keyPressed (const juce::KeyPress& key) override;
+
+    /** Contrôle (knob ou sélecteur) réglé par les flèches : le dernier cliqué, ou nullptr. */
+    juce::Component* getArrowTarget() const noexcept { return arrowTarget.getComponent(); }
+
+    /** Flèches : +1 / -1 pas sur la cible. Knob : 1 % de la course (0,2 % avec Maj) ;
+        sélecteur / paramètre entier : un cran. false si pas de cible utilisable. */
+    bool nudgeArrowTarget (int dir, bool fine);
+
+    /**
      * @brief Callback triggered when user logs out.
      */
     std::function<void()> onLogout;
@@ -157,6 +184,27 @@ public:
 private:
 
     void refreshProfileAsync();
+
+    /** Échec du chargement du profil : historique marqué "serveur injoignable". */
+    std::function<void (bool)> profileFailedHandler();
+
+    /** Fenêtre du plugin redevenue active (retour depuis le navigateur, le DAW...) :
+        on redemande le profil, pour un pseudo / une palette changés sur le site entre-temps.
+        Détection par le focus de la FENÊTRE (ComponentPeer), vérifié 2 fois par seconde :
+        le focus clavier JUCE, lui, n'est pas toujours rendu quand on part sur une autre appli.
+        Au plus une requête toutes les profileResyncMinMs (allers-retours rapides). */
+    void timerCallback() override;
+    bool isWindowActive() const;
+    bool windowActive = false;
+    juce::uint32 lastProfileSyncMs = 0;
+    static constexpr juce::uint32 profileResyncMinMs = 3000;
+
+    /** Gives focus to the piano on the next message loop, unless a text field
+        outside this component (history search…) has just taken it. */
+    void focusKeyboardSoon();
+
+    juce::Component::SafePointer<juce::Component> arrowTarget;
+    void setArrowTarget (juce::Component* c);
 
     /**
      * Custom by default: the header restores the user palette (setSlots)
@@ -216,6 +264,18 @@ private:
     std::unique_ptr<SectionPanel> osc2Panel;
     std::unique_ptr<SectionPanel> fxPanel;
     std::unique_ptr<SectionPanel> ampPanel;
+
+    /** Volume de sortie + vumètre, sous l'oscilloscope (agit sur les deux moteurs, reste actif en DX7). */
+    std::unique_ptr<OutputStrip> outputStrip;
+
+    // contenu de chaque panneau (appelés par resized)
+    void layoutAmp();
+    void layoutOsc1();
+    void layoutFilter();
+    void layoutDisplay();
+    void layoutLfo();
+    void layoutOsc2();
+    void layoutFx();
 
     //==========================================================================
     // Visualizers & displays
@@ -314,6 +374,11 @@ private:
     // DX7 mode: the analog panels are dimmed (they do not act on a DX7 voice) and a badge says so
 
     EngineBadge engineBadge;
+
+    /** Calques sur les panneaux grisés en mode DX7 : leur info-bulle explique pourquoi. */
+    std::vector<std::unique_ptr<TooltipVeil>> dx7Veils;
+    std::vector<SectionPanel*> analogPanels() const;
+    void layoutDx7Veils();
     std::unique_ptr<juce::ParameterAttachment> engineWatch;
     std::unique_ptr<juce::ParameterAttachment> unisonWatch;
     void showEngine (bool dx7);
@@ -403,7 +468,8 @@ private:
     void doGenerateWithAi();
     void doRefineWithAi();
     bool getAiPrompt (juce::String& prompt);
-    void runAiRequest (std::function<AiResult()> request, juce::StringArray lockedIds);
+    void runAiRequest (std::function<AiResult()> request, juce::StringArray lockedIds,
+                       const juce::String& prompt);
     void showAiError (const AiResult& result);
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MainComponent)

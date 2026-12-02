@@ -1,4 +1,5 @@
 #include "MainComponent.h"
+#include "backend/core/BackendStrings.h"
 
 MainComponent::MainComponent (HarmoniaAudioProcessor& p,
                               BackendManager& be,
@@ -110,12 +111,12 @@ MainComponent::MainComponent (HarmoniaAudioProcessor& p,
         loadHistoryEntry (entry);
     };
 
-        headerComponent->onHistoryDeleted = [safe = juce::Component::SafePointer<MainComponent> (this),
-                                         &be = backend] (const HeaderComponent::HistoryList::value_type& entry)
+    headerComponent->onHistoryDeleted = [safe = juce::Component::SafePointer<MainComponent> (this),
+                                         be = backend.shared_from_this()] (const HeaderComponent::HistoryList::value_type& entry)
     {
-        juce::Thread::launch ([safe, &be, id = entry.id]
+        juce::Thread::launch ([safe, be, id = entry.id]
         {
-            if (be.deleteHistoryEntry (id))
+            if (be->deleteHistoryEntry (id))
                 return;
 
             juce::MessageManager::callAsync ([safe]
@@ -133,11 +134,11 @@ MainComponent::MainComponent (HarmoniaAudioProcessor& p,
     };
 
     headerComponent->onHistoryCleared = [safe = juce::Component::SafePointer<MainComponent> (this),
-                                         &be = backend]
+                                         be = backend.shared_from_this()]
     {
-        juce::Thread::launch ([safe, &be]
+        juce::Thread::launch ([safe, be]
         {
-            if (be.clearHistory())
+            if (be->clearHistory())
                 return;
 
             juce::MessageManager::callAsync ([safe]
@@ -156,6 +157,36 @@ MainComponent::MainComponent (HarmoniaAudioProcessor& p,
 
     addAndMakeVisible (synthComponent);
 
+    // Disposition du clavier d'ordinateur (touche B) : retenue avec le projet / la session
+    {
+        auto& kb = synthComponent.getKeyboard();
+        auto& st = processor.getAPVTS().state;
+
+        if (st.getProperty (UiState::keyLayout).toString() == "qwerty")
+            kb.setLayout (HarmoniaKeyboard::Layout::Qwerty);
+
+        kb.onLayoutChanged = [&st] (HarmoniaKeyboard::Layout l)
+        {
+            st.setProperty (UiState::keyLayout, l == HarmoniaKeyboard::Layout::Qwerty ? "qwerty" : "azerty", nullptr);
+        };
+
+        // flèches : réglage fin du dernier knob / sélecteur cliqué ; Échap retire la cible
+        kb.onArrowKey  = [this] (int dir, bool fine) { return nudgeArrowTarget (dir, fine); };
+        kb.onEscapeKey = [this]
+        {
+            if (arrowTarget == nullptr)
+                return false;
+            setArrowTarget (nullptr);
+            return true;
+        };
+    }
+
+    // Clic sur un knob / bouton / sélecteur : le clavier d'ordinateur rejoue des notes tout de suite
+    addMouseListener (this, true);
+
+    // Retour sur la fenêtre : resynchronisation du profil (voir timerCallback)
+    startTimerHz (2);
+
     setSize (AppConfig::DefaultWidth, AppConfig::DefaultHeight);
 
     // Récupère la liste des modèles IA sans bloquer l'ouverture de la fenêtre.
@@ -171,8 +202,139 @@ MainComponent::~MainComponent()
     // le backend copie tout par valeur et lance un PUT court détaché.
     backend.flushPaletteIfPending();
 
+    removeMouseListener (this);
+    stopTimer();
     processor.setOscilloscope (nullptr);
     setLookAndFeel(nullptr);
+}
+
+//==============================================================================
+// Focus du clavier
+//==============================================================================
+void MainComponent::mouseDown (const juce::MouseEvent& e)
+{
+    for (auto* c = e.originalComponent; c != nullptr && c != this; c = c->getParentComponent())
+        if (dynamic_cast<LockableControl*> (c) != nullptr)
+        {
+            processor.getPatchUndo().checkpoint();
+            return;
+        }
+}
+
+bool MainComponent::keyPressed (const juce::KeyPress& key)
+{
+    const auto mods = key.getModifiers();
+
+    if (! mods.isCommandDown())
+        return false;
+
+    const auto code = juce::CharacterFunctions::toUpperCase ((juce::juce_wchar) key.getKeyCode());
+
+    if (code == 'Z' && ! mods.isShiftDown())
+        return processor.getPatchUndo().undo();
+
+    if (code == 'Y' || (code == 'Z' && mods.isShiftDown()))
+        return processor.getPatchUndo().redo();
+
+    return false;
+}
+
+void MainComponent::mouseUp (const juce::MouseEvent& e)
+{
+    auto* origin = e.originalComponent;
+
+    // Knob ou sélecteur cliqué : il devient la cible des flèches. Clic ailleurs (hors piano
+    // et champs texte) : plus de cible.
+    {
+        juce::Component* lockable = nullptr;
+        for (auto* c = origin; c != nullptr && c != this; c = c->getParentComponent())
+            if (dynamic_cast<LockableControl*> (c) != nullptr) { lockable = c; break; }
+
+        if (lockable != nullptr)
+            setArrowTarget (lockable);
+        else if (! synthComponent.isKeyboard (origin)
+                 && dynamic_cast<juce::TextEditor*> (origin) == nullptr)
+            setArrowTarget (nullptr);
+    }
+
+    // Clic dans un champ texte (prompt, code hex de la palette) : il garde le focus.
+    // Clic sur le piano : il prend déjà le focus tout seul.
+    if (dynamic_cast<juce::TextEditor*> (origin) != nullptr
+        || (origin != nullptr && origin->findParentComponentOfClass<juce::TextEditor>() != nullptr)
+        || synthComponent.isKeyboard (origin))
+        return;
+
+    focusKeyboardSoon();
+}
+
+void MainComponent::setArrowTarget (juce::Component* c)
+{
+    if (c == arrowTarget.getComponent())
+        return;
+
+    if (auto* old = dynamic_cast<LockableControl*> (arrowTarget.getComponent()))
+        old->setArrowTarget (false);
+
+    arrowTarget = c;
+
+    if (auto* now = dynamic_cast<LockableControl*> (c))
+        now->setArrowTarget (true);
+}
+
+bool MainComponent::nudgeArrowTarget (int dir, bool fine)
+{
+    auto* target = arrowTarget.getComponent();
+    auto* lockable = dynamic_cast<LockableControl*> (target);
+
+    // pas de cible, ou cible grisée (panneaux analogiques en mode DX7, Spread à une voix)
+    if (lockable == nullptr || ! target->isEnabled() || ! target->isShowing())
+        return false;
+
+    auto* param = processor.getAPVTS().getParameter (lockable->getParamId());
+    if (param == nullptr)
+        return false;
+
+    const int steps = param->getNumSteps();
+    const float step = (param->isDiscrete() && steps > 1) ? 1.0f / (float) (steps - 1)   // un cran
+                                                         : (fine ? 0.002f : 0.01f);     // % de la course
+
+    const float next = juce::jlimit (0.0f, 1.0f, param->getValue() + (float) dir * step);
+
+    // flèche maintenue sur le même contrôle : une seule étape d'annulation
+    processor.getPatchUndo().checkpoint ("arrow:" + lockable->getParamId());
+
+    if (next != param->getValue())
+    {
+        param->beginChangeGesture();
+        param->setValueNotifyingHost (next);
+        param->endChangeGesture();
+    }
+
+    return true;   // touche utilisée même en butée : elle ne part pas ailleurs
+}
+
+void MainComponent::focusKeyboardSoon()
+{
+    // Asynchrone : on passe APRÈS ce que le clic a lui-même déclenché (ouverture
+    // de l'historique qui donne le focus à sa recherche, menu, etc.).
+    juce::MessageManager::callAsync ([safe = juce::Component::SafePointer<MainComponent> (this)]
+    {
+        if (safe == nullptr || ! safe->isShowing())
+            return;
+
+        // Menu déroulant ou fenêtre modale ouverte (modèle IA, alerte…) : prendre
+        // le focus la fermerait.
+        if (juce::ModalComponentManager::getInstance()->getNumModalComponents() > 0)
+            return;
+
+        // Un champ texte hors de ce composant (recherche de l'historique, attachée
+        // à la fenêtre) vient de prendre le focus : on ne le lui vole pas.
+        auto* focused = juce::Component::getCurrentlyFocusedComponent();
+        if (dynamic_cast<juce::TextEditor*> (focused) != nullptr && ! safe->isParentOf (focused))
+            return;
+
+        safe->synthComponent.focusKeyboard();
+    });
 }
 
 void MainComponent::activatePalette()
@@ -204,6 +366,8 @@ void MainComponent::applyTheme()
     oscMixPanel->setAccentColour (HarmoniaPalette::sectionOsc1);
     osc2Panel->setAccentColour   (HarmoniaPalette::sectionOsc2);
     screenPanel->setAccentColour (HarmoniaPalette::sectionDisplay);
+    if (outputStrip != nullptr)
+        outputStrip->repaint();
 
     lookAndFeel.refreshTheme();
     sendLookAndFeelChange();
@@ -231,6 +395,7 @@ void MainComponent::buildControls()
 
     osc1WaveSel    = std::make_unique<WaveformSelector>(a, HarmoniaParams::IDs::osc1Waveform);
     osc1WaveSel->setLockStripHeight (IconChoiceSelector::defaultLockStripH);
+    osc1WaveSel->setColumns (2);   // grille 2 x 2, à côté de Mix / Noise
     oscMixKnob     = std::make_unique<KnobControl>     (a, HarmoniaParams::IDs::oscMix,     "Mix");
     noiseLevelKnob = std::make_unique<KnobControl>     (a, HarmoniaParams::IDs::noiseLevel, "Noise");
     oscMixPanel->addAndMakeVisible (*osc1WaveSel);
@@ -281,7 +446,7 @@ void MainComponent::buildControls()
     osc2Panel->addAndMakeVisible (*osc2CoarseKnob);
 
     filterSlopeSel = std::make_unique<FilterSlopeSelector>(a, "filter_slope");
-    filterSlopeSel->setLockStripHeight (0);
+    filterSlopeSel->setLockOnLeft (true);   // cadenas à gauche du switch (pas sur "12")
     filterPanel->addAndMakeVisible (*filterSlopeSel);
 
     delayMixKnob   = std::make_unique<KnobControl>(a, "delay_mix",   "Delay");
@@ -290,6 +455,11 @@ void MainComponent::buildControls()
     fxPanel->addAndMakeVisible (*reverbSizeKnob);
 
     screenPanel->addChildComponent (engineBadge);
+    engineBadge.setExplanation (Strings::Labels::Dx7Explanation);
+
+    // un calque par panneau analogique, au-dessus d'eux, visible seulement en mode DX7
+    for (size_t i = 0; i < analogPanels().size(); ++i)
+        addChildComponent (*dx7Veils.emplace_back (std::make_unique<TooltipVeil> (Strings::Labels::Dx7Explanation)));
     engineBadge.setText ("DX7");
 
     if (auto* engine = a.getParameter ("engine"))
@@ -316,6 +486,11 @@ void MainComponent::buildControls()
     ampPanel->addAndMakeVisible (*decayKnob);
     ampPanel->addAndMakeVisible (*sustainKnob);
     ampPanel->addAndMakeVisible (*releaseKnob);
+
+    // Volume de sortie (hors charte : ni IA, ni presets, ni aléatoire) + vumètre.
+    // Pas dans `lockables` : il n'y a rien à verrouiller pour l'IA.
+    outputStrip = std::make_unique<OutputStrip> (a, [&proc = processor] { return proc.takeOutputPeak(); });
+    addAndMakeVisible (*outputStrip);
 
     for (auto* c : {
             (juce::Component*) osc1WaveSel.get(),
@@ -353,16 +528,37 @@ void MainComponent::buildControls()
     }
 }
 
+std::vector<SectionPanel*> MainComponent::analogPanels() const
+{
+    return { oscMixPanel.get(), filterPanel.get(), lfoPanel.get(),
+             osc2Panel.get(), fxPanel.get(), ampPanel.get() };
+}
+
 void MainComponent::showEngine (bool dx7)
 {
     // a DX7 voice ignores the analog panels: dim them rather than hide them, so the layout stays put
-    for (auto* panel : { oscMixPanel.get(), filterPanel.get(), lfoPanel.get(),
-                         osc2Panel.get(), fxPanel.get(), ampPanel.get() })
+    for (auto* panel : analogPanels())
     {
         panel->setEnabled (! dx7);
         panel->setAlpha (dx7 ? 0.35f : 1.0f);
     }
     engineBadge.setVisible (dx7);
+
+    // au survol d'un panneau grisé : "ce son vient d'un DX7, c'est pour ça..."
+    for (auto& veil : dx7Veils)
+        veil->setVisible (dx7);
+    layoutDx7Veils();
+}
+
+void MainComponent::layoutDx7Veils()
+{
+    const auto panels = analogPanels();
+
+    for (size_t i = 0; i < dx7Veils.size() && i < panels.size(); ++i)
+    {
+        dx7Veils[i]->setBounds (panels[i]->getBounds());
+        dx7Veils[i]->toFront (false);
+    }
 }
 
 void MainComponent::wireHeaderButtons()
@@ -379,6 +575,19 @@ void MainComponent::wireHeaderButtons()
             doRefineWithAi();
         else
             doGenerateWithAi();
+    };
+    headerComponent->onRandomize = [this]
+    {
+        const auto locked = headerComponent->getMode() == HeaderComponent::Mode::Refine
+                                ? getLockedParamIds()
+                                : juce::StringArray();
+
+        if (auto* engine = processor.getAPVTS().getParameter ("engine"))
+            engine->setValueNotifyingHost (0.0f);
+
+        processor.getPatchUndo().checkpoint();
+        ParamRandomizer::randomize (processor.getAPVTS(), locked);
+        setPresetName ("Random");
     };
 
     headerComponent->getLogoutButton().onClick =
@@ -431,6 +640,7 @@ void MainComponent::doLoadPreset()
                                     ? safe->getLockedParamIds()
                                     : juce::StringArray();
 
+            safe->processor.getPatchUndo().checkpoint();
             auto result = PresetLoader::loadFromFile (file, safe->processor.getAPVTS(), locked);
 
             if (result.success)
@@ -456,6 +666,7 @@ void MainComponent::loadHistoryEntry (const HeaderComponent::HistoryList::value_
                             ? getLockedParamIds()
                             : juce::StringArray();
 
+    processor.getPatchUndo().checkpoint();
     auto r = PresetLoader::loadFromParameters (entry.parameters, entry.name,
                                                processor.getAPVTS(), locked);
 
@@ -470,6 +681,13 @@ void MainComponent::loadHistoryEntry (const HeaderComponent::HistoryList::value_
 
     setPresetName (r.presetName);
     touchHistoryAsync (entry.id);
+
+    // le prompt de cette génération revient dans la barre (pour le retoucher / le relancer)
+    if (entry.prompt.isNotEmpty())
+        headerComponent->setPromptText (entry.prompt);
+
+    // le panneau d'historique est hors de ce composant : on rend la main au clavier ici
+    focusKeyboardSoon();
 }
 
 void MainComponent::saveThemeToState (int slot)
@@ -544,9 +762,9 @@ void MainComponent::refreshModelsAsync()
         return;
 
     juce::Thread::launch ([safe = juce::Component::SafePointer<MainComponent> (this),
-                           &be = backend]
+                           be = backend.shared_from_this()]
     {
-        const auto result = be.fetchAiModels();
+        const auto result = be->fetchAiModels();
 
         juce::MessageManager::callAsync ([safe, result]
         {
@@ -572,7 +790,8 @@ void MainComponent::refreshHistoryAsync()
                 if (safe != nullptr)
                     safe->headerComponent->setHistory (history);
             });
-        });
+        },
+        profileFailedHandler());
 }
 
 // Prévient le serveur que l'entrée vient d'être utilisée, puis recharge la liste.
@@ -584,9 +803,9 @@ void MainComponent::touchHistoryAsync (int entryId)
     headerComponent->moveHistoryToTop (entryId);   // mise à jour locale immédiate
 
     juce::Thread::launch ([safe = juce::Component::SafePointer<MainComponent> (this),
-                           &be = backend, entryId]
+                           be = backend.shared_from_this(), entryId]
     {
-        if (be.touchHistoryEntry (entryId))
+        if (be->touchHistoryEntry (entryId))
             return;
 
         juce::MessageManager::callAsync ([safe]
@@ -605,10 +824,37 @@ void MainComponent::touchHistoryAsync (int entryId)
 
 // Récupère GET /profile/me en arrière-plan (palette serveur + historique),
 // puis met à jour le header. Invité : rien à faire.
+bool MainComponent::isWindowActive() const
+{
+    // la fenêtre du plugin (ou de l'appli Standalone) a le focus de Windows
+    if (auto* peer = getPeer())
+        return peer->isFocused();
+
+    return false;
+}
+
+void MainComponent::timerCallback()
+{
+    const bool active = isWindowActive();
+    const bool justActivated = active && ! windowActive;
+    windowActive = active;
+
+    if (! justActivated || session.isGuest)
+        return;
+
+    const auto now = juce::Time::getMillisecondCounter();
+    if (now - lastProfileSyncMs < profileResyncMinMs)
+        return;   // on vient de le faire : pas de requête à chaque aller-retour entre fenêtres
+
+    refreshProfileAsync();
+}
+
 void MainComponent::refreshProfileAsync()
 {
     if (session.isGuest)
         return;
+
+    lastProfileSyncMs = juce::Time::getMillisecondCounter();
 
     backend.syncProfileParamsInBackground (session,
         [safe = juce::Component::SafePointer<MainComponent> (this)] (ProfileSnapshot snap)
@@ -623,13 +869,39 @@ void MainComponent::refreshProfileAsync()
                 safe->backend.resetPaletteSyncState (snap.session.paletteColours,
                                                      snap.session.paletteSlot);
 
+                // Profil du serveur : pseudo / e-mail modifiés sur le site depuis la dernière
+                // ouverture (avant, seul le fichier de session était mis à jour, pas l'affichage)
+                if (snap.session.pseudo.isNotEmpty())
+                    safe->session.pseudo = snap.session.pseudo;   // aussi l'auteur des presets exportés
+                if (snap.session.email.isNotEmpty())
+                    safe->session.email = snap.session.email;
+                safe->headerComponent->setUsername (safe->session.pseudo);
+
                 // <<< C'est ici que ça part au header >>>
                 safe->headerComponent->setPaletteFromServer (snap.session.paletteColours,
                                                              snap.session.paletteSlot);
                 safe->headerComponent->setAvatarUrl (snap.session.avatarUrl);
                 safe->headerComponent->setHistory (snap.history);
             });
+        },
+        profileFailedHandler());
+}
+
+std::function<void (bool)> MainComponent::profileFailedHandler()
+{
+    // thread de fond -> message thread. Seulement si le serveur est injoignable :
+    // un 401 (session expirée) a déjà son propre message au moment d'utiliser l'IA.
+    return [safe = juce::Component::SafePointer<MainComponent> (this)] (bool networkError)
+    {
+        if (! networkError)
+            return;
+
+        juce::MessageManager::callAsync ([safe]
+        {
+            if (safe != nullptr)
+                safe->headerComponent->setHistoryUnavailable (true);
         });
+    };
 }
 
 //==============================================================================
@@ -656,6 +928,26 @@ bool MainComponent::getAiPrompt (juce::String& prompt)
         return false;
     }
 
+    // trop long : refusé avant l'envoi, même limite que le backend (PROMPT_MAX_LENGTH)
+    if (prompt.trim().length() > AiConfig::maxPromptLength)
+    {
+        HarmoniaAlert::warning (this,
+                                Strings::Errors::PromptTooLong,
+                                BackendStrings::promptTooLong (AiConfig::maxPromptLength),
+                                HarmoniaAlert::Position::TopCenter);
+        return false;
+    }
+
+    // 1 ou 2 caractères ("a", "ok") : refusé avant d'appeler l'IA
+    if (! AiConfig::isPromptLongEnough (prompt))
+    {
+        HarmoniaAlert::warning (this,
+                                Strings::Errors::PromptTooShort,
+                                Strings::Errors::PromptTooShortAdvice,
+                                HarmoniaAlert::Position::TopCenter);
+        return false;
+    }
+
     return true;
 }
 
@@ -670,11 +962,13 @@ void MainComponent::doGenerateWithAi()
     // "latest" ou l'id du modele choisi dans le menu
     const juce::String backendName = headerComponent->getSelectedBackendName();
 
-    runAiRequest ([this, prompt, backendName]
+    // le thread garde le backend vivant ; il ne touche JAMAIS à `this` (la fenêtre peut
+    // se fermer, ou l'utilisateur se déconnecter, pendant les 5-12 s d'une génération)
+    runAiRequest ([be = backend.shared_from_this(), prompt, backendName]
                   {
-                      return backend.generatePreset (prompt, backendName);
+                      return be->generatePreset (prompt, backendName);
                   },
-                  {});
+                  {}, prompt);
 }
 
 //------------------------------------------------------------------------------
@@ -693,18 +987,19 @@ void MainComponent::doRefineWithAi()
     const juce::String currentJson =
         PresetLoader::saveToJsonString (processor.getAPVTS(), "current", pseudo);
 
-    runAiRequest ([this, prompt, currentJson, locked, backendName]
+    runAiRequest ([be = backend.shared_from_this(), prompt, currentJson, locked, backendName]
                   {
-                      return backend.refinePreset (prompt, currentJson, locked, backendName);
+                      return be->refinePreset (prompt, currentJson, locked, backendName);
                   },
-                  locked);
+                  locked, prompt);
 }
 
 //------------------------------------------------------------------------------
 // Partage entre Generate et Refine :
 // thread -> requete -> chargement du preset -> restauration des verrous.
 void MainComponent::runAiRequest (std::function<AiResult()> request,
-                                  juce::StringArray lockedIds)
+                                  juce::StringArray lockedIds,
+                                  const juce::String& prompt)
 {
     // Valeurs des parametres verrouilles AVANT la requete (thread UI)
     std::vector<std::pair<juce::String, float>> keep;
@@ -715,13 +1010,18 @@ void MainComponent::runAiRequest (std::function<AiResult()> request,
 
     headerComponent->setPresetName (Strings::Labels::GeneratingPreset);
 
+    // Requête lancée (clic sur Generate OU Entrée dans le prompt) : le clavier d'ordinateur
+    // rejoue des notes tout de suite. Prompt refusé (vide, trop court...) : on n'arrive pas
+    // ici, le focus reste dans le prompt pour le corriger.
+    focusKeyboardSoon();
+
     juce::Thread::launch ([safe = juce::Component::SafePointer<MainComponent> (this),
                            request = std::move (request),
-                           keep = std::move (keep)]
+                           keep = std::move (keep), prompt]
     {
         const auto result = request();
 
-        juce::MessageManager::callAsync ([safe, result, keep]
+        juce::MessageManager::callAsync ([safe, result, keep, prompt]
         {
             if (safe == nullptr)
                 return;
@@ -732,8 +1032,15 @@ void MainComponent::runAiRequest (std::function<AiResult()> request,
                 return;
             }
 
+            juce::StringArray locked;
+            for (const auto& [id, value] : keep)
+                locked.add (id);
+
+            safe->processor.getPatchUndo().checkpoint();   // Ctrl+Z revient au patch d'avant la génération
             auto r = PresetLoader::loadFromJsonString (result.json,
-                                                       safe->processor.getAPVTS());
+                                                    safe->processor.getAPVTS(),
+                                                    locked,
+                                                    true);
 
             if (! r.success)
             {
@@ -758,7 +1065,15 @@ void MainComponent::runAiRequest (std::function<AiResult()> request,
 
             // Le serveur a renvoye l'entree creee : pas besoin de GET /profile/me.
             if (result.historyEntry.has_value())
-                safe->headerComponent->addHistoryEntry (*result.historyEntry);
+            {
+                // le serveur ne renvoie pas le prompt : on le joint, pour le remettre
+                // dans la barre quand on rechargera cette entrée
+                auto entry = *result.historyEntry;
+                if (entry.prompt.isEmpty())
+                    entry.prompt = prompt.trim();
+
+                safe->headerComponent->addHistoryEntry (entry);
+            }
             else
                 safe->refreshHistoryAsync();   // filet de securite
         });
@@ -774,18 +1089,26 @@ void MainComponent::showAiError (const AiResult& result)
     switch (result.error)
     {
         case AiResult::Error::Network:
-            message = Strings::Errors::NetworkError;
-            advice  = Strings::Errors::NetworkErrorAdvice;
+            // pas de connexion, ou serveur trop lent (le message le dit et dit quoi faire)
+            message = result.errorMessage.isNotEmpty() ? result.errorMessage : Strings::Errors::NetworkError;
+            advice  = message == Strings::Errors::NetworkError ? Strings::Errors::NetworkErrorAdvice : juce::String();
             break;
 
         case AiResult::Error::HttpError:
-            message = Strings::Errors::AiServerError;
+            // message précis venu du code d'erreur du backend (limite de requêtes, modèle qui ne
+            // répond pas, prompt trop long...) ; il dit déjà quoi faire
+            message = result.errorMessage.isNotEmpty() ? result.errorMessage : Strings::Errors::AiServerError;
+            advice  = result.errorMessage.isNotEmpty() ? juce::String() : Strings::Errors::PleaseTryAgainLater;
             break;
 
         case AiResult::Error::SessionExpired:
-            message = "Session expired";
-            advice  = "Please log in again.";
-            break;
+            // Simple alerte : on reste sur le synthé (son, presets, aléatoire marchent encore),
+            // seule l'IA a besoin d'une nouvelle connexion
+            HarmoniaAlert::warning (this, Strings::Errors::SessionExpired,
+                                    Strings::Errors::SessionExpiredAdvice,
+                                    HarmoniaAlert::Position::Center);
+            restorePresetLabel();
+            return;
 
         case AiResult::Error::NoSession:
             message = "Not connected";
@@ -808,7 +1131,9 @@ void MainComponent::showAiError (const AiResult& result)
             break;
     }
 
-    HarmoniaAlert::error (this, Strings::Errors::AiError, message + "\n\n" + advice, HarmoniaAlert::Position::Center);
+    HarmoniaAlert::error (this, Strings::Errors::AiError,
+                          advice.isNotEmpty() ? message + "\n\n" + advice : message,
+                          HarmoniaAlert::Position::Center);
 
     restorePresetLabel();
 }
@@ -821,250 +1146,181 @@ void MainComponent::paint (juce::Graphics& g)
 
 void MainComponent::resized()
 {
-    auto bounds = getLocalBounds();
+    // Disposition : l'oscilloscope pile au centre (colonnes gauche et droite de même largeur).
+    //
+    //   [ Osc 1 / Mix ] [ Display ] [ Osc 2   ]
+    //   [             ] [         ] [ Effects ]
+    //   [ LFO         ] [ Filter  ] [         ]
+    //   [             ] [         ] [ Output  ]
+    //   [ Amp Envelope : Attack Decay | courbe | Sustain Release ]
+    //   [ Keyboard : titre + chips | touches                     ]
+    constexpr int headerH = 76, keyboardH = 170, ampH = 124;   // clavier : grandes touches (fenêtre 750 px)
+    // cadres des panneaux à 16 px du bord, comme le contenu du header (HeaderComponent : reduced (16, ...)) ;
+    // les panneaux dessinent leur cadre 6 px à l'intérieur (place de l'ombre)
+    constexpr int headerContentMargin = 16;
+    constexpr int gap = 10, sideMargin = headerContentMargin - SectionPanel::shadowMargin;
+    constexpr float centerShare    = 0.35f;   // colonne de l'écran et de Filter
+    constexpr float filterShare    = 0.56f;   // Filter (2 rangées de knobs) : l'écran au-dessus garde le reste
+    constexpr float lfoShare       = 0.46f;   // LFO (graphe plus haut) : Osc 1 un peu réduit
+    constexpr int   osc2H          = 174;     // Osc 2 : formes d'onde + 2 knobs (en dessous, plus de place pour les knobs)
 
+    auto bounds = getLocalBounds();
     particles.setBounds (bounds);
 
-    auto headerArea = bounds.removeFromTop (76);
-    headerComponent->setBounds (headerArea);
+    headerComponent->setBounds (bounds.removeFromTop (headerH));
+    // même marges latérales que les panneaux : cadres alignés au pixel
+    synthComponent.setBounds (bounds.removeFromBottom (keyboardH).reduced (sideMargin, 0).withTrimmedBottom (2));
 
-    auto kbArea = bounds.removeFromBottom (100);
-    synthComponent.setBounds (kbArea);
+    ampPanel->setBounds (bounds.removeFromBottom (ampH).reduced (sideMargin, 6));
 
-    auto ampArea = bounds.removeFromBottom (180).reduced (16, 8);
-    ampPanel->setBounds (ampArea);
+    // marges égales à gauche et à droite + colonnes latérales égales = écran centré au pixel
+    auto main = bounds.reduced (sideMargin, 4);
 
+    const int sideW   = (main.getWidth() - 2 * gap - (int) ((float) main.getWidth() * centerShare)) / 2;
+    const int centerW = main.getWidth() - 2 * gap - 2 * sideW;
+
+    auto leftCol = main.removeFromLeft (sideW);
+    main.removeFromLeft (gap);
+    auto centerCol = main.removeFromLeft (centerW);
+    main.removeFromLeft (gap);
+    auto rightCol = main;
+
+    auto takeBottom = [&] (juce::Rectangle<int>& col, float share)
     {
-        auto inner = ampPanel->getContentBounds();
+        auto b = col.removeFromBottom ((int) ((float) col.getHeight() * share));
+        col.removeFromBottom (gap);
+        return b;
+    };
 
-        const int vizH = (int) (inner.getHeight() * 0.40f);
+    // centre : l'écran, Filter dessous
+    filterPanel->setBounds (takeBottom (centerCol, filterShare));
+    screenPanel->setBounds (centerCol);
 
-        ampEnvViz.setBounds (inner.removeFromTop (vizH));
+    // gauche : Osc 1, LFO dessous
+    lfoPanel->setBounds    (takeBottom (leftCol, lfoShare));
+    oscMixPanel->setBounds (leftCol);
 
-        inner.removeFromTop (6);
+    // droite : Osc 2 (hauteur fixe), le bandeau Output en bas, Effects prend tout l'entre-deux
+    osc2Panel->setBounds (rightCol.removeFromTop (osc2H));
+    rightCol.removeFromTop (gap);
+    outputStrip->setBounds (rightCol.removeFromBottom (OutputStrip::preferredHeight));
+    rightCol.removeFromBottom (gap);
+    fxPanel->setBounds (rightCol);
 
-        const int n = 4;
-        const int cellW = inner.getWidth() / n;
+    layoutAmp();
+    layoutOsc1();
+    layoutFilter();
+    layoutDisplay();
+    layoutLfo();
+    layoutOsc2();
+    layoutFx();
+    layoutDx7Veils();
+}
 
-        attackKnob->setBounds (
-            juce::Rectangle<int> (
-                inner.getX() + 0 * cellW,
-                inner.getY(),
-                cellW,
-                inner.getHeight()).reduced (4));
-
-        decayKnob->setBounds (
-            juce::Rectangle<int> (
-                inner.getX() + 1 * cellW,
-                inner.getY(),
-                cellW,
-                inner.getHeight()).reduced (4));
-
-        sustainKnob->setBounds (
-            juce::Rectangle<int> (
-                inner.getX() + 2 * cellW,
-                inner.getY(),
-                cellW,
-                inner.getHeight()).reduced (4));
-
-        releaseKnob->setBounds (
-            juce::Rectangle<int> (
-                inner.getX() + 3 * cellW,
-                inner.getY(),
-                cellW,
-                inner.getHeight()).reduced (4));
-    }
-
-    auto mainRow = bounds.reduced (16, 6);
-
-    const int gap = 10;
-
-    const int leftW   = (int) (mainRow.getWidth() * 0.33f);
-    const int rightW  = (int) (mainRow.getWidth() * 0.29f);
-    const int centerW = mainRow.getWidth() - leftW - rightW - 2 * gap;
-
-    auto leftCol = mainRow.removeFromLeft (leftW);
-
-    mainRow.removeFromLeft (gap);
-
-    auto centerCol = mainRow.removeFromLeft (centerW);
-
-    mainRow.removeFromLeft (gap);
-
-    auto rightCol = mainRow;
-
-    // =========================================================
-    // LEFT COLUMN
-    // =========================================================
-
+//==============================================================================
+// Contenu de chaque panneau
+//==============================================================================
+namespace
+{
+    // cellules de même largeur sur une ligne
+    void layoutRow (juce::Rectangle<int> area, std::initializer_list<juce::Component*> items, int padX, int padY)
     {
-        const int osc1H = (int) (leftCol.getHeight() * 0.48f);
-
-        auto osc1Box = leftCol.removeFromTop (osc1H);
-
-        leftCol.removeFromTop (gap);
-
-        auto filterBox = leftCol;
-
-        oscMixPanel->setBounds (osc1Box);
-        filterPanel->setBounds (filterBox);
-
-        {
-            auto inner = oscMixPanel->getContentBounds();
-
-            // boite d'icones (28) + bande du cadenas : taille fixe
-            const int selRowH = 28 + IconChoiceSelector::defaultLockStripH;
-
-            osc1WaveSel->setBounds (inner.removeFromTop (selRowH));
-
-            inner.removeFromTop (1);
-
-            // Mix, Noise | Unison, Spread, Width
-            const int n = 5;
-            const int cellW = inner.getWidth() / n;
-            int i = 0;
-            for (auto* k : { oscMixKnob.get(), noiseLevelKnob.get(), unisonVoicesKnob.get(),
-                             unisonDetuneKnob.get(), stereoWidthKnob.get() })
-                k->setBounds (juce::Rectangle<int> (inner.getX() + cellW * i++, inner.getY(),
-                                                    cellW, inner.getHeight()).reduced (2, 0));
-        }
-
-        {
-            // 12 / 24 dB: compact switch at the right of the title row
-            filterSlopeSel->setBounds (filterPanel->getWidth() - 16 - 60, 7, 60, 18);
-
-            auto inner = filterPanel->getContentBounds();
-
-            const int rowH = inner.getHeight() / 2;
-            const int cellW = inner.getWidth() / 3;
-
-            filterCutoffKnob->setBounds (
-                juce::Rectangle<int> (inner.getX(), inner.getY(), cellW, rowH).reduced (0, 2));
-
-            filterResoKnob->setBounds (
-                juce::Rectangle<int> (inner.getX() + cellW, inner.getY(), cellW, rowH).reduced (0, 2));
-
-
-            auto typeCell = juce::Rectangle<int> (
-                inner.getX() + 2 * cellW,
-                inner.getY(),
-                cellW,
-                rowH).reduced (4);
-
-            // boite d'icones (28) + bande du cadenas (14)
-            const int selH = juce::jmin (28 + IconChoiceSelector::defaultLockStripH,
-                                        typeCell.getHeight());
-
-            typeCell = typeCell.withSizeKeepingCentre (
-                typeCell.getWidth(),
-                selH);
-
-            filterTypeSel->setBounds (typeCell);
-
-            filterEnvAmtKnob->setBounds (
-                juce::Rectangle<int> (inner.getX(), inner.getY() + rowH, cellW, rowH).reduced (0, 2));
-
-            filterEnvDecayKnob->setBounds (
-                juce::Rectangle<int> (inner.getX() + cellW, inner.getY() + rowH, cellW, rowH).reduced (0, 2));
-
-            velocityFilterKnob->setBounds (
-                juce::Rectangle<int> (inner.getX() + 2 * cellW, inner.getY() + rowH, cellW, rowH).reduced (0, 2));
-        }
+        const int cellW = area.getWidth() / juce::jmax (1, (int) items.size());
+        int i = 0;
+        for (auto* c : items)
+            c->setBounds (juce::Rectangle<int> (area.getX() + cellW * i++, area.getY(), cellW, area.getHeight())
+                              .reduced (padX, padY));
     }
+}
 
-    // =========================================================
-    // CENTER COLUMN
-    // =========================================================
+void MainComponent::layoutAmp()
+{
+    // Attack, Decay | courbe | Sustain, Release : la courbe au centre, entre ses réglages
+    auto inner = ampPanel->getContentBounds().withTrimmedTop (-4);
+    const int sideW = (int) ((float) inner.getWidth() * 0.20f);   // la courbe prend 60 % de la largeur
 
-    {
-        const int screenH = (int) (centerCol.getHeight() * 0.50f);
+    layoutRow (inner.removeFromLeft (sideW),  { attackKnob.get(), decayKnob.get() },    4, 0);
+    layoutRow (inner.removeFromRight (sideW), { sustainKnob.get(), releaseKnob.get() }, 4, 0);
+    ampEnvViz.setBounds (inner.reduced (10, 0));
+}
 
-        auto screenBox = centerCol.removeFromTop (screenH);
+void MainComponent::layoutOsc1()
+{
+    // Formes d'onde en grille 2 x 2 à gauche, Mix et Noise à droite sur la même hauteur ;
+    // Unison, Spread et Width récupèrent toute la rangée du bas.
+    //
+    //   [ ~  /\ ]  Mix   Noise
+    //   [ /| [] ]
+    //   Unison   Spread   Width
+    auto inner = oscMixPanel->getContentBounds();
 
-        centerCol.removeFromTop (gap);
+    auto top = inner.removeFromTop (inner.getHeight() / 2);
+    inner.removeFromTop (2);
 
-        auto lfoBox = centerCol;
+    // la grille occupe la même hauteur qu'un knob de la ligne : son haut s'aligne sur les
+    // libellés MIX / NOISE, le bas de la boîte sur le bas des cadrans (le knob réduit sa zone
+    // de 2 px), et la bande du cadenas (14 px) tombe pile sur la ligne des valeurs (14 px)
+    static_assert (IconChoiceSelector::defaultLockStripH == 14, "bande du cadenas = hauteur des valeurs des knobs");
+    auto waves = top.removeFromLeft ((int) ((float) top.getWidth() * 0.46f));
+    osc1WaveSel->setBounds (waves.withTrimmedTop (2).withTrimmedBottom (2));
+    top.removeFromLeft (6);
+    layoutRow (top, { oscMixKnob.get(), noiseLevelKnob.get() }, 2, 0);
 
-        screenPanel->setBounds (screenBox);
-        lfoPanel->setBounds (lfoBox);
-        engineBadge.setBounds (screenPanel->getWidth() - 16 - 44, 7, 44, 16);
+    layoutRow (inner, { unisonVoicesKnob.get(), unisonDetuneKnob.get(), stereoWidthKnob.get() }, 4, 0);
+}
 
-        displayScreen.setBounds (
-            screenPanel->getContentBounds().reduced (4));
+void MainComponent::layoutFilter()
+{
+    auto inner = filterPanel->getContentBounds();
+    auto top = inner.removeFromTop (inner.getHeight() / 2);
 
-        auto inner = lfoPanel->getContentBounds();
+    const int cellW = top.getWidth() / 3;
+    layoutRow (top.removeFromLeft (cellW * 2), { filterCutoffKnob.get(), filterResoKnob.get() }, 0, 2);
 
-        const int vizH = (int) (inner.getHeight() * 0.40f);
+    // 3e cellule : 12 / 24 dB au-dessus du type de filtre, même largeur de boîte
+    //   [ 12 | 24 ]          <- cadenas dans une colonne à gauche (déborde dans la marge)
+    //   [ LP  BP  HP ]
+    //   [   cadenas  ]
+    constexpr int slopeH = 22, slopeGap = 4;
+    constexpr int typeH  = 28 + IconChoiceSelector::defaultLockStripH;
 
-        lfoViz.setBounds (inner.removeFromTop (vizH));
+    auto cell = top.reduced (4, 0);
+    auto block = cell.withSizeKeepingCentre (cell.getWidth(), juce::jmin (cell.getHeight(), slopeH + slopeGap + typeH));
 
-        inner.removeFromTop (6);
+    const auto slopeRow = block.removeFromTop (slopeH);
+    filterSlopeSel->setBounds (slopeRow.withX (slopeRow.getX() - IconChoiceSelector::lockColumnW)
+                                       .withWidth (slopeRow.getWidth() + IconChoiceSelector::lockColumnW));
+    block.removeFromTop (slopeGap);
+    filterTypeSel->setBounds (block);
 
-        const int cellW = inner.getWidth() / 3;
+    layoutRow (inner, { filterEnvAmtKnob.get(), filterEnvDecayKnob.get(), velocityFilterKnob.get() }, 0, 2);
+}
 
-        lfoRateKnob->setBounds (
-            juce::Rectangle<int> (
-                inner.getX(),
-                inner.getY(),
-                cellW,
-                inner.getHeight()).reduced (4));
+void MainComponent::layoutDisplay()
+{
+    engineBadge.setBounds (screenPanel->getWidth() - 16 - 44, 7, 44, 16);
+    displayScreen.setBounds (screenPanel->getContentBounds().reduced (4));
+}
 
-        lfoToPitchKnob->setBounds (
-            juce::Rectangle<int> (
-                inner.getX() + cellW,
-                inner.getY(),
-                cellW,
-                inner.getHeight()).reduced (4));
+void MainComponent::layoutLfo()
+{
+    auto inner = lfoPanel->getContentBounds();
+    lfoViz.setBounds (inner.removeFromTop ((int) ((float) inner.getHeight() * 0.36f)));
+    inner.removeFromTop (4);
+    layoutRow (inner, { lfoRateKnob.get(), lfoToPitchKnob.get(), lfoToCutoffKnob.get() }, 4, 0);
+}
 
-        lfoToCutoffKnob->setBounds (
-            juce::Rectangle<int> (
-                inner.getX() + 2 * cellW,
-                inner.getY(),
-                cellW,
-                inner.getHeight()).reduced (4));
-    }
+void MainComponent::layoutOsc2()
+{
+    auto inner = osc2Panel->getContentBounds();
+    osc2WaveSel->setBounds (inner.removeFromTop (28 + IconChoiceSelector::defaultLockStripH));
+    inner.removeFromTop (2);
+    layoutRow (inner, { osc2DetuneKnob.get(), osc2CoarseKnob.get() }, 4, 0);
+}
 
-    // =========================================================
-    // RIGHT COLUMN
-    // =========================================================
-
-    {
-        const int osc2H = (int) (rightCol.getHeight() * 0.55f);
-
-        auto osc2Box = rightCol.removeFromTop (osc2H);
-
-        rightCol.removeFromTop (gap);
-
-        auto fxBox = rightCol;
-
-        osc2Panel->setBounds (osc2Box);
-        fxPanel->setBounds (fxBox);
-
-        {
-            auto inner = osc2Panel->getContentBounds();
-
-            const int selH = 28;
-
-            osc2WaveSel->setBounds (
-                inner.removeFromTop (selH + IconChoiceSelector::defaultLockStripH));
-
-            inner.removeFromTop (2);
-
-            const int cellW = inner.getWidth() / 2;
-            osc2DetuneKnob->setBounds (inner.removeFromLeft (cellW).reduced (4));
-            osc2CoarseKnob->setBounds (inner.reduced (4));
-        }
-
-        {
-            auto inner = fxPanel->getContentBounds();
-
-            // Drive | Delay | Reverb, Size
-            const int n = 4;
-            const int cellW = inner.getWidth() / n;
-            int i = 0;
-            for (auto* k : { distortionKnob.get(), delayMixKnob.get(), reverbKnob.get(), reverbSizeKnob.get() })
-                k->setBounds (juce::Rectangle<int> (inner.getX() + cellW * i++, inner.getY(),
-                                                    cellW, inner.getHeight()).reduced (2));
-        }
-    }
+void MainComponent::layoutFx()
+{
+    // Drive | Delay | Reverb, Size
+    layoutRow (fxPanel->getContentBounds(),
+               { distortionKnob.get(), delayMixKnob.get(), reverbKnob.get(), reverbSizeKnob.get() }, 2, 2);
 }

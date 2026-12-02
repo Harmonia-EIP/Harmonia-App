@@ -52,8 +52,18 @@ public:
         startTimerHz (15);
     }
 
+    /** Plafond de particules vivantes : même en agitant tous les knobs très vite, la mémoire
+        et le temps de dessin restent bornés (les plus anciennes laissent la place). */
+    static constexpr size_t maxBursts = 400;
+
+    size_t getNumBursts() const noexcept { return bursts.size(); }
+
     void emitBurst (juce::Point<float> origin, int count = 5, juce::Colour col = HarmoniaPalette::accent)
     {
+        count = juce::jlimit (0, (int) maxBursts, count);
+        if (bursts.size() + (size_t) count > maxBursts)
+            bursts.erase (bursts.begin(), bursts.begin() + (std::ptrdiff_t) (bursts.size() + (size_t) count - maxBursts));
+
         std::uniform_real_distribution<float> ang (0.0f, juce::MathConstants<float>::twoPi);
         std::uniform_real_distribution<float> spd (0.4f, 1.6f);
         std::uniform_real_distribution<float> lf  (0.4f, 0.9f);

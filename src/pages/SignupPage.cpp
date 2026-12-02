@@ -1,4 +1,5 @@
 #include "SignupPage.h"
+#include "../tools/SignupRules.h"
 #include <BinaryData.h>
 
 SignupPage::SignupPage(BackendManager& be,
@@ -29,17 +30,17 @@ SignupPage::SignupPage(BackendManager& be,
     subtitleLabel.setFont(juce::Font("Inter", 10.f, juce::Font::plain)
                               .withExtraKerningFactor(0.30f));
     subtitleLabel.setColour(juce::Label::textColourId,
-                            HarmoniaColours::waveBlue.withAlpha(0.65f));
+                            HarmoniaColours::textSubtitle);   // waveBlue à 65 % : 2.8:1, hors norme
     subtitleLabel.setJustificationType(juce::Justification::centred);
     addAndMakeVisible(subtitleLabel);
 
-    const auto placeholder = HarmoniaColours::textPrimary.withAlpha(0.35f);
+    const auto placeholder = HarmoniaColours::textPrimary.withAlpha(0.50f);   // 4.5:1 min (0.35 : 3.2:1)
 
     usernameField.setTextToShowWhenEmpty(Strings::Placeholders::Username,   placeholder);
     firstnameField.setTextToShowWhenEmpty(Strings::Placeholders::FirstName, placeholder);
     lastnameField.setTextToShowWhenEmpty(Strings::Placeholders::LastName,   placeholder);
     emailField.setTextToShowWhenEmpty(Strings::Placeholders::Email,         placeholder);
-    passwordField.setTextToShowWhenEmpty(Strings::Placeholders::Password,   placeholder);
+    passwordField.setTextToShowWhenEmpty(Strings::Placeholders::NewPassword, placeholder);   // règle visible
     passwordField.setPasswordCharacter(Strings::Placeholders::PasswordChar);
 
     for (auto* field : { &usernameField, &firstnameField, &lastnameField,
@@ -283,8 +284,19 @@ void SignupPage::resized()
         cx - backW * 0.5f, y, (float) backW, 34.f).toNearestInt());
 }
 
+void SignupPage::setBusy (bool isBusy)
+{
+    busy = isBusy;
+    signupButton.setEnabled (! isBusy);
+    backButton.setEnabled (! isBusy);
+    signupButton.setButtonText (isBusy ? Strings::Buttons::CreatingAccount : Strings::Buttons::CreateAccount);
+}
+
 void SignupPage::handleSignup()
 {
+    if (busy)
+        return;   // Entrée ou double clic pendant la requête
+
     auto username  = usernameField.getText().trim();
     auto firstname = firstnameField.getText().trim();
     auto lastname  = lastnameField.getText().trim();
@@ -299,14 +311,41 @@ void SignupPage::handleSignup()
         return;
     }
 
-    auto result = backend.signupUser(username, firstname, lastname, email, password);
+    // Mêmes règles que le serveur, vérifiées ici : message précis (avec la règle) tout de suite,
+    // au lieu d'un aller-retour réseau qui finit en "Invalid input"
+    const auto problem = SignupRules::check (username, firstname, lastname, email, password);
 
-    if (!result.success)
+    if (! problem.ok())
     {
-        HarmoniaAlert::error(this, Strings::Errors::AuthenticationError, result.errorMessage, HarmoniaAlert::Position::TopRight);
+        HarmoniaAlert::warning(this, problem.title, problem.message, HarmoniaAlert::Position::TopRight);
         return;
     }
 
-    HarmoniaAlert::info(this, Strings::Success::Welcome, Strings::Success::AccountCreated, HarmoniaAlert::Position::TopRight);
-    onSuccess(result.session);
+    // Requête HTTP sur un thread de fond (sur le thread de l'interface, elle la gelait)
+    setBusy (true);
+
+    juce::Thread::launch ([safe = juce::Component::SafePointer<SignupPage> (this), be = backend.shared_from_this(),
+                           username, firstname, lastname, email, password]
+    {
+        auto result = be->signupUser (username, firstname, lastname, email, password);
+
+        juce::MessageManager::callAsync ([safe, result]
+        {
+            if (safe == nullptr)
+                return;   // page fermée pendant la requête
+
+            safe->setBusy (false);
+
+            if (! result.success)
+            {
+                HarmoniaAlert::error (safe.getComponent(), Strings::Errors::AuthenticationError,
+                                      result.errorMessage, HarmoniaAlert::Position::TopRight);
+                return;
+            }
+
+            HarmoniaAlert::info (safe.getComponent(), Strings::Success::Welcome,
+                                 Strings::Success::AccountCreated, HarmoniaAlert::Position::TopRight);
+            safe->onSuccess (result.session);   // en dernier : change d'écran
+        });
+    });
 }

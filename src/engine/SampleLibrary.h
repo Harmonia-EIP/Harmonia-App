@@ -16,7 +16,7 @@
 #pragma once
 
 #include "../JuceHeader.h"
-#include "../parameters/HarmoniaCharterV3.h"
+#include "../parameters/HarmoniaCharter.h"
 #include "HarmoniaSamples.h"
 
 #include <array>

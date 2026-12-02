@@ -24,23 +24,15 @@ juce::String HistoryPicker::clean (const juce::String& s)
 }
 
 //==============================================================================
-void HistoryPicker::setItems (const juce::StringArray& newTitles,
-                              const juce::StringArray& newTypes,
-                              const juce::StringArray& newDates)
+void HistoryPicker::setItems (const HistoryItems& newItems)
 {
-    titles.clear();
-    types.clear();
-    dates.clear();
+    items = newItems;
 
-    for (int i = 0; i < newTitles.size(); ++i)
-    {
-        titles.add (clean (newTitles[i]));
-        types.add (newTypes[i]);
-        dates.add (HistoryUtils::formatDate (newDates[i]));
-    }
+    for (auto& it : items)
+        it.title = clean (it.title);
 
     if (pushToPanel)
-        pushToPanel (titles, types, dates);
+        pushToPanel (items);
 
     repaint();
 }
@@ -48,7 +40,7 @@ void HistoryPicker::setItems (const juce::StringArray& newTitles,
 void HistoryPicker::setInteractive (bool shouldBeInteractive)
 {
     interactive = shouldBeInteractive;
-    setMouseCursor (interactive ? juce::MouseCursor::PointingHandCursor
+    setMouseCursor (interactive || unavailable ? juce::MouseCursor::PointingHandCursor
                                 : juce::MouseCursor::NormalCursor);
 
     if (! interactive)
@@ -57,9 +49,25 @@ void HistoryPicker::setInteractive (bool shouldBeInteractive)
     repaint();
 }
 
+void HistoryPicker::setUnavailable (bool shouldBeUnavailable)
+{
+    if (unavailable == shouldBeUnavailable)
+        return;
+
+    unavailable = shouldBeUnavailable;
+
+    if (unavailable)
+        closeMenu();
+
+    // cliquable pour lire le message, même si la liste est vide
+    setMouseCursor (unavailable || interactive ? juce::MouseCursor::PointingHandCursor
+                                               : juce::MouseCursor::NormalCursor);
+    repaint();
+}
+
 juce::String HistoryPicker::getValueText() const
 {
-    return juce::String (titles.size());
+    return juce::String ((int) items.size());
 }
 
 void HistoryPicker::timerCallback()
@@ -82,30 +90,26 @@ void HistoryPicker::timerCallback()
 //==============================================================================
 void HistoryPicker::removeEntry (int index)
 {
-    if (! juce::isPositiveAndBelow (index, titles.size()))
+    if (! juce::isPositiveAndBelow (index, (int) items.size()))
         return;
 
-    titles.remove (index);
-    types.remove (index);
-    dates.remove (index);
+    items.erase (items.begin() + index);
 
     if (pushToPanel)
-        pushToPanel (titles, types, dates);
+        pushToPanel (items);
 
     repaint();
 
     if (onDelete)
         onDelete (index);
 
-    if (titles.isEmpty())
+    if (items.empty())
         closeMenu();
 }
 
 void HistoryPicker::clearAll()
 {
-    titles.clear();
-    types.clear();
-    dates.clear();
+    items.clear();
     closeMenu();
     repaint();
 
@@ -127,7 +131,7 @@ void HistoryPicker::showMenu()
         return;
     }
 
-    if (! interactive || titles.isEmpty())
+    if (! interactive || items.empty())
         return;
 
     auto* top = getTopLevelComponent();
@@ -145,7 +149,7 @@ void HistoryPicker::showMenu()
                         HarmoniaPalette::border);
 
     auto& panel = o->getPanel();
-    panel.setItems (titles, types, dates);
+    panel.setItems (items);
 
     panel.onSelect = [safe] (int index)
     {
@@ -191,10 +195,9 @@ void HistoryPicker::showMenu()
 
     auto* rawPanel = &panel;
 
-    pushToPanel = [rawPanel] (const juce::StringArray& t, const juce::StringArray& ty,
-                              const juce::StringArray& d)
+    pushToPanel = [rawPanel] (const HistoryItems& newItems)
     {
-        rawPanel->setItems (t, ty, d);
+        rawPanel->setItems (newItems);
     };
 
     menuOpen = true;
@@ -232,10 +235,12 @@ void HistoryPicker::paint (juce::Graphics& g)
     g.setColour (HarmoniaPalette::border.interpolatedWith (acc.withAlpha (0.85f), lit));
     g.drawRoundedRectangle (b.reduced (0.5f), r, 1.0f);
 
-    if (! interactive)
+    if (! interactive && ! unavailable)   // hors ligne : le "!" reste bien lisible
         g.beginTransparencyLayer (0.55f);
 
-    const auto txt = titles.size() > 99 ? juce::String ("99+") : getValueText();
+    // hors ligne : "!" à la place du nombre (le nombre affiché serait faux)
+    const auto txt = unavailable ? juce::String ("!")
+                                 : items.size() > 99 ? juce::String ("99+") : getValueText();
     const auto font = juce::Font (juce::FontOptions (12.5f).withStyle ("Bold"));
     const float textW = (float) juce::GlyphArrangement::getStringWidthInt (font, txt);
 
@@ -265,13 +270,14 @@ void HistoryPicker::paint (juce::Graphics& g)
         card (0.0f,            7.0f,            acc.brighter (0.25f * lit).withAlpha (0.95f), acc.withAlpha (0.14f));
     }
 
-    auto valueCol = HarmoniaPalette::textPrimary.interpolatedWith (acc.brighter (0.3f), h);
+    auto valueCol = unavailable ? HarmoniaPalette::warm
+                                : HarmoniaPalette::textPrimary.interpolatedWith (acc.brighter (0.3f), h);
 
     g.setColour (valueCol);
     g.setFont (font);
     g.drawText (txt, juce::Rectangle<float> (startX + iconW + gapIT, b.getY(), textW + 4.0f, b.getHeight()),
                 juce::Justification::centredLeft, false);
 
-    if (! interactive)
+    if (! interactive && ! unavailable)   // hors ligne : le "!" reste bien lisible
         g.endTransparencyLayer();
 }

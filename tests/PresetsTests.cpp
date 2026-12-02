@@ -375,7 +375,7 @@ TEST_CASE ("PresetLoader: forme 'values' appliquée dans l'ordre de orderedIds()
     {
         const auto& spec = HarmoniaCharter::params[i];
         INFO (std::string (spec.id));
-        auto* prm = a.getParameter (HarmoniaParamsV3::toJuce (spec.id));
+        auto* prm = a.getParameter (HarmoniaParams::toJuce (spec.id));
         const float expected = HarmoniaCharter::upgradeFromV2Normalized (spec, v2);
         REQUIRE (prm->convertFrom0to1 (prm->getValue()) == Catch::Approx (expected).epsilon (1e-3).margin (1e-3));
     }
@@ -494,7 +494,7 @@ namespace
     {
         Snapshot s;
         for (const auto& spec : HarmoniaCharter::params)
-            s[std::string (spec.id)] = a.getParameter (HarmoniaParamsV3::toJuce (spec.id))->getValue();
+            s[std::string (spec.id)] = a.getParameter (HarmoniaParams::toJuce (spec.id))->getValue();
         return s;
     }
 
@@ -533,7 +533,7 @@ TEST_CASE ("PresetLoader: entrée d'historique v2 convertie comme un fichier v2"
     for (const auto& id : HarmoniaCharter::v2Ids)
     {
         const float v = rng.nextFloat();
-        entry[HarmoniaParamsV3::toJuce (id)] = v;
+        entry[HarmoniaParams::toJuce (id)] = v;
         doc["parameters"][std::string (id)] = v;
     }
 
@@ -607,4 +607,101 @@ TEST_CASE ("PresetLoader: un preset extrême importé reste audio-safe")
     REQUIRE (PresetLoader::loadFromJsonString (json, dst.getAPVTS()).success);
 
     REQUIRE (rendersFinite (dst));
+}
+// ============================================================
+// Ctrl+Z / Ctrl+Y : annuler / rétablir les actions sur le patch
+// ============================================================
+
+#include "tools/ParamRandomizer.h"
+
+TEST_CASE ("Annuler: revient au patch d'avant l'action, rétablir la refait", "[undo]")
+{
+    HarmoniaAudioProcessor p;
+    auto& a = p.getAPVTS();
+    auto& undo = p.getPatchUndo();
+    auto* mix = a.getParameter ("osc_mix");
+
+    mix->setValueNotifyingHost (0.2f);
+    CHECK_FALSE (undo.canUndo());
+
+    undo.checkpoint();                       // comme un clic sur le knob
+    mix->setValueNotifyingHost (0.7f);
+    CHECK (undo.canUndo());
+
+    CHECK (undo.undo());
+    CHECK (mix->getValue() == Catch::Approx (0.2f).margin (1e-4));
+    CHECK (undo.canRedo());
+
+    CHECK (undo.redo());
+    CHECK (mix->getValue() == Catch::Approx (0.7f).margin (1e-4));
+
+    // nouvelle action après une annulation : plus rien à rétablir
+    undo.undo();
+    undo.checkpoint();
+    mix->setValueNotifyingHost (0.4f);
+    CHECK_FALSE (undo.canRedo());
+}
+
+TEST_CASE ("Annuler: l'aléatoire s'annule en une fois, le volume n'est pas concerné", "[undo]")
+{
+    HarmoniaAudioProcessor p;
+    auto& a = p.getAPVTS();
+    auto& undo = p.getPatchUndo();
+
+    auto* volume = a.getParameter (HarmoniaParams::Output::volumeId);
+    volume->setValueNotifyingHost (volume->convertTo0to1 (-9.0f));
+
+    std::vector<float> before;
+    for (const auto& spec : HarmoniaCharter::params)
+        before.push_back (a.getParameter (HarmoniaParams::toJuce (spec.id))->getValue());
+
+    undo.checkpoint();
+    ParamRandomizer::randomize (a, {});
+    volume->setValueNotifyingHost (volume->convertTo0to1 (-3.0f));   // réglage d'écoute, pas le patch
+
+    REQUIRE (undo.undo());
+
+    size_t i = 0;
+    for (const auto& spec : HarmoniaCharter::params)
+    {
+        INFO (std::string (spec.id));
+        CHECK (a.getParameter (HarmoniaParams::toJuce (spec.id))->getValue() == Catch::Approx (before[i++]).margin (1e-5));
+    }
+    CHECK (volume->convertFrom0to1 (volume->getValue()) == Catch::Approx (-3.0f).margin (0.05f));
+}
+
+TEST_CASE ("Annuler: clic sans changement et flèche maintenue ne font pas d'étapes en trop", "[undo]")
+{
+    HarmoniaAudioProcessor p;
+    auto& undo = p.getPatchUndo();
+    auto* mix = p.getAPVTS().getParameter ("osc_mix");
+
+    mix->setValueNotifyingHost (0.5f);
+    undo.checkpoint();                  // clics sans rien changer
+    undo.checkpoint();
+    CHECK_FALSE (undo.canUndo());
+
+    for (int i = 0; i < 5; ++i)         // flèche maintenue : même clé, une seule étape
+    {
+        undo.checkpoint ("arrow:osc_mix");
+        mix->setValueNotifyingHost (mix->getValue() + 0.01f);
+    }
+
+    REQUIRE (undo.undo());
+    CHECK (mix->getValue() == Catch::Approx (0.5f).margin (1e-4));
+    CHECK_FALSE (undo.undo());
+}
+
+TEST_CASE ("Annuler: un projet rechargé vide l'historique", "[undo]")
+{
+    HarmoniaAudioProcessor p;
+    p.getPatchUndo().checkpoint();
+    p.getAPVTS().getParameter ("osc_mix")->setValueNotifyingHost (0.9f);
+    REQUIRE (p.getPatchUndo().canUndo());
+
+    juce::MemoryBlock state;
+    p.getStateInformation (state);
+    p.setStateInformation (state.getData(), (int) state.getSize());
+
+    CHECK_FALSE (p.getPatchUndo().canUndo());
 }

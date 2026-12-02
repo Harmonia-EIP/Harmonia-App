@@ -34,11 +34,14 @@
 
 #include "JuceHeader.h"
 #include "parameters/HarmoniaParameters.h"
-#include "parameters/HarmoniaParametersV3.h"
 #include "engine/HarmoniaEngineV3.h"
 #include "components/Synth.h"
 #include "components/OscilloscopeComponent.h"
 #include "backend/BackendManager.h"
+#include "engine/OutputStage.h"
+#include "tools/PatchUndo.h"
+
+#include <atomic>
 
 /**
  * @class HarmoniaAudioProcessor
@@ -253,9 +256,12 @@ public:
      * juce::Component::SafePointer + MessageManager::callAsync, because
      * the editor can be closed while a request is in flight.
      */
+    /** Annuler / rétablir sur le patch (Ctrl+Z / Ctrl+Y). Vit avec le plugin, pas avec la fenêtre. */
+    PatchUndo& getPatchUndo() noexcept { return patchUndo; }
+
     BackendManager& getBackend()
     {
-        return backend;
+        return *backend;
     }
 
     /** @brief The recorded instruments of the sample source (folder, status, credits). */
@@ -274,14 +280,27 @@ public:
      */
     void setOscilloscope(OscilloscopeComponent* osc);
 
+    /**
+     * @brief Crête de sortie (0..1, après volume et limiteur) depuis le dernier appel,
+     *        puis remise à zéro. Pour le vumètre (thread UI) ; sans verrou.
+     */
+    float takeOutputPeak() noexcept { return outputPeak.exchange (0.0f); }
+
+    /** Nombre de fois où une valeur non finie (NaN, infini) a été interceptée en sortie
+        (voix et effets remis à zéro à chaque fois). 0 en temps normal. */
+    int getNonFiniteRecoveries() const noexcept { return nonFiniteRecoveries.load(); }
+
 private:
     /**
      * AudioProcessorValueTreeState storing all plugin parameters.
      */
     juce::AudioProcessorValueTreeState apvts;
 
+    /** Historique annuler / rétablir des actions de l'utilisateur (après apvts : il le lit). */
+    PatchUndo patchUndo { apvts };
+
     /** Physical value of every charter v3 parameter (audio thread). */
-    HarmoniaParamsV3::ParameterRefs paramRefs;
+    HarmoniaParams::AtomicRefs paramRefs;
 
     /** What the voices play in the current block (analog patch, DX7 voice, engine), shared with the effects. */
     HarmoniaPatches patches;
@@ -295,6 +314,8 @@ private:
      */
     juce::Synthesiser synth;
 
+    bool lastDx7Mode = false;
+
     /**
      * Shared MIDI keyboard state used by the UI
      * and MIDI processing pipeline.
@@ -307,10 +328,33 @@ private:
     /** Stereo scratch for the effects when the output is mono. */
     juce::AudioBuffer<float> effectsScratch;
 
+    /** Volume de sortie (dB, hors charte), lissé pour éviter les clics. */
+    std::atomic<float>* outputVolumeDb = nullptr;
+    juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear> outputGain;
+
+    /** Plus haute crête de sortie depuis la dernière lecture du vumètre. */
+    std::atomic<float> outputPeak { 0.0f };
+
+    /** Volume + limiteur doux sur tout le buffer (les deux moteurs).
+        Renvoie false si une valeur non finie a été remplacée par du silence. */
+    bool applyOutputStage (juce::AudioBuffer<float>& buffer, int numSamples) noexcept;
+
+    /** Gain total de sortie : marge moteur (-12 dB) + volume choisi. Le volume au minimum
+        (-60 dB ou moins) coupe toujours complètement le son. */
+    static float outputGainFor (float volumeDb) noexcept
+    {
+        if (volumeDb <= harmonia::output::silenceDb)
+            return 0.0f;
+
+        return harmonia::output::dbToGain (volumeDb + harmonia::output::engineHeadroomDb);
+    }
+
+    std::atomic<int> nonFiniteRecoveries { 0 };
+
     /**
      * Optional oscilloscope visualization target.
      */
-    juce::Component::SafePointer<OscilloscopeComponent> oscilloscope = nullptr;
+    OscilloscopeComponent* oscilloscope = nullptr;   // protégé par oscLock (UI : bloquant, audio : try-lock)
 
     /**
      * Synchronization lock protecting oscilloscope access.
@@ -321,7 +365,7 @@ private:
      * Backend facade (auth, session, AI, palette sync).
      * Owned here so it survives the editor being closed and reopened.
      */
-    BackendManager backend;
+    std::shared_ptr<BackendManager> backend = std::make_shared<BackendManager>();
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(HarmoniaAudioProcessor)
 };

@@ -1,4 +1,5 @@
 #include "HeaderComponent.h"
+#include "header_components/HistoryUtils.h"
 #include <BinaryData.h>
 
 #include <algorithm>
@@ -8,16 +9,11 @@ HeaderComponent::HeaderComponent (const UserSession& s, AIModelList initialModel
     : session (s), models (std::move (initialModels))
 {
     // Titre
-    juce::String username = session.pseudo.isNotEmpty()
-        ? session.pseudo
-        : Strings::Errors::NoUserConnected;
-
-    titleLabel.setText (username.toUpperCase(), juce::dontSendNotification);
+    setUsername (session.pseudo);
     titleLabel.setFont (juce::Font (juce::FontOptions (17.0f).withStyle ("Bold"))
                             .withExtraKerningFactor (0.10f));
     titleLabel.setBorderSize ({ 0, 0, 0, 5 });
     titleLabel.setMinimumHorizontalScale (1.0f);
-    titleLabel.setTooltip (username);
     addAndMakeVisible (titleLabel);
 
     // Preset
@@ -44,8 +40,15 @@ HeaderComponent::HeaderComponent (const UserSession& s, AIModelList initialModel
 
     // Historique : vide au départ, rempli par setHistory() quand le profil arrive
     historyPicker.setInteractive (false);
-    historyPicker.setTooltip (session.isGuest ? "Sign in to see your history"
-                                              : "Generation & Refinement History");
+    updateHistoryTooltip();
+
+    // Serveur injoignable : un clic explique pourquoi l'historique est vide
+    historyPicker.onUnavailableClick = [this]
+    {
+        HarmoniaAlert::warning (this, Strings::History::OfflineTitle,
+                                Strings::History::OfflineAdvice,
+                                HarmoniaAlert::Position::TopCenter);
+    };
 
     // Le picker ne renvoie que des index : on les traduit ici en entrées complètes
     historyPicker.onSelect = [this] (int index)
@@ -73,6 +76,14 @@ HeaderComponent::HeaderComponent (const UserSession& s, AIModelList initialModel
         if (onHistoryCleared)
             onHistoryCleared();
     };
+
+    // Bouton aléatoire : ne fait que prévenir le parent, la logique est dans ParamRandomizer
+    randomButton.onClick = [this]
+    {
+        if (onRandomize)
+            onRandomize();
+    };
+    addAndMakeVisible (randomButton);
 
     addAndMakeVisible (historyPicker);
 
@@ -133,24 +144,12 @@ HeaderComponent::HeaderComponent (const UserSession& s, AIModelList initialModel
     promptEditor.onFocusChanged = [this] { startTimerHz (60); };
     addAndMakeVisible (promptEditor);
 
-    // Le logo bascule entre Generate et Refine. Le serveur IA sait affiner (route /refine-preset) :
-    // avec harmonia_v3 il part du preset courant et le rapproche du prompt, cadenas respectes.
     logoButton.onClick = [this]
     {
-        if (! refineEnabled)
-        {
-            HarmoniaAlert::info (this,
-                                 "Refine mode",
-                                 "Refine mode is not available.",
-                                 HarmoniaAlert::Position::TopRight,
-                                 3000);
-            return;
-        }
-
         setMode (mode == Mode::Generate ? Mode::Refine : Mode::Generate);
     };
     addAndMakeVisible (logoButton);
-    logoButton.setTooltip ("Switch to Refine mode");
+    logoButton.setTooltip ("Refine mode (coming soon)");
     addAndMakeVisible (actionButton);
 
     // Logo chargé directement ici (plus besoin de setLogo depuis le parent)
@@ -232,19 +231,66 @@ void HeaderComponent::setHistory (const HistoryList& entries)
 {
     historyEntries = entries;
 
+    // prompts connus localement, pour les entrées que le serveur renvoie sans prompt
+    for (auto& e : historyEntries)
+    {
+        if (e.prompt.isNotEmpty())
+            knownPrompts[e.id] = e.prompt;
+        else if (const auto it = knownPrompts.find (e.id); it != knownPrompts.end())
+            e.prompt = it->second;
+    }
+
+    historyPicker.setUnavailable (false);   // une liste est arrivée : le serveur répond
+
     DBG ("HeaderComponent: " << (int) historyEntries.size() << " history entries received");
 
-    juce::StringArray titles, typeList, dateList;
+    HistoryItems items;
+    items.reserve (historyEntries.size());
 
     for (const auto& e : historyEntries)
     {
-        titles.add (e.name.isNotEmpty() ? e.name : e.type);   // repli sur le type si pas de nom
-        typeList.add (e.type);
-        dateList.add (e.lastUsedAt.isNotEmpty() ? e.lastUsedAt : e.createdAt);
+        HistoryItem it;
+        it.title = e.name.isNotEmpty() ? e.name : e.type;   // repli sur le type si pas de nom
+        it.type  = e.type;
+        it.date  = HistoryUtils::formatDate (e.lastUsedAt.isNotEmpty() ? e.lastUsedAt : e.createdAt);
+        it.model = HistoryUtils::formatModel (e.modelName, e.modelId, models);
+        items.push_back (std::move (it));
     }
 
-    historyPicker.setItems (titles, typeList, dateList);
-    historyPicker.setInteractive (! session.isGuest && ! titles.isEmpty());
+    historyPicker.setItems (items);
+    historyPicker.setInteractive (! session.isGuest && ! items.empty());
+    updateHistoryTooltip();
+}
+
+void HeaderComponent::setHistoryUnavailable (bool unavailable)
+{
+    if (session.isGuest)
+        return;
+
+    historyPicker.setUnavailable (unavailable);
+    updateHistoryTooltip();
+}
+
+void HeaderComponent::updateHistoryTooltip()
+{
+    namespace H = Strings::History;
+
+    if (session.isGuest)
+        historyPicker.setTooltip (H::GuestTip);
+    else if (historyPicker.isUnavailable())
+        historyPicker.setTooltip (H::OfflineTip);
+    else if (historyEntries.empty())
+        historyPicker.setTooltip (H::EmptyTip);
+    else
+        historyPicker.setTooltip (H::DefaultTip);
+}
+
+void HeaderComponent::setPromptText (const juce::String& text)
+{
+    promptEditor.setText (text, false);
+    promptEditor.applyFontToAllText (PromptFont::make (mode == Mode::Refine));
+    promptEditor.moveCaretToEnd();
+    startTimerHz (60);   // l'égaliseur s'efface : il y a du texte
 }
 
 void HeaderComponent::moveHistoryToTop (int id)
@@ -269,6 +315,20 @@ void HeaderComponent::addHistoryEntry (const HistoryEntry& e)
         historyEntries.resize (maxHistoryEntries);
 
     setHistory (historyEntries);
+}
+
+void HeaderComponent::setUsername (const juce::String& username)
+{
+    const auto shown = username.isNotEmpty() ? username : Strings::Errors::NoUserConnected;
+
+    if (shown.toUpperCase() == titleLabel.getText())
+        return;
+
+    titleLabel.setText (shown.toUpperCase(), juce::dontSendNotification);
+    titleLabel.setTooltip (shown);   // pseudo complet, s'il est coupé à l'affichage
+
+    if (getWidth() > 0)
+        resized();   // la largeur du pseudo est bornée par le layout de gauche
 }
 
 void HeaderComponent::setPaletteFromServer (const juce::StringArray& hexColours, int activeSlot)
@@ -384,6 +444,7 @@ void HeaderComponent::timerCallback()
     actionButton.setTint (c);
     actionButton.setSharpness (modeAnim);
     logoButton.setTint (c);
+    randomButton.setTint (c);
 
     repaint (promptBounds.expanded (30));
 }
@@ -403,6 +464,7 @@ void HeaderComponent::applyColours()
 
     actionButton.setTint (c);
     logoButton.setTint (c);
+    randomButton.setTint (c);
     updateModeTexts();
 }
 
@@ -413,7 +475,7 @@ void HeaderComponent::updateModeTexts()
     // Placeholder (textes dans Strings::Placeholders)
     if (refine)
         promptEditor.setHint (Strings::Placeholders::Refine,
-                              HarmoniaPalette::accent.withAlpha (0.80f),
+                              HarmoniaPalette::accent,   // pas de transparence : 4.2:1 en violet sinon
                               true);
     else
         promptEditor.setHint (Strings::Placeholders::Prompt,
@@ -442,6 +504,9 @@ void HeaderComponent::setModels (const AIModelList& newModels)
 
     models = newModels;
     rebuildModelPicker (keepId);
+
+    // Les noms des modèles de l'historique viennent de cette liste : on les remet à jour
+    setHistory (historyEntries);
 }
 
 void HeaderComponent::rebuildModelPicker (const juce::String& keepId)
@@ -721,7 +786,13 @@ void HeaderComponent::resized()
     const int pickerGap = 10;
 
     // Historique : capsule "cartes empilées + nombre" (~64 px)
-    const int historyW = 64;
+    const int historyW = 78;
+
+    // Icône aléatoire : petite et discrète, carrée
+    const int randomW     = 26;
+    const int randomGap   = 8;         // écart icône <-> barre (avant : barGap = 20)
+    const int btnGap      = 6;
+    const int historyMinW = 56;
 
     // Un seul écart pour les deux côtés de la barre
     const int barGap = 20;
@@ -737,7 +808,7 @@ void HeaderComponent::resized()
     const int top = barCy - barH / 2;
     const int cx  = getWidth() / 2;
 
-    // Demi-largeur max : à gauche (zone pseudo + historique), à droite (model picker)
+    // Demi-largeur max : formule d'ORIGINE, le bouton aléatoire ne réduit pas la barre
     const int halfLeft  = cx - (leftEdge + pickerGap + historyW + barGap);
     const int halfRight = modelX - barGap - cx;
     const int half      = juce::jmin (halfLeft, halfRight, 310);   // 310 = 620 / 2
@@ -747,8 +818,17 @@ void HeaderComponent::resized()
         // Barre parfaitement centrée, écart identique des deux côtés
         promptBounds = { cx - half, top, half * 2, barH };
 
-        historyPicker.setBounds (promptBounds.getX() - barGap - historyW,
-                                 barCy - rowH / 2, historyW, rowH);
+        // dé collé à la barre, historique décalé à sa gauche
+        // icône collée à la barre, historique décalé à sa gauche. La barre garde
+        // sa taille : si la place manque, c'est l'historique qui se rétrécit.
+        randomButton.setBounds (promptBounds.getX() - randomGap - randomW,
+                        barCy - randomW / 2, randomW, randomW);
+
+        const int histRight = randomButton.getX() - btnGap;
+        const int histW     = juce::jlimit (historyMinW, historyW,
+                                            histRight - (leftEdge + pickerGap));
+
+        historyPicker.setBounds (histRight - histW, barCy - rowH / 2, histW, rowH);
 
         modelPicker.setBounds (promptBounds.getRight() + barGap,
                                barCy - rowH / 2, pickerW, rowH);
@@ -760,7 +840,10 @@ void HeaderComponent::resized()
 
         historyPicker.setBounds (leftEdge + pickerGap, barCy - rowH / 2, historyW, rowH);
 
-        const int barX = historyPicker.getRight() + barGap;
+        randomButton.setBounds (historyPicker.getRight() + btnGap,
+                                barCy - randomW / 2, randomW, randomW);
+
+        const int barX = randomButton.getRight() + randomGap;
         promptBounds = { barX, top,
                          juce::jmax (0, modelPicker.getX() - barGap - barX), barH };
     }
