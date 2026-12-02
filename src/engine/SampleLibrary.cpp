@@ -54,11 +54,23 @@ juce::File SampleLibrary::defaultFolder()
     const auto fromEnvironment = juce::SystemStats::getEnvironmentVariable ("HARMONIA_SAMPLES_DIR", {});
     if (fromEnvironment.isNotEmpty())
         return juce::File (fromEnvironment);
+    const auto nextToPlugin = folderNextTo (juce::File::getSpecialLocation (juce::File::currentExecutableFile));
+    if (nextToPlugin.getChildFile ("catalog.json").existsAsFile())
+        return nextToPlugin;
     auto base = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory);
    #if JUCE_MAC
     base = base.getChildFile ("Application Support");
    #endif
     return base.getChildFile ("Harmonia").getChildFile ("Samples");
+}
+
+juce::File SampleLibrary::folderNextTo (const juce::File& executable)
+{
+    juce::File bundle;
+    for (auto f = executable; f.getParentDirectory() != f; f = f.getParentDirectory())
+        if (f.hasFileExtension (".vst3") || f.hasFileExtension (".app"))
+            bundle = f;  // keep going: on Windows the .vst3 file sits inside a .vst3 folder
+    return bundle == juce::File() ? juce::File() : bundle.getSiblingFile (folderName);
 }
 
 juce::File SampleLibrary::getFolder() const

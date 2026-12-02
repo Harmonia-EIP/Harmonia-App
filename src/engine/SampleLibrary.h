@@ -45,8 +45,13 @@ public:
 
     static constexpr std::size_t defaultBudget = (std::size_t) 2560 * 1024 * 1024;
 
-    /** $HARMONIA_SAMPLES_DIR, else the per-user application data folder. */
+    /** $HARMONIA_SAMPLES_DIR, else a "Harmonia Samples" folder next to the plugin (or the app), else the
+        per-user application data folder. */
     static juce::File defaultFolder();
+    /** The "Harmonia Samples" folder next to the outermost .vst3 / .app holding `executable` (the folder the
+        download asks to drop both into), or an empty File when `executable` is in no such bundle. */
+    static juce::File folderNextTo (const juce::File& executable);
+    static constexpr const char* folderName = "Harmonia Samples";
 
     juce::File getFolder() const;
     /** Message thread: use another folder (the instruments of the previous one are let go). */

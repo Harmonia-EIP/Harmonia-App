@@ -164,3 +164,15 @@ TEST_CASE ("Échantillons : la bibliothèque lit un paquet, signale ce qui manqu
 
     folder.deleteRecursively();
 }
+
+TEST_CASE ("Samples: the folder next to the plugin is the one the download asks for", "[samples]")
+{
+    const auto root = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("harmonia-vst3-folder");
+    const auto mac = root.getChildFile ("Harmonia.vst3/Contents/MacOS/Harmonia");
+    CHECK (SampleLibrary::folderNextTo (mac) == root.getChildFile ("Harmonia Samples"));
+    const auto windows = root.getChildFile ("Harmonia.vst3/Contents/x86_64-win/Harmonia.vst3");
+    CHECK (SampleLibrary::folderNextTo (windows) == root.getChildFile ("Harmonia Samples"));
+    const auto app = root.getChildFile ("Harmonia.app/Contents/MacOS/Harmonia");
+    CHECK (SampleLibrary::folderNextTo (app) == root.getChildFile ("Harmonia Samples"));
+    CHECK (SampleLibrary::folderNextTo (root.getChildFile ("bin/harmonia-tests")) == juce::File());
+}
