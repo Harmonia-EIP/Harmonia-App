@@ -244,6 +244,33 @@ namespace harmonia
     }
 }
 
+namespace harmonia
+{
+    void Dx7Voice::renderMono (float* out, int numSamples) noexcept
+    {
+        for (int i = 0; i < numSamples && active; ++i)
+        {
+            if (blockPos == blockSize)
+            {
+                if (lastBlock)
+                {
+                    active = false;
+                    break;
+                }
+                computeBlock();
+            }
+            out[i] += block[(std::size_t) blockPos++];
+            ++sampleIndex;
+        }
+    }
+
+    void Dx7Voice::setTuneCents (double cents) noexcept
+    {
+        // msfa's pitch unit: 1 << 24 per octave
+        impl->controllers.masterTune = (int) std::lround (std::clamp (cents, -4800.0, 4800.0) / 1200.0 * 16777216.0);
+    }
+}
+
 extern "C" int harmonia_render_dx7_note (const unsigned char* patch156, int midiNote, int dxVelocity, int holdSamples,
                                          int totalSamples, int sampleRate, float* out)
 {

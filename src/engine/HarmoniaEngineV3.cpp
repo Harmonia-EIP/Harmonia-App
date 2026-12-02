@@ -204,6 +204,7 @@ namespace harmonia
                              SampleNote sampleNote) noexcept
     {
         random = Random (seed);
+        external = false;
         sample = std::move (sampleNote);
         samplePos = sample.playable() ? p[sample_start] * 1e-3 * sample.recording->sampleRate : 0.0;
         note = midiNote;
@@ -235,6 +236,35 @@ namespace harmonia
         releasePending = released = false;
         releaseAt = -1;
         active = true;
+    }
+
+    void AnalogVoice::startExternal (const AnalogPatch& p, int midiNote, double noteVelocity, std::uint64_t seed) noexcept
+    {
+        start (p, midiNote, noteVelocity, seed);
+        external = true;
+    }
+
+    double AnalogVoice::pitchModulation (const AnalogPatch& p) const noexcept
+    {
+        const double t = (double) fastIndex / fast;
+        double lfo = lfoValue (asInt (p[lfo_waveform]), lfoPhase, lfoHeld);
+        const double lfoDelay = p[lfo_delay] * 1e-3;
+        if (lfoDelay > 0.0 && t < lfoDelay)
+            lfo *= t / lfoDelay;
+        double semis = lfo * p[lfo_to_pitch] / 100.0;
+        const double penvAmount = p[pitch_env_amount], penvDecay = p[pitch_env_decay] * 1e-3;
+        if (penvAmount != 0.0 && penvDecay > 0.0)
+            semis += penvAmount * std::exp (-pitchEnvShape * t / penvDecay);
+        return semis;
+    }
+
+    void AnalogVoice::renderExternal (const AnalogPatch& p, const float* sourceLeft, const float* sourceRight,
+                                      float* left, float* right, int numSamples) noexcept
+    {
+        sourceL = sourceLeft;
+        sourceR = sourceRight;
+        render (p, left, right, numSamples);
+        sourceL = sourceR = nullptr;
     }
 
     void AnalogVoice::updateDrift (double t) noexcept
@@ -290,10 +320,12 @@ namespace harmonia
         const double distortion = p[distortion_mix];
         const double width = std::clamp (p[stereo_width], 0.0, 1.0);
         const double uniNorm = 1.0 / std::sqrt ((double) unison);
-        const double sampleLevel = sample.playable() ? std::clamp (p[sample_level], 0.0, 1.0) : 0.0;
+        const bool fromSource = external && sourceL != nullptr && sourceR != nullptr;
+        const double sampleLevel = sample.playable() && ! external ? std::clamp (p[sample_level], 0.0, 1.0) : 0.0;
         const double sampleStep = sample.playable()
             ? sample.recording->sampleRate / fast * std::exp2 ((note - sample.rootKey + p[sample_tune]) / 12.0) : 0.0;
-        const int oscillatorVoices = sampleLevel < 1.0 ? unison : 0;  // the instrument alone: no oscillator to run
+        // the instrument alone, or the DX7: no oscillator to run
+        const int oscillatorVoices = sampleLevel < 1.0 && ! external ? unison : 0;
 
         for (int u = 0; u < unison; ++u)
         {
@@ -392,6 +424,13 @@ namespace harmonia
                     }
                     l *= uniNorm;
                     r *= uniNorm;
+                    if (fromSource)
+                    {
+                        // the source runs at the output rate: the second fast sample sits halfway to the next one
+                        const auto at = (std::size_t) i;
+                        l = f == 0 ? sourceL[at] : 0.5 * ((double) sourceL[at] + sourceL[at + 1]);
+                        r = f == 0 ? sourceR[at] : 0.5 * ((double) sourceR[at] + sourceR[at + 1]);
+                    }
                     if (noise > 0.0)
                     {
                         const double n = random.uniform (-1.0, 1.0);

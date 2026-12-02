@@ -118,11 +118,8 @@ void HarmoniaAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer,
     keyboardState.processNextMidiBuffer (midiMessages, 0, numSamples, true);
     synth.renderNextBlock (buffer, midiMessages, 0, numSamples);
 
-    if (patches.dx7Mode)
-    {
-        // DX7 voices play dry, as the DX7 and the AI's reference renders do
-    }
-    else if (buffer.getNumChannels() >= 2)
+    // the effects of the shown controls act on both engines (a DX7 preset loads them neutral: it plays dry)
+    if (buffer.getNumChannels() >= 2)
     {
         effects.process (patches.analog, buffer.getWritePointer (0), buffer.getWritePointer (1), numSamples);
     }

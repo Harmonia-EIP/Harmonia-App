@@ -322,7 +322,7 @@ private:
      */
     juce::MidiKeyboardState keyboardState;
 
-    /** Chorus, delay and reverb on the mix of the analog voices (a DX7 voice plays dry, as on the instrument). */
+    /** Chorus, delay and reverb on the mix of the voices, analog or DX7. */
     harmonia::Effects effects;
 
     /** Stereo scratch for the effects when the output is mono. */

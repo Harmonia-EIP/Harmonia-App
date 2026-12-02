@@ -55,6 +55,9 @@ namespace harmonia
             instrument alive until its next note. */
         void start (const AnalogPatch& patch, int midiNote, double velocity, std::uint64_t seed,
                     SampleNote sample = {}) noexcept;
+        /** DX7 mode: the voice plays the source given to renderExternal in place of its oscillators and sample
+            source; noise, filter, envelopes, LFO and drive apply as for an analog note. */
+        void startExternal (const AnalogPatch& patch, int midiNote, double velocity, std::uint64_t seed) noexcept;
         void release() noexcept { releasePending = true; }
         /** Releases the note when the voice reaches this sample of its own (twice faster) clock: offline renders. */
         void scheduleRelease (std::int64_t fastSample) noexcept { releaseAt = fastSample; }
@@ -64,6 +67,13 @@ namespace harmonia
 
         /** Adds numSamples output-rate samples to left / right. */
         void render (const AnalogPatch& patch, float* left, float* right, int numSamples) noexcept;
+        /** External source (startExternal): sourceLeft / sourceRight hold numSamples + 1 output-rate samples, the
+            last one read ahead for the voice's second, interpolated, fast sample. */
+        void renderExternal (const AnalogPatch& patch, const float* sourceLeft, const float* sourceRight,
+                             float* left, float* right, int numSamples) noexcept;
+        /** Pitch offset the LFO and the pitch envelope give right now, in semitones (DX7 mode tunes its voices
+            with it, since the voice has no oscillator of its own then). */
+        double pitchModulation (const AnalogPatch& patch) const noexcept;
 
         /** Output samples by which this voice lags the reference's zero-phase decimation. */
         static constexpr int latency = 9;
@@ -102,6 +112,10 @@ namespace harmonia
 
         SampleNote sample;
         double samplePos = 0.0;  // frame of the recording being read
+
+        bool external = false;  // startExternal: the source below replaces oscillators and sample source
+        const float* sourceL = nullptr;
+        const float* sourceR = nullptr;
 
         Envelope amp, filterEnv;
         double lfoPhase = 0.0, lfoHeld = 0.0;
