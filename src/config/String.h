@@ -79,11 +79,12 @@ namespace Strings
 
     namespace Labels
     {
-        // info-bulle des panneaux grisés et du badge quand le patch est un patch DX7
+        // info-bulle du badge quand le patch est un patch DX7
         inline const juce::String Dx7Explanation =
             "This sound plays on a DX7, Yamaha's classic FM synthesizer (1983). "
-            "Its FM settings come from the AI and can't be edited here, "
-            "which is why the analog sections are greyed out.";
+            "Its FM settings come from the AI; the filter, envelope, LFO, unison and effects "
+            "shape it like the analog engine. Waveforms, mix and tuning of the oscillators "
+            "only act on the analog engine, which is why they are dimmed.";
         inline const juce::String Waveform = "Waveform";
         inline const juce::String Filter = "Filter";
         inline const juce::String Prompt = "Prompt";

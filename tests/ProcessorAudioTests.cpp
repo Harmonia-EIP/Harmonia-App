@@ -2,7 +2,12 @@
 #include <catch2/catch_approx.hpp>
 #include "PluginProcessor.h"
 #include "MainComponent.h"   // pour UiState
+#include <algorithm>
 #include <cmath>
+#include <functional>
+#include <vector>
+
+#include "engine/HarmoniaDx7.h"
 
 namespace
 {
@@ -259,18 +264,132 @@ TEST_CASE ("Régression NaN: résonance 0 / cutoff modulé vers le bas")
         r.run (20);
     }
 }
-TEST_CASE ("Mode DX7 : un preset DX7 joue sur le cœur FM, sans effets")
+namespace
+{
+    // un patch DX7 (INIT VOICE : une sinus) dont les contrôles partagés sont neutres, comme au chargement
+    // d'un preset DX7 (PresetLoader::dx7NeutralValue)
+    void neutralDx7 (Rig& r)
+    {
+        r.set (HarmoniaParams::IDs::ampRelease, 1.0f);
+        r.set (HarmoniaParams::IDs::velocityToAmp, 0.0f);
+        r.set (HarmoniaParams::IDs::engine, 1.0f);
+    }
+
+    std::vector<float> channel (Rig& r, int blocks, int ch)
+    {
+        std::vector<float> out;
+        for (int i = 0; i < blocks; ++i)
+        {
+            r.proc.processBlock (r.buf, r.midi);
+            r.midi.clear();
+            out.insert (out.end(), r.buf.getReadPointer (ch), r.buf.getReadPointer (ch) + Rig::bs);
+        }
+        return out;
+    }
+}
+
+TEST_CASE ("Mode DX7 : contrôles neutres, on entend le DX7 tel quel")
 {
     Rig r;
-    auto& a = r.proc.getAPVTS();
-    a.getParameter ("reverb_mix")->setValueNotifyingHost (1.0f);   // ne doit pas toucher une voix DX7
-    a.getParameter ("engine")->setValueNotifyingHost (1.0f);       // DX7 (INIT VOICE)
+    neutralDx7 (r);
     r.noteOn (69);
-    const double held = r.run (20);
+    const auto played = channel (r, 20, 0);
+
+    harmonia::Dx7Voice voice;
+    voice.prepare (Rig::sr);
+    voice.start (harmonia::dx7InitPatch(), 69, 100.0 / 127.0);
+    std::vector<float> dryL (played.size(), 0.0f), dryR (played.size(), 0.0f);
+    voice.render (dryL.data(), dryR.data(), (int) dryL.size());
+
+    // même son au retard près (lecture d'un échantillon d'avance, décimation de la voix) et au volume de sortie
+    double best = 0.0;
+    for (int lag = 0; lag <= 24; ++lag)
+    {
+        double xy = 0.0, xx = 0.0, yy = 0.0;
+        for (size_t i = 4800; i + (size_t) lag < played.size(); ++i)
+        {
+            xy += (double) played[i + (size_t) lag] * dryL[i];
+            xx += (double) dryL[i] * dryL[i];
+            yy += (double) played[i + (size_t) lag] * played[i + (size_t) lag];
+        }
+        if (xx > 0.0 && yy > 0.0)
+            best = std::max (best, xy / std::sqrt (xx * yy));
+    }
+    CHECK (best > 0.999);
+
     r.noteOff (69);
     r.run (40);
-    const double tail = r.run (20);
+    CHECK (r.run (20) < 1e-9);   // la voix s'arrête avec le DX7, la Release longue ne la retient pas
+}
 
-    REQUIRE (held > 0.0);
-    REQUIRE (tail < held * 1e-3);   // INIT VOICE se tait vite après le relâchement, pas de queue de reverb
+TEST_CASE ("Mode DX7 : filtre, enveloppe, effets et unisson agissent sur le DX7")
+{
+    auto energy = [] (std::function<void (Rig&)> tweak, int blocks = 20)
+    {
+        Rig r;
+        neutralDx7 (r);
+        tweak (r);
+        r.noteOn (81);
+        return r.run (blocks);
+    };
+    const double neutral = energy ([] (Rig&) {});
+    REQUIRE (neutral > 0.0);
+    CHECK (energy ([] (Rig& r) { r.set (HarmoniaParams::IDs::filterCutoff, 0.05f); }) < neutral * 0.1);
+    CHECK (energy ([] (Rig& r) { r.set (HarmoniaParams::IDs::ampAttack, 1.0f); }, 2) < neutral * 0.01);
+
+    auto tail = [] (float reverbMix)
+    {
+        Rig r;
+        neutralDx7 (r);
+        r.set (HarmoniaParams::IDs::reverbMix, reverbMix);
+        r.noteOn (69);
+        r.run (10);
+        r.noteOff (69);
+        r.run (20);
+        return r.run (20);
+    };
+    CHECK (tail (1.0f) > tail (0.0f) * 10.0 + 1e-9);
+
+    auto stereo = [] (float voices)
+    {
+        Rig r;
+        neutralDx7 (r);
+        r.set (HarmoniaParams::IDs::unisonVoices, voices);
+        r.set (HarmoniaParams::IDs::unisonDetune, 1.0f);
+        r.set (HarmoniaParams::IDs::stereoWidth, 1.0f);
+        r.noteOn (69);
+        r.proc.processBlock (r.buf, r.midi);
+        double diff = 0.0;
+        for (int b = 0; b < 10; ++b)
+        {
+            r.proc.processBlock (r.buf, r.midi);
+            for (int i = 0; i < Rig::bs; ++i)
+                diff += std::abs (r.buf.getSample (0, i) - r.buf.getSample (1, i));
+        }
+        return diff;
+    };
+    CHECK (stereo (0.0f) < 1e-6);   // une voix : mono, comme le DX7
+    CHECK (stereo (0.2f) > 1.0);    // plusieurs voix désaccordées et écartées : stéréo
+
+    auto vibrato = [] (float depth)
+    {
+        Rig r;
+        neutralDx7 (r);
+        r.set (HarmoniaParams::IDs::lfoRate, 0.6f);   // ~4 Hz
+        r.set (HarmoniaParams::IDs::lfoToPitch, depth);
+        r.noteOn (69);
+        const auto out = channel (r, 40, 0);
+        // passages par zéro par tranche de 0,1 s : constants sans LFO, variables avec
+        std::vector<int> counts;
+        for (size_t s = 4800; s + 4800 <= out.size(); s += 4800)
+        {
+            int c = 0;
+            for (size_t i = s + 1; i < s + 4800; ++i)
+                c += (out[i - 1] < 0.0f) != (out[i] < 0.0f);
+            counts.push_back (c);
+        }
+        return *std::max_element (counts.begin(), counts.end()) - *std::min_element (counts.begin(), counts.end());
+    };
+    CHECK (vibrato (0.0f) <= 2);
+    CHECK (vibrato (0.8f) > 6);   // ~430 cents
 }

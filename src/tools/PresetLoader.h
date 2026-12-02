@@ -107,6 +107,19 @@ namespace PresetLoader
         return HarmoniaCharter::indexOf (id.toStdString()) >= 0;
     }
 
+    // Un preset DX7 joue son DX7 tel quel : les contrôles partagés avec l'analogique (filtre, enveloppe,
+    // LFO, effets...) qu'il ne donne pas restent transparents. Leurs défauts le sont déjà (filtre ouvert,
+    // aucun effet), sauf deux : la Release (300 ms couperait la fin des sons du DX7, qui a ses propres
+    // enveloppes) et la vélocité vers le niveau (le DX7 a la sienne).
+    inline float dx7NeutralValue (const juce::String& id, float normalisedDefault)
+    {
+        if (id == HarmoniaParams::IDs::ampRelease)
+            return 1.0f;   // la plus longue
+        if (id == HarmoniaParams::IDs::velocityToAmp)
+            return 0.0f;
+        return normalisedDefault;
+    }
+
     inline int applyValues (const std::map<juce::String, float>& values,
                             juce::AudioProcessorValueTreeState& apvts,
                             const juce::StringArray& lockedIds,
@@ -130,6 +143,9 @@ namespace PresetLoader
 
         if (resetUnspecified)
         {
+            const auto engine = values.find (HarmoniaParams::IDs::engine);
+            const bool dx7Preset = engine != values.end() ? engine->second > 0.5f : hasDx7;
+
             for (const auto& spec : HarmoniaCharter::params)
             {
                 const auto id = HarmoniaParams::toJuce (spec.id);
@@ -142,7 +158,8 @@ namespace PresetLoader
                 if (auto* p = apvts.getParameter (id))
                 {
                     p->beginChangeGesture();
-                    p->setValueNotifyingHost (p->getDefaultValue());
+                    p->setValueNotifyingHost (dx7Preset ? dx7NeutralValue (id, p->getDefaultValue())
+                                                        : p->getDefaultValue());
                     p->endChangeGesture();
                 }
             }

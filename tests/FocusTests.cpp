@@ -383,39 +383,58 @@ TEST_CASE ("Ctrl+Z / Ctrl+Y depuis l'interface (le piano a le focus)", "[ui][und
     CHECK_FALSE (f.ui.keyPressed (juce::KeyPress ('Z', {}, 'z')));
 }
 
-TEST_CASE ("DX7 : badge et panneaux grisés expliquent pourquoi au survol", "[ui][tooltips]")
+TEST_CASE ("DX7 : les contrôles restent modifiables, seuls ceux des oscillateurs sont atténués", "[ui][tooltips]")
 {
     OnScreen f;
     f.proc.getAPVTS().getParameter (HarmoniaParams::IDs::engine)->setValueNotifyingHost (1.0f);   // patch DX7
     pump();
 
-    std::vector<TooltipVeil*> veils;
+    const juce::StringArray oscillatorOnly { HarmoniaParams::IDs::osc1Waveform, HarmoniaParams::IDs::oscMix,
+                                             HarmoniaParams::IDs::osc2Waveform, HarmoniaParams::IDs::osc2Detune,
+                                             HarmoniaParams::IDs::osc2Coarse };
+    std::vector<std::pair<LockableControl*, juce::Component*>> controls;
     std::function<void (juce::Component&)> collect = [&] (juce::Component& c)
     {
         for (auto* child : c.getChildren())
         {
-            if (auto* v = dynamic_cast<TooltipVeil*> (child)) veils.push_back (v);
+            if (auto* l = dynamic_cast<LockableControl*> (child))
+                controls.emplace_back (l, child);
+            CHECK (dynamic_cast<TooltipVeil*> (child) == nullptr);   // plus de calque qui bloque les clics
             collect (*child);
         }
     };
     collect (f.ui);
 
-    REQUIRE (veils.size() == 6);   // Osc 1, Filter, LFO, Osc 2, Effects, Amp Envelope
-    for (auto* v : veils)
+    int dimmed = 0;
+    for (auto& [control, component] : controls)
     {
-        CHECK (v->isVisible());
-        CHECK (v->getTooltip().contains ("DX7"));
+        if (control->getParamId() == HarmoniaParams::IDs::unisonDetune)
+            continue;   // grisé avec une seule voix d'unisson, quel que soit le moteur
+        CHECK (component->isEnabled());
+        if (oscillatorOnly.contains (control->getParamId()))
+        {
+            CHECK (component->getAlpha() < 1.0f);
+            ++dimmed;
+        }
+        else
+        {
+            CHECK (component->getAlpha() == 1.0f);
+        }
     }
+    CHECK (dimmed == oscillatorOnly.size());
 
     auto* badge = findFirst<EngineBadge> (f.ui);
     REQUIRE (badge != nullptr);
+    CHECK (badge->isVisible());
     CHECK (badge->getTooltip().contains ("DX7"));
 
-    // retour en analogique : plus de calques
+    // retour en analogique : tout est à pleine opacité
     f.proc.getAPVTS().getParameter (HarmoniaParams::IDs::engine)->setValueNotifyingHost (0.0f);
     pump();
-    for (auto* v : veils)
-        CHECK_FALSE (v->isVisible());
+    for (auto& [control, component] : controls)
+        if (control->getParamId() != HarmoniaParams::IDs::unisonDetune)
+            CHECK (component->getAlpha() == 1.0f);
+    CHECK_FALSE (badge->isVisible());
 }
 
 // ============================================================

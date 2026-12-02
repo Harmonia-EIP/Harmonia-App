@@ -457,9 +457,6 @@ void MainComponent::buildControls()
     screenPanel->addChildComponent (engineBadge);
     engineBadge.setExplanation (Strings::Labels::Dx7Explanation);
 
-    // un calque par panneau analogique, au-dessus d'eux, visible seulement en mode DX7
-    for (size_t i = 0; i < analogPanels().size(); ++i)
-        addChildComponent (*dx7Veils.emplace_back (std::make_unique<TooltipVeil> (Strings::Labels::Dx7Explanation)));
     engineBadge.setText ("DX7");
 
     if (auto* engine = a.getParameter ("engine"))
@@ -528,37 +525,20 @@ void MainComponent::buildControls()
     }
 }
 
-std::vector<SectionPanel*> MainComponent::analogPanels() const
+std::vector<juce::Component*> MainComponent::oscillatorOnlyControls() const
 {
-    return { oscMixPanel.get(), filterPanel.get(), lfoPanel.get(),
-             osc2Panel.get(), fxPanel.get(), ampPanel.get() };
+    return { osc1WaveSel.get(), oscMixKnob.get(), osc2WaveSel.get(), osc2DetuneKnob.get(), osc2CoarseKnob.get() };
 }
 
 void MainComponent::showEngine (bool dx7)
 {
-    // a DX7 voice ignores the analog panels: dim them rather than hide them, so the layout stays put
-    for (auto* panel : analogPanels())
-    {
-        panel->setEnabled (! dx7);
-        panel->setAlpha (dx7 ? 0.35f : 1.0f);
-    }
+    // a DX7 voice plays through the filter, envelopes, LFO, unison and effects: every control stays editable.
+    // Only the oscillators' own settings have nothing to act on, so they are dimmed (still editable: the
+    // analog engine uses them again as soon as a preset switches back)
+    for (auto* control : oscillatorOnlyControls())
+        if (control != nullptr)
+            control->setAlpha (dx7 ? 0.45f : 1.0f);
     engineBadge.setVisible (dx7);
-
-    // au survol d'un panneau grisé : "ce son vient d'un DX7, c'est pour ça..."
-    for (auto& veil : dx7Veils)
-        veil->setVisible (dx7);
-    layoutDx7Veils();
-}
-
-void MainComponent::layoutDx7Veils()
-{
-    const auto panels = analogPanels();
-
-    for (size_t i = 0; i < dx7Veils.size() && i < panels.size(); ++i)
-    {
-        dx7Veils[i]->setBounds (panels[i]->getBounds());
-        dx7Veils[i]->toFront (false);
-    }
 }
 
 void MainComponent::wireHeaderButtons()
@@ -1214,7 +1194,6 @@ void MainComponent::resized()
     layoutLfo();
     layoutOsc2();
     layoutFx();
-    layoutDx7Veils();
 }
 
 //==============================================================================
