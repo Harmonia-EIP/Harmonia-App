@@ -705,3 +705,31 @@ TEST_CASE ("Annuler: un projet rechargé vide l'historique", "[undo]")
 
     CHECK_FALSE (p.getPatchUndo().canUndo());
 }
+
+TEST_CASE ("Preset DX7 de l'IA : les contrôles partagés qu'il ne donne pas restent neutres", "[presets][dx7]")
+{
+    HarmoniaAudioProcessor p;
+    auto& a = p.getAPVTS();
+    auto value = [&] (const juce::String& id) { return a.getParameter (id)->getValue(); };
+    auto defaultOf = [&] (const juce::String& id) { return a.getParameter (id)->getDefaultValue(); };
+    for (const auto& id : { HarmoniaParams::IDs::ampRelease, HarmoniaParams::IDs::velocityToAmp,
+                            HarmoniaParams::IDs::filterCutoff, HarmoniaParams::IDs::reverbMix })
+        a.getParameter (id)->setValueNotifyingHost (0.3f);   // le patch d'avant
+
+    // l'IA n'envoie, pour un preset DX7, que le moteur et les paramètres du DX7 (charter_v3.make_preset)
+    const juce::String dx7 = R"({"metadata": {"name": "FM bell", "charter_version": "3.1.0", "engine": "dx7"},
+                                 "parameters": {"engine": 1.0, "dx7_algorithm": 0.2}})";
+    REQUIRE (PresetLoader::loadFromJsonString (dx7, a, {}, true).success);
+    CHECK (value (HarmoniaParams::IDs::engine) == 1.0f);
+    CHECK (value (HarmoniaParams::IDs::ampRelease) == 1.0f);      // ne coupe pas la fin des sons du DX7
+    CHECK (value (HarmoniaParams::IDs::velocityToAmp) == 0.0f);   // le DX7 a sa propre vélocité
+    CHECK (value (HarmoniaParams::IDs::filterCutoff) == Catch::Approx (defaultOf (HarmoniaParams::IDs::filterCutoff)));
+    CHECK (value (HarmoniaParams::IDs::reverbMix) == 0.0f);
+
+    // un preset analogique garde les défauts habituels
+    const juce::String analog = R"({"metadata": {"name": "Pad", "charter_version": "3.1.0", "engine": "analog"},
+                                    "parameters": {"engine": 0.0, "osc_mix": 0.5}})";
+    REQUIRE (PresetLoader::loadFromJsonString (analog, a, {}, true).success);
+    CHECK (value (HarmoniaParams::IDs::ampRelease) == Catch::Approx (defaultOf (HarmoniaParams::IDs::ampRelease)));
+    CHECK (value (HarmoniaParams::IDs::velocityToAmp) == Catch::Approx (defaultOf (HarmoniaParams::IDs::velocityToAmp)));
+}
