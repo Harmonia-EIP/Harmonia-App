@@ -158,8 +158,12 @@ int main()
         std::vector<float> out (2 * sr);
         check (harmonia_render_analog_note (patch.data(), A::count, 60, 0.8, 0.5, 1.0, sr, 1, out.data(), (int) out.size()) == sr,
                "renders");
-        check (harmonia_render_analog_note (patch.data(), A::count - 1, 60, 0.8, 0.5, 1.0, sr, 1, out.data(), (int) out.size()) == -1,
-               "wrong parameter count");
+        check (harmonia_render_analog_note (patch.data(), A::coreCount, 60, 0.8, 0.5, 1.0, sr, 1, out.data(), (int) out.size()) == sr,
+               "a charter 3.0 patch (no sample source) renders");
+        check (harmonia_render_analog_note (patch.data(), A::coreCount - 1, 60, 0.8, 0.5, 1.0, sr, 1, out.data(), (int) out.size()) == -1,
+               "too few parameters");
+        check (harmonia_render_analog_note (patch.data(), A::count + 1, 60, 0.8, 0.5, 1.0, sr, 1, out.data(), (int) out.size()) == -1,
+               "too many parameters");
         check (harmonia_render_analog_note (patch.data(), A::count, 60, 0.8, 0.5, 1.0, sr, 1, out.data(), sr) == -1,
                "buffer too small");
     });
