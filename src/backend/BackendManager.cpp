@@ -3,6 +3,7 @@
 #include "services/AiService.h"
 #include "services/AuthService.h"
 #include "services/ProfileService.h"
+#include "services/PresetService.h"
 
 BackendManager::BackendManager()
     : http (juce::String (AppConfig::ApiUrl))
@@ -14,6 +15,7 @@ BackendManager::BackendManager()
     authService    = std::make_unique<AuthService>    (http, *sessionStore, *logger);
     profileService = std::make_unique<ProfileService> (http, *sessionStore, *logger);
     aiService      = std::make_unique<AiService>      (http, *sessionStore, *logger);
+    presetService  = std::make_unique<PresetService>  (http, *sessionStore, *logger);
 }
 
 BackendManager::~BackendManager() = default;
@@ -106,6 +108,19 @@ void BackendManager::resetPaletteSyncState (const juce::StringArray& colours, in
 bool BackendManager::deleteHistoryEntry (int entryId)
 {
     return profileService->deleteHistoryEntry (entryId);
+}
+
+PresetListResult BackendManager::fetchLibrary()          { return presetService->fetchLibrary(); }
+PresetListResult BackendManager::fetchSharedWithMe()     { return presetService->fetchSharedWithMe(); }
+PresetResult     BackendManager::fetchPreset (int id)    { return presetService->fetchPreset (id); }
+bool             BackendManager::removePreset (const SavedPreset& p) { return presetService->removePreset (p); }
+
+PresetResult BackendManager::savePreset (const juce::String& name,
+                                         const std::map<juce::String, float>& parameters,
+                                         const juce::String& modelId,
+                                         const juce::String& modelName)
+{
+    return presetService->savePreset (name, parameters, modelId, modelName);
 }
 
 bool BackendManager::clearHistory()

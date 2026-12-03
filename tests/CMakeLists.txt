@@ -23,6 +23,7 @@ add_executable(Harmonia_Tests EXCLUDE_FROM_ALL
     SnapshotTests.cpp
     StressTests.cpp
     HostingTests.cpp
+    UpdateTests.cpp
     ${PLUGIN_SOURCES}
     ${MSFA_SOURCES})
 
@@ -54,6 +55,7 @@ target_link_libraries(Harmonia_Tests PRIVATE
     juce::juce_gui_basics
     juce::juce_gui_extra
     juce::juce_core
+    juce::juce_cryptography
     juce::juce_dsp
     Catch2::Catch2)   # pas WithMain : on a notre propre main
 

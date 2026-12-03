@@ -2,10 +2,23 @@
 
 #include "PaletteMapper.h"
 #include "../core/JsonUtil.h"
+#include "../../tools/Tooltips.h"
 
 namespace SessionMapper
 {
     using json = nlohmann::json;
+
+    namespace
+    {
+        /** Lit "tooltip_mode" (ou `key`) ; absent ou inconnu : on garde la valeur actuelle. */
+        void readTooltipMode (const json& body, const char* key, juce::String& mode)
+        {
+            const auto value = JsonUtil::toJuce (JsonUtil::getString (body, key));
+
+            if (Tooltips::isApiMode (value))
+                mode = value;
+        }
+    }
 
     std::optional<UserSession> fromAuthResponse (const json& body)
     {
@@ -27,6 +40,7 @@ namespace SessionMapper
 
         // La palette vient uniquement de la réponse du backend
         PaletteMapper::readFromJson (body, session.paletteColours, session.paletteSlot);
+        readTooltipMode (body, "tooltip_mode", session.tooltipMode);
 
         session.expiresAt = juce::Time::getCurrentTime()
                             + juce::RelativeTime::hours (sessionLifetimeHours);
@@ -51,6 +65,9 @@ namespace SessionMapper
         session.avatarUrl = JsonUtil::toJuce (JsonUtil::getString (body, "avatar_url"));
 
         PaletteMapper::readFromJson (body, session.paletteColours, session.paletteSlot);
+
+        // Changé sur le site : le plugin suit à la prochaine resynchro
+        readTooltipMode (body, "tooltip_mode", session.tooltipMode);
     }
 
     std::optional<UserSession> fromFileJson (const json& j)
@@ -66,6 +83,7 @@ namespace SessionMapper
         session.accessToken = JsonUtil::toJuce (JsonUtil::getString (j, "accessToken"));
         session.isGuest     = JsonUtil::getBool (j, "isGuest", false);
         session.paletteSlot = juce::jlimit (0, 2, JsonUtil::getInt (j, "paletteSlot", 0));
+        readTooltipMode (j, "tooltipMode", session.tooltipMode);
 
         const auto colours = j.find ("paletteColours");
 
@@ -102,7 +120,8 @@ namespace SessionMapper
             { "accessToken",    session.accessToken.toStdString() },
             { "expiresAt",      (long long) session.expiresAt.toMilliseconds() },
             { "paletteColours", colours },
-            { "paletteSlot",    session.paletteSlot }
+            { "paletteSlot",    session.paletteSlot },
+            { "tooltipMode",    session.tooltipMode.toStdString() }
         };
     }
 }

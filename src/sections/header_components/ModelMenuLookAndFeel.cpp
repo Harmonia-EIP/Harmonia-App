@@ -50,12 +50,14 @@ void ModelMenuLookAndFeel::drawPopupMenuBackground (juce::Graphics& g, int w, in
     g.drawRoundedRectangle (b.reduced (0.5f), 10.0f, 1.0f);
 }
 
-void ModelMenuLookAndFeel::getIdealPopupMenuItemSize (const juce::String&, bool isSeparator, int,
+void ModelMenuLookAndFeel::getIdealPopupMenuItemSize (const juce::String& text, bool isSeparator, int,
                                                       int& idealWidth, int& idealHeight)
 {
-    // largeur minimale : c'est withMinimumWidth() qui décide, donc la largeur du picker.
-    // Les noms trop longs sont tronqués avec "…" au dessin.
-    idealWidth  = 50;
+    // au moins la largeur du picker (withMinimumWidth), et assez pour le nom en entier :
+    // colonne d'icône + écart + texte (en gras : le modèle actif) + marge droite
+    const auto font = juce::Font (juce::FontOptions (12.5f).withStyle ("Bold"));
+    idealWidth  = isSeparator ? 50
+                              : iconCol + 6 + (int) std::ceil (juce::GlyphArrangement::getStringWidth (font, text)) + 22;
     idealHeight = isSeparator ? 8 : 36;
 }
 
