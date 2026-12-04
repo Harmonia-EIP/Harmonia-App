@@ -1,5 +1,7 @@
 <map id="src/sections/header_components/HistoryOverlay.h" name="src/sections/header_components/HistoryOverlay.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="7,5,228,50"/>
-<area shape="rect" id="Node000002" href="$HistoryPicker_8cpp.html" title=" " alt="" coords="5,98,230,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,64,120,99,115,97,116,68"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="96,5,317,50"/>
+<area shape="rect" id="Node000002" href="$MainComponent_8cpp.html" title=" " alt="" coords="5,106,184,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,59,112,108,109,104,166,60"/>
+<area shape="rect" id="Node000003" href="$HistoryPicker_8cpp.html" title=" " alt="" coords="208,98,432,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="246,57,295,98,290,97,244,62"/>
 </map>

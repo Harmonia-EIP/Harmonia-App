@@ -1,0 +1,5 @@
+<map id="Tooltips::Window" name="Tooltips::Window">
+<area shape="rect" id="Node000001" title="Fenêtre d&#39;info&#45;bulles du plugin : applique le niveau courant à TOUTES les info&#45;bulles." alt="" coords="15,81,147,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,157,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,47,84,81,78,80,79,51"/>
+</map>

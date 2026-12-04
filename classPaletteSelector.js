@@ -15,6 +15,7 @@ var classPaletteSelector =
     [ "resetToDefaults", "classPaletteSelector.html#a0b733500bab7c324af5e36ec5503fd17", null ],
     [ "setSlots", "classPaletteSelector.html#a43f281b3b51e492c34c927126402f769", null ],
     [ "activeSlot", "classPaletteSelector.html#adfbfe50793c0f0fca1a3270d1a4f909c", null ],
+    [ "onEditorClosed", "classPaletteSelector.html#a3b149b72d5f2cc4ac8e4251718377bed", null ],
     [ "onThemeUpdated", "classPaletteSelector.html#ac06c7902ed010a776f4ff7f73b939d57", null ],
     [ "slotColours", "classPaletteSelector.html#a3f1eb70a609a5188ef18ef6e19931ae6", null ]
 ];

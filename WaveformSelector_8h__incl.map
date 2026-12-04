@@ -1,30 +1,29 @@
 <map id="src/components/WaveformSelector.h" name="src/components/WaveformSelector.h">
-<area shape="rect" id="Node000001" title="Specialized waveform and filter selector components." alt="" coords="423,5,682,33"/>
-<area shape="rect" id="Node000002" href="$IconChoiceSelector_8h.html" title="Icon&#45;based selector component for choice parameters." alt="" coords="417,81,574,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="545,32,517,71,513,67,541,35"/>
-<area shape="rect" id="Node000007" href="$IconRenderer_8h.html" title="Utility namespace used to render waveform and filter icons." alt="" coords="739,165,857,193"/>
-<area shape="poly" id="edge16_Node000001_Node000007" title=" " alt="" coords="574,31,768,156,763,157,573,36"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="26,157,210,201"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="433,111,226,157,224,152,437,107"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="208,249,362,294"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="498,107,494,154,486,180,472,203,457,215,434,226,378,247,376,242,432,222,454,210,468,200,482,178,489,153,494,111"/>
-<area shape="rect" id="Node000005" href="$HarmoniaPalette_8h.html" title=" " alt="" coords="386,258,594,286"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="502,107,517,156,519,179,517,202,504,245,500,242,511,201,514,179,511,157,499,111"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="547,107,727,154,742,160,737,161,725,159,547,112"/>
-<area shape="rect" id="Node000008" href="$LockableControl_8h.html" title="Interface commune aux controles dont le parametre peut etre verrouille en mode Refine (KnobControl,..." alt="" coords="235,165,372,193"/>
-<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="462,111,349,161,347,156,467,108"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="31,258,117,286"/>
-<area shape="poly" id="edge14_Node000002_Node000009" title=" " alt="" coords="415,103,177,123,70,139,35,149,16,159,10,168,8,179,14,202,29,225,49,246,44,248,25,228,9,204,3,179,5,166,12,155,33,144,69,134,176,118,418,98"/>
-<area shape="rect" id="Node000010" href="$Tooltips_8h.html" title=" " alt="" coords="583,165,714,193"/>
-<area shape="poly" id="edge12_Node000002_Node000010" title=" " alt="" coords="520,107,613,157,608,158,520,112"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="396,165,459,193"/>
-<area shape="poly" id="edge15_Node000002_Node000012" title=" " alt="" coords="487,108,450,155,446,151,482,111"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="582,342,723,387"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="514,284,603,334,598,334,513,289"/>
-<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="803,191,808,240,805,269,794,295,769,321,739,340,737,335,766,317,789,293,800,268,803,240,800,195"/>
-<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="302,191,295,235,290,232,299,195"/>
-<area shape="poly" id="edge10_Node000008_Node000005" title=" " alt="" coords="331,191,452,250,447,251,330,196"/>
-<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="269,196,123,254,120,249,271,191"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="617,258,779,286"/>
-<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="657,191,686,245,681,243,655,196"/>
+<area shape="rect" id="Node000001" title="Specialized waveform and filter selector components." alt="" coords="540,5,799,33"/>
+<area shape="rect" id="Node000002" href="$IconChoiceSelector_8h.html" title="Icon&#45;based selector component for choice parameters." alt="" coords="534,81,690,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="662,32,634,71,630,67,657,35"/>
+<area shape="rect" id="Node000007" href="$IconRenderer_8h.html" title="Utility namespace used to render waveform and filter icons." alt="" coords="768,165,886,193"/>
+<area shape="poly" id="edge16_Node000001_Node000007" title=" " alt="" coords="683,31,806,154,801,154,682,36"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="211,157,395,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="560,110,401,155,399,150,565,108"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="96,249,251,294"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="531,98,444,104,345,114,257,132,224,144,201,159,188,175,180,194,174,235,169,233,175,192,184,172,197,155,221,139,256,127,344,109,443,99,536,96"/>
+<area shape="rect" id="Node000005" href="$HarmoniaPalette_8h.html" title=" " alt="" coords="457,258,664,286"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="625,107,641,126,655,150,662,176,657,202,635,231,605,253,603,248,631,228,653,200,657,176,650,152,637,129,624,112"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="647,107,781,159,776,160,647,112"/>
+<area shape="rect" id="Node000008" href="$LockableControl_8h.html" title="Interface commune aux controles dont le parametre peut etre verrouille en mode Refine (KnobControl,..." alt="" coords="420,165,557,193"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="595,108,522,159,519,154,590,111"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="688,258,774,286"/>
+<area shape="poly" id="edge14_Node000002_Node000009" title=" " alt="" coords="630,107,655,128,678,155,705,200,724,244,719,242,700,202,674,158,651,132,629,112"/>
+<area shape="rect" id="Node000010" href="$Tooltips_8h.html" title=" " alt="" coords="5,165,137,193"/>
+<area shape="poly" id="edge12_Node000002_Node000010" title=" " alt="" coords="532,105,360,127,155,159,136,163,133,159,155,154,359,122,536,102"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="581,165,644,193"/>
+<area shape="poly" id="edge15_Node000002_Node000011" title=" " alt="" coords="614,107,615,151,610,148,611,111"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="619,342,760,387"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="580,283,649,333,644,332,578,288"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="827,192,815,241,804,269,788,296,768,317,744,336,742,331,764,313,784,292,799,267,810,240,823,195"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="440,195,265,247,263,242,445,192"/>
+<area shape="poly" id="edge10_Node000008_Node000005" title=" " alt="" coords="500,191,543,246,538,245,498,196"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="525,191,677,247,686,252,681,252,675,252,524,196"/>
+<area shape="poly" id="edge13_Node000010_Node000004" title=" " alt="" coords="86,191,140,238,135,240,85,196"/>
 </map>

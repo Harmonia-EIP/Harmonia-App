@@ -1,0 +1,24 @@
+<map id="src/update/UpdateChecker.h" name="src/update/UpdateChecker.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="223,5,427,33"/>
+<area shape="rect" id="Node000002" href="$MainComponent_8h.html" title="Main synthesizer interface component for Harmonia." alt="" coords="181,157,344,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="255,41,228,58,206,82,202,92,202,101,211,121,227,139,246,156,240,157,223,143,206,124,197,102,197,91,201,80,225,54,258,37"/>
+<area shape="rect" id="Node000009" href="$UpdateChecker_8cpp.html" title=" " alt="" coords="216,81,434,109"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="326,46,328,81,322,80,324,51"/>
+<area shape="rect" id="Node000010" href="$UpdateDialog_8h.html" title=" " alt="" coords="458,81,653,109"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="381,35,517,79,512,81,381,41"/>
+<area shape="rect" id="Node000003" href="$AppController_8h.html" title="Main application navigation controller." alt="" coords="98,232,242,260"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="232,196,188,234,185,230,236,192"/>
+<area shape="rect" id="Node000008" href="$MainComponent_8cpp.html" title=" " alt="" coords="266,232,445,260"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="291,191,342,232,336,232,290,197"/>
+<area shape="rect" id="Node000004" href="$AppController_8cpp.html" title=" " alt="" coords="5,308,165,336"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="142,272,102,310,98,306,145,269"/>
+<area shape="rect" id="Node000005" href="$PluginEditor_8h.html" title="Main graphical editor of the Harmonia plugin." alt="" coords="189,308,322,336"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="198,268,243,307,238,308,197,273"/>
+<area shape="rect" id="Node000006" href="$PluginEditor_8cpp.html" title=" " alt="" coords="88,384,236,411"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="230,345,180,386,178,381,225,346"/>
+<area shape="rect" id="Node000007" href="$PluginProcessor_8cpp.html" title=" " alt="" coords="261,384,434,411"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="285,343,334,384,329,383,283,348"/>
+<area shape="poly" id="edge10_Node000010_Node000002" title=" " alt="" coords="486,114,316,159,314,154,490,111"/>
+<area shape="rect" id="Node000011" href="$UpdateDialog_8cpp.html" title=" " alt="" coords="451,157,660,184"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="557,122,558,158,553,155,554,127"/>
+</map>

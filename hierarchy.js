@@ -24,7 +24,8 @@ var hierarchy =
       [ "ActionButton", "classActionButton.html", null ],
       [ "IconButton", "classIconButton.html", null ],
       [ "LogoButton", "classLogoButton.html", null ],
-      [ "RandomizeButton", "classRandomizeButton.html", null ]
+      [ "RandomizeButton", "classRandomizeButton.html", null ],
+      [ "UpdateDialog::PillButton", "classUpdateDialog_1_1PillButton.html", null ]
     ] ],
     [ "juce::ChangeListener", null, [
       [ "PaletteSelector::Picker", "classPaletteSelector_1_1Picker.html", null ]
@@ -62,12 +63,16 @@ var hierarchy =
       [ "SignupPage", "classSignupPage.html", null ],
       [ "SynthComponent", "classSynthComponent.html", null ],
       [ "TooltipVeil", "classTooltipVeil.html", null ],
+      [ "UpdateBadge", "classUpdateBadge.html", null ],
+      [ "UpdateDialog", "classUpdateDialog.html", null ],
+      [ "UpdateDialog::NotesView", "classUpdateDialog_1_1NotesView.html", null ],
       [ "WelcomePage", "classWelcomePage.html", null ]
     ] ],
     [ "juce::ComponentListener", null, [
       [ "HarmoniaAlert", "classHarmoniaAlert.html", null ]
     ] ],
     [ "Controllers", "classControllers.html", null ],
+    [ "UpdateChecker::DownloadResult", "structUpdateChecker_1_1DownloadResult.html", null ],
     [ "Dx7Note", "classDx7Note.html", null ],
     [ "harmonia::Dx7Voice", "classharmonia_1_1Dx7Voice.html", null ],
     [ "harmonia::Effects", "classharmonia_1_1Effects.html", null ],
@@ -92,6 +97,7 @@ var hierarchy =
     [ "HttpOptions", "structHttpOptions.html", null ],
     [ "HttpResponse", "structHttpResponse.html", null ],
     [ "harmonia::Dx7Voice::Impl", "structharmonia_1_1Dx7Voice_1_1Impl.html", null ],
+    [ "UpdateChecker::Info", "structUpdateChecker_1_1Info.html", null ],
     [ "ModelPicker::Item", "structModelPicker_1_1Item.html", null ],
     [ "juce::Label", null, [
       [ "PresetLabel", "classPresetLabel.html", null ]
@@ -123,18 +129,24 @@ var hierarchy =
     [ "PatchUndo", "classPatchUndo.html", null ],
     [ "PitchEnv", "classPitchEnv.html", null ],
     [ "Porta", "structPorta.html", null ],
+    [ "PresetListResult", "structPresetListResult.html", null ],
+    [ "PresetResult", "structPresetResult.html", null ],
+    [ "PresetService", "classPresetService.html", null ],
     [ "SignupRules::Problem", "structSignupRules_1_1Problem.html", null ],
     [ "ProfileResult", "structProfileResult.html", null ],
     [ "ProfileService", "classProfileService.html", null ],
     [ "ProfileSnapshot", "structProfileSnapshot.html", null ],
     [ "harmonia::Random", "classharmonia_1_1Random.html", null ],
+    [ "SavedPreset", "structSavedPreset.html", null ],
+    [ "SemVer", "structSemVer.html", null ],
     [ "SessionStore", "classSessionStore.html", null ],
     [ "juce::SettableTooltipClient", null, [
       [ "HistoryPicker", "classHistoryPicker.html", null ],
       [ "HistoryTile", "classHistoryTile.html", null ],
       [ "KeyboardChip", "classKeyboardChip.html", null ],
       [ "LevelMeter", "classLevelMeter.html", null ],
-      [ "ModelPicker", "classModelPicker.html", null ]
+      [ "ModelPicker", "classModelPicker.html", null ],
+      [ "UpdateBadge", "classUpdateBadge.html", null ]
     ] ],
     [ "Sin", "classSin.html", null ],
     [ "juce::SynthesiserSound", null, [
@@ -152,6 +164,7 @@ var hierarchy =
     [ "juce::Timer", null, [
       [ "HarmoniaAlert", "classHarmoniaAlert.html", null ],
       [ "HeaderComponent", "classHeaderComponent.html", null ],
+      [ "HistoryPanel", "classHistoryPanel.html", null ],
       [ "HistoryPicker", "classHistoryPicker.html", null ],
       [ "IconButton", "classIconButton.html", null ],
       [ "LevelMeter", "classLevelMeter.html", null ],
@@ -163,6 +176,8 @@ var hierarchy =
       [ "ParticleField", "classParticleField.html", null ],
       [ "RandomizeButton", "classRandomizeButton.html", null ],
       [ "SignupPage", "classSignupPage.html", null ],
+      [ "UpdateBadge", "classUpdateBadge.html", null ],
+      [ "UpdateDialog", "classUpdateDialog.html", null ],
       [ "WelcomePage", "classWelcomePage.html", null ]
     ] ],
     [ "juce::TooltipClient", null, [
@@ -170,7 +185,11 @@ var hierarchy =
       [ "HarmoniaKeyboard", "classHarmoniaKeyboard.html", null ],
       [ "HistoryPanel", "classHistoryPanel.html", null ],
       [ "IconChoiceSelector", "classIconChoiceSelector.html", null ],
+      [ "SectionPanel", "classSectionPanel.html", null ],
       [ "TooltipVeil", "classTooltipVeil.html", null ]
+    ] ],
+    [ "juce::TooltipWindow", null, [
+      [ "Tooltips::Window", "classTooltips_1_1Window.html", null ]
     ] ],
     [ "Tunings::Tuning", "structTunings_1_1Tuning.html", null ],
     [ "TuningState", "classTuningState.html", null ],

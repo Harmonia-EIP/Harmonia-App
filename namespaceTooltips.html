@@ -95,18 +95,31 @@ $(function(){initNavTree('namespaceTooltips.html','',''); });
 <p>Niveau d'affichage des info-bulles, commun à tout le plugin.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:Window" id="r_Window"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTooltips_1_1Window.html">Window</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fenêtre d'info-bulles du plugin : applique le niveau courant à TOUTES les info-bulles.  <a href="classTooltips_1_1Window.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
 <tr class="memitem:a12b256969aab3e79374d6b93d9ce6319" id="r_a12b256969aab3e79374d6b93d9ce6319"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12b256969aab3e79374d6b93d9ce6319">Level</a> { <a class="el" href="#a12b256969aab3e79374d6b93d9ce6319ab1c94ca2fbc3e78fc30069c8d0f01680">All</a>
+, <a class="el" href="#a12b256969aab3e79374d6b93d9ce6319ab3164329c22c50a948271aa92dad4e01">HeaderOnly</a>
 , <a class="el" href="#a12b256969aab3e79374d6b93d9ce6319ab9d4248c090a6c8049241b68c6dd205f">AudioOnly</a>
 , <a class="el" href="#a12b256969aab3e79374d6b93d9ce6319a6adf97f83acf6453d4a6a4b1070f3754">None</a>
  }</td></tr>
 <tr class="memitem:a4ff043bc30e4092ff23fa353bac63bb9" id="r_a4ff043bc30e4092ff23fa353bac63bb9"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ff043bc30e4092ff23fa353bac63bb9">Kind</a> { <a class="el" href="#a4ff043bc30e4092ff23fa353bac63bb9ab22f0418e8ac915eb66f829d262d14a2">Audio</a>
 , <a class="el" href="#a4ff043bc30e4092ff23fa353bac63bb9a3c1aac82863ed9e5a9aca8ce687f711d">Interface</a>
+, <a class="el" href="#a4ff043bc30e4092ff23fa353bac63bb9abf50d5e661106d0abe925af3c2e6f7e7">Header</a>
  }</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:a132f25519333cb99f0405c3882f6b937" id="r_a132f25519333cb99f0405c3882f6b937"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a12b256969aab3e79374d6b93d9ce6319">Level</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a132f25519333cb99f0405c3882f6b937">fromApi</a> (const juce::String &amp;mode) noexcept</td></tr>
+<tr class="memdesc:a132f25519333cb99f0405c3882f6b937"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valeur du backend ("all", "audio", "header", "none") -&gt; niveau.  <br /></td></tr>
+<tr class="memitem:a37ab31de4171911f81e40ba529c36126" id="r_a37ab31de4171911f81e40ba529c36126"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37ab31de4171911f81e40ba529c36126">toApi</a> (<a class="el" href="#a12b256969aab3e79374d6b93d9ce6319">Level</a> l)</td></tr>
+<tr class="memdesc:a37ab31de4171911f81e40ba529c36126"><td class="mdescLeft">&#160;</td><td class="mdescRight">Niveau -&gt; valeur du backend.  <br /></td></tr>
+<tr class="memitem:a14fe2e4d84b08e0b25280d8d77320740" id="r_a14fe2e4d84b08e0b25280d8d77320740"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14fe2e4d84b08e0b25280d8d77320740">isApiMode</a> (const juce::String &amp;mode) noexcept</td></tr>
+<tr class="memdesc:a14fe2e4d84b08e0b25280d8d77320740"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vrai pour une valeur que le backend peut renvoyer.  <br /></td></tr>
 <tr class="memitem:ab2b6131912379c4e7e7596aa83cebc8e" id="r_ab2b6131912379c4e7e7596aa83cebc8e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2b6131912379c4e7e7596aa83cebc8e">shows</a> (<a class="el" href="#a4ff043bc30e4092ff23fa353bac63bb9">Kind</a> kind) noexcept</td></tr>
 <tr class="memitem:a6225cd5db25402e76dfa4b8878ed250a" id="r_a6225cd5db25402e76dfa4b8878ed250a"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6225cd5db25402e76dfa4b8878ed250a">filter</a> (<a class="el" href="#a4ff043bc30e4092ff23fa353bac63bb9">Kind</a> kind, const juce::String &amp;text)</td></tr>
 <tr class="memdesc:a6225cd5db25402e76dfa4b8878ed250a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Le texte si ce type d'info-bulle est affiché au niveau courant, sinon une chaîne vide.  <br /></td></tr>
@@ -118,8 +131,9 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Niveau d'affichage des info-bulles, commun à tout le plugin. </p>
-<p>All tout (défaut) : paramètres audio ET interface (boutons, chips...) AudioOnly seulement les paramètres audio (formes d'onde, type de filtre...) None aucune, pour qui connaît déjà l'interface</p>
-<p>Chaque info-bulle déclare son type (<a class="el" href="#a4ff043bc30e4092ff23fa353bac63bb9">Kind</a>) et passe par <a class="el" href="#a6225cd5db25402e76dfa4b8878ed250a" title="Le texte si ce type d&#39;info-bulle est affiché au niveau courant, sinon une chaîne vide.">Tooltips::filter()</a> : le futur réglage "mode d'info-bulles" n'aura qu'à changer <a class="el" href="#a3399e380adfc1b8c6286719de26a0cd0" title="Niveau courant (global au plugin).">Tooltips::level</a>. (Info-bulles déjà branchées : sélecteurs d'icônes, <a class="el" href="classIconChoiceSelector.html">IconChoiceSelector</a>.) </p>
+<p>All tout (défaut) : paramètres audio ET interface (boutons, chips...) HeaderOnly seulement le header (prompt, historique, modèle, import / export...) AudioOnly seulement les paramètres audio (formes d'onde, type de filtre...) None aucune, pour qui connaît déjà l'interface</p>
+<p>Tout passe par <a class="el" href="classTooltips_1_1Window.html" title="Fenêtre d&#39;info-bulles du plugin : applique le niveau courant à TOUTES les info-bulles.">Tooltips::Window</a> (la fenêtre d'info-bulles du plugin) : une info-bulle du header ou de ses menus est de type Header, sans rien à faire dans chaque bouton. Les autres déclarent leur type (<a class="el" href="#a4ff043bc30e4092ff23fa353bac63bb9">Kind</a>) via <a class="el" href="#a6225cd5db25402e76dfa4b8878ed250a" title="Le texte si ce type d&#39;info-bulle est affiché au niveau courant, sinon une chaîne vide.">Tooltips::filter()</a>.</p>
+<p>Le niveau est un réglage du compte (champ "tooltip_mode" du backend, choisi sur le site) : <a class="el" href="classMainComponent.html">MainComponent</a> l'applique au démarrage et à chaque resynchro du profil. </p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
 <a id="a4ff043bc30e4092ff23fa353bac63bb9" name="a4ff043bc30e4092ff23fa353bac63bb9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4ff043bc30e4092ff23fa353bac63bb9">&#9670;&#160;</a></span>Kind</h2>
@@ -143,6 +157,7 @@ Variables</h2></td></tr>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a4ff043bc30e4092ff23fa353bac63bb9ab22f0418e8ac915eb66f829d262d14a2" name="a4ff043bc30e4092ff23fa353bac63bb9ab22f0418e8ac915eb66f829d262d14a2"></a>Audio&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a4ff043bc30e4092ff23fa353bac63bb9a3c1aac82863ed9e5a9aca8ce687f711d" name="a4ff043bc30e4092ff23fa353bac63bb9a3c1aac82863ed9e5a9aca8ce687f711d"></a>Interface&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a4ff043bc30e4092ff23fa353bac63bb9abf50d5e661106d0abe925af3c2e6f7e7" name="a4ff043bc30e4092ff23fa353bac63bb9abf50d5e661106d0abe925af3c2e6f7e7"></a>Header&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>
@@ -168,6 +183,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a12b256969aab3e79374d6b93d9ce6319ab1c94ca2fbc3e78fc30069c8d0f01680" name="a12b256969aab3e79374d6b93d9ce6319ab1c94ca2fbc3e78fc30069c8d0f01680"></a>All&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a12b256969aab3e79374d6b93d9ce6319ab3164329c22c50a948271aa92dad4e01" name="a12b256969aab3e79374d6b93d9ce6319ab3164329c22c50a948271aa92dad4e01"></a>HeaderOnly&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a12b256969aab3e79374d6b93d9ce6319ab9d4248c090a6c8049241b68c6dd205f" name="a12b256969aab3e79374d6b93d9ce6319ab9d4248c090a6c8049241b68c6dd205f"></a>AudioOnly&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a12b256969aab3e79374d6b93d9ce6319a6adf97f83acf6453d4a6a4b1070f3754" name="a12b256969aab3e79374d6b93d9ce6319a6adf97f83acf6453d4a6a4b1070f3754"></a>None&#160;</td><td class="fielddoc"></td></tr>
 </table>
@@ -206,6 +222,61 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a132f25519333cb99f0405c3882f6b937" name="a132f25519333cb99f0405c3882f6b937"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a132f25519333cb99f0405c3882f6b937">&#9670;&#160;</a></span>fromApi()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a12b256969aab3e79374d6b93d9ce6319">Level</a> Tooltips::fromApi </td>
+          <td>(</td>
+          <td class="paramtype">const juce::String &amp;</td>          <td class="paramname"><span class="paramname"><em>mode</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Valeur du backend ("all", "audio", "header", "none") -&gt; niveau. </p>
+<p>Inconnue : All. </p>
+
+</div>
+</div>
+<a id="a14fe2e4d84b08e0b25280d8d77320740" name="a14fe2e4d84b08e0b25280d8d77320740"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14fe2e4d84b08e0b25280d8d77320740">&#9670;&#160;</a></span>isApiMode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Tooltips::isApiMode </td>
+          <td>(</td>
+          <td class="paramtype">const juce::String &amp;</td>          <td class="paramname"><span class="paramname"><em>mode</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Vrai pour une valeur que le backend peut renvoyer. </p>
+
+</div>
+</div>
 <a id="ab2b6131912379c4e7e7596aa83cebc8e" name="ab2b6131912379c4e7e7596aa83cebc8e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab2b6131912379c4e7e7596aa83cebc8e">&#9670;&#160;</a></span>shows()</h2>
 
@@ -228,6 +299,33 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a37ab31de4171911f81e40ba529c36126" name="a37ab31de4171911f81e40ba529c36126"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37ab31de4171911f81e40ba529c36126">&#9670;&#160;</a></span>toApi()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">juce::String Tooltips::toApi </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a12b256969aab3e79374d6b93d9ce6319">Level</a></td>          <td class="paramname"><span class="paramname"><em>l</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Niveau -&gt; valeur du backend. </p>
 
 </div>
 </div>

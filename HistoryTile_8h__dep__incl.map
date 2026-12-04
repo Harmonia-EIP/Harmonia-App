@@ -1,14 +1,16 @@
 <map id="src/sections/header_components/HistoryTile.h" name="src/sections/header_components/HistoryTile.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="282,5,477,50"/>
-<area shape="rect" id="Node000002" href="$HistoryPanel_8h.html" title=" " alt="" coords="160,98,367,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="338,61,293,100,290,95,342,58"/>
-<area shape="rect" id="Node000006" href="$HistoryTile_8cpp.html" title=" " alt="" coords="390,98,601,143"/>
-<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="419,57,470,97,465,98,418,62"/>
-<area shape="rect" id="Node000003" href="$HistoryOverlay_8h.html" title=" " alt="" coords="5,191,226,235"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="213,153,152,192,149,188,217,149"/>
-<area shape="rect" id="Node000004" href="$HistoryPicker_8cpp.html" title=" " alt="" coords="77,283,301,328"/>
-<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="261,156,254,197,241,236,226,262,209,285,206,281,222,259,236,234,249,195,257,160"/>
-<area shape="rect" id="Node000005" href="$HistoryPanel_8cpp.html" title=" " alt="" coords="301,191,522,235"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="312,148,379,190,374,191,311,154"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="144,245,174,283,169,283,141,250"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="338,5,534,50"/>
+<area shape="rect" id="Node000002" href="$HistoryPanel_8h.html" title=" " alt="" coords="217,98,423,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="399,58,349,100,346,95,394,61"/>
+<area shape="rect" id="Node000007" href="$HistoryTile_8cpp.html" title=" " alt="" coords="447,98,657,143"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="476,57,527,98,521,97,475,62"/>
+<area shape="rect" id="Node000003" href="$HistoryOverlay_8h.html" title=" " alt="" coords="62,191,282,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="270,152,208,193,206,188,274,149"/>
+<area shape="rect" id="Node000005" href="$HistoryPicker_8cpp.html" title=" " alt="" coords="208,283,432,328"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="322,157,322,284,317,282,318,160"/>
+<area shape="rect" id="Node000006" href="$HistoryPanel_8cpp.html" title=" " alt="" coords="357,191,578,235"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="368,148,435,190,430,190,367,154"/>
+<area shape="rect" id="Node000004" href="$MainComponent_8cpp.html" title=" " alt="" coords="5,292,184,320"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="146,246,108,293,104,289,141,248"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="221,241,287,283,282,283,219,246"/>
 </map>

@@ -1,0 +1,11 @@
+<map id="src/sections/header_components/UpdateBadge.h" name="src/sections/header_components/UpdateBadge.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="120,5,333,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,160,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,52,131,92,128,87,194,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="183,106,270,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="228,48,229,92,224,90,225,53"/>
+<area shape="rect" id="Node000004" href="$HarmoniaPalette_8h.html" title=" " alt="" coords="294,106,514,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="269,48,367,99,362,100,269,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="333,191,474,235"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="406,133,406,176,402,173,402,136"/>
+</map>

@@ -23,8 +23,15 @@ var annotated_dup =
     [ "SignupRules", "namespaceSignupRules.html", [
       [ "Problem", "structSignupRules_1_1Problem.html", "structSignupRules_1_1Problem" ]
     ] ],
+    [ "Tooltips", "namespaceTooltips.html", [
+      [ "Window", "classTooltips_1_1Window.html", "classTooltips_1_1Window" ]
+    ] ],
     [ "Tunings", "namespaceTunings.html", [
       [ "Tuning", "structTunings_1_1Tuning.html", null ]
+    ] ],
+    [ "UpdateChecker", "namespaceUpdateChecker.html", [
+      [ "Info", "structUpdateChecker_1_1Info.html", "structUpdateChecker_1_1Info" ],
+      [ "DownloadResult", "structUpdateChecker_1_1DownloadResult.html", "structUpdateChecker_1_1DownloadResult" ]
     ] ],
     [ "ActionButton", "classActionButton.html", "classActionButton" ],
     [ "AIModelData", "structAIModelData.html", "structAIModelData" ],
@@ -99,12 +106,17 @@ var annotated_dup =
     [ "PitchEnv", "classPitchEnv.html", "classPitchEnv" ],
     [ "Porta", "structPorta.html", "structPorta" ],
     [ "PresetLabel", "classPresetLabel.html", "classPresetLabel" ],
+    [ "PresetListResult", "structPresetListResult.html", "structPresetListResult" ],
+    [ "PresetResult", "structPresetResult.html", "structPresetResult" ],
+    [ "PresetService", "classPresetService.html", "classPresetService" ],
     [ "ProfileResult", "structProfileResult.html", "structProfileResult" ],
     [ "ProfileService", "classProfileService.html", "classProfileService" ],
     [ "ProfileSnapshot", "structProfileSnapshot.html", "structProfileSnapshot" ],
     [ "PromptEditor", "classPromptEditor.html", "classPromptEditor" ],
     [ "RandomizeButton", "classRandomizeButton.html", "classRandomizeButton" ],
+    [ "SavedPreset", "structSavedPreset.html", "structSavedPreset" ],
     [ "SectionPanel", "classSectionPanel.html", "classSectionPanel" ],
+    [ "SemVer", "structSemVer.html", "structSemVer" ],
     [ "SessionStore", "classSessionStore.html", "classSessionStore" ],
     [ "SignupPage", "classSignupPage.html", "classSignupPage" ],
     [ "Sin", "classSin.html", "classSin" ],
@@ -113,6 +125,8 @@ var annotated_dup =
     [ "ThemePalette", "structThemePalette.html", "structThemePalette" ],
     [ "TooltipVeil", "classTooltipVeil.html", "classTooltipVeil" ],
     [ "TuningState", "classTuningState.html", "classTuningState" ],
+    [ "UpdateBadge", "classUpdateBadge.html", "classUpdateBadge" ],
+    [ "UpdateDialog", "classUpdateDialog.html", "classUpdateDialog" ],
     [ "UserProfile", "structUserProfile.html", "structUserProfile" ],
     [ "UserSession", "structUserSession.html", "structUserSession" ],
     [ "VoiceStatus", "structVoiceStatus.html", "structVoiceStatus" ],

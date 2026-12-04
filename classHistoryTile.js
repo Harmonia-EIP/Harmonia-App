@@ -12,8 +12,11 @@ var classHistoryTile =
     [ "resized", "classHistoryTile.html#a168f7cf57929552c808022a3ed990c2a", null ],
     [ "updateHover", "classHistoryTile.html#acf8881be6fc6189f3d67414331c998cf", null ],
     [ "wrapTitle", "classHistoryTile.html#a91ce13aeffbe01b46d295bfd20e424d8", null ],
+    [ "canDelete", "classHistoryTile.html#ac9ef83b2e4469a05c929db5c49b361cf", null ],
+    [ "confirmDelete", "classHistoryTile.html#aadfa03c6b94c2769a5017f0e09a946f9", null ],
     [ "crossHover", "classHistoryTile.html#a759ac8ef1e240fcc84e5b11365d5c294", null ],
     [ "date", "classHistoryTile.html#ad2dd3aaa0e6bf67f13144f03d43e449c", null ],
+    [ "deleteArmed", "classHistoryTile.html#aedd29ef01f6079571b3ba885db497115", null ],
     [ "hover", "classHistoryTile.html#ac7c470cd4227596a002e57349e8c6fbf", null ],
     [ "index", "classHistoryTile.html#ad6fa1277f2ca18c858837793f3f1a554", null ],
     [ "lines", "classHistoryTile.html#a27a5726980370a7f0a6948864f14f67f", null ],
@@ -22,5 +25,8 @@ var classHistoryTile =
     [ "onDelete", "classHistoryTile.html#a38118bd49d7bef3209a9d25a1cac7875", null ],
     [ "onSelect", "classHistoryTile.html#a12ba36c225529aa0ac18e68bbc388ffe", null ],
     [ "refined", "classHistoryTile.html#aaf19cb0928b8e25fe229422bbd2b71af", null ],
-    [ "title", "classHistoryTile.html#a34897b761e78c35775585ead33662dc5", null ]
+    [ "saved", "classHistoryTile.html#a4fce5f0fdb9015b41a4bc50fa73679a1", null ],
+    [ "shared", "classHistoryTile.html#a521301d215b3aa78e7e23755716b938e", null ],
+    [ "title", "classHistoryTile.html#a34897b761e78c35775585ead33662dc5", null ],
+    [ "titleTooltip", "classHistoryTile.html#a47cf53c1be8c619799945ca0498eebeb", null ]
 ];

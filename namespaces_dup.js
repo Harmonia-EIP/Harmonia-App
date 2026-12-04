@@ -160,11 +160,22 @@ var namespaces_dup =
       [ "numLegacy", "namespaceParamRandomizer.html#ae87caf62679ce4e9955d4fa960c4ebae", null ]
     ] ],
     [ "PresetLoader", "namespacePresetLoader.html", "namespacePresetLoader" ],
+    [ "PresetMapper", "namespacePresetMapper.html", [
+      [ "readLibrary", "namespacePresetMapper.html#ad0ab8499056c72e7aa4e76fbb080f295", null ],
+      [ "readPage", "namespacePresetMapper.html#a825319aa07880cd87436e69c365c3428", null ],
+      [ "readPreset", "namespacePresetMapper.html#a851c63ceceda1dc22e88532a8c5edb61", null ],
+      [ "toCreateBody", "namespacePresetMapper.html#a79f94beded26679c446fabf99a7c7e46", null ]
+    ] ],
     [ "PromptFont", "namespacePromptFont.html", [
       [ "make", "namespacePromptFont.html#a98217d789f5e2df6fb236cf0dcaabf28", null ],
       [ "monoKerning", "namespacePromptFont.html#a149d8e166da7e7197519e0721e6d2f4e", null ],
       [ "monoScale", "namespacePromptFont.html#a28dccb791be5f0812f7060e30efe6bd1", null ],
       [ "size", "namespacePromptFont.html#ae0eb9dce329282bee16e21cd2cd82a1d", null ]
+    ] ],
+    [ "SavedStyle", "namespaceSavedStyle.html", [
+      [ "colour", "namespaceSavedStyle.html#ab03ee06df1b78bccd202a6d1a3bbf3d9", null ],
+      [ "drawIcon", "namespaceSavedStyle.html#a3cb8f3f771d8d935579205426cbf9d00", null ],
+      [ "drawSharedIcon", "namespaceSavedStyle.html#aabbb3826390fa95f986de5793d49ac78", null ]
     ] ],
     [ "SessionMapper", "namespaceSessionMapper.html", [
       [ "json", "namespaceSessionMapper.html#a466b27551f74e166a46cc465e1623d1a", null ],
@@ -176,28 +187,19 @@ var namespaces_dup =
     ] ],
     [ "SignupRules", "namespaceSignupRules.html", "namespaceSignupRules" ],
     [ "Strings", "namespaceStrings.html", "namespaceStrings" ],
-    [ "Tooltips", "namespaceTooltips.html", [
-      [ "Kind", "namespaceTooltips.html#a4ff043bc30e4092ff23fa353bac63bb9", [
-        [ "Audio", "namespaceTooltips.html#a4ff043bc30e4092ff23fa353bac63bb9ab22f0418e8ac915eb66f829d262d14a2", null ],
-        [ "Interface", "namespaceTooltips.html#a4ff043bc30e4092ff23fa353bac63bb9a3c1aac82863ed9e5a9aca8ce687f711d", null ]
-      ] ],
-      [ "Level", "namespaceTooltips.html#a12b256969aab3e79374d6b93d9ce6319", [
-        [ "All", "namespaceTooltips.html#a12b256969aab3e79374d6b93d9ce6319ab1c94ca2fbc3e78fc30069c8d0f01680", null ],
-        [ "AudioOnly", "namespaceTooltips.html#a12b256969aab3e79374d6b93d9ce6319ab9d4248c090a6c8049241b68c6dd205f", null ],
-        [ "None", "namespaceTooltips.html#a12b256969aab3e79374d6b93d9ce6319a6adf97f83acf6453d4a6a4b1070f3754", null ]
-      ] ],
-      [ "filter", "namespaceTooltips.html#a6225cd5db25402e76dfa4b8878ed250a", null ],
-      [ "shows", "namespaceTooltips.html#ab2b6131912379c4e7e7596aa83cebc8e", null ],
-      [ "level", "namespaceTooltips.html#a3399e380adfc1b8c6286719de26a0cd0", null ]
-    ] ],
+    [ "Tooltips", "namespaceTooltips.html", "namespaceTooltips" ],
     [ "Tunings", "namespaceTunings.html", "namespaceTunings" ],
     [ "UiState", "namespaceUiState.html", [
       [ "customColour", "namespaceUiState.html#a8b2feb0067f6460be97ea49400cb1df4", null ],
       [ "identity", "namespaceUiState.html#a5b51a6b9ddade700aea386c2a29e6e0b", null ],
       [ "keyLayout", "namespaceUiState.html#a3cb9d28c7a88a1dc99c03c9072ea9ff7", null ],
+      [ "modelId", "namespaceUiState.html#ad81c78e57aa974810d0284e2b3b4dc37", null ],
+      [ "modelName", "namespaceUiState.html#ac84d67a6d6d7e34da9fe4006c7f245b1", null ],
       [ "paletteSlot", "namespaceUiState.html#a9928822a9f9338ca006257ae6dae98bb", null ],
       [ "presetName", "namespaceUiState.html#abfa35c8e06e11aed065f7192a0c9dc0d", null ],
+      [ "savedPresets", "namespaceUiState.html#a1e94ed6563ae0bb9c56967c7aa9cfdbd", null ],
       [ "themeId", "namespaceUiState.html#ae6bb2e0cbfeda589a6f8a534b3b6393c", null ]
     ] ],
-    [ "UIStyle", "namespaceUIStyle.html", "namespaceUIStyle" ]
+    [ "UIStyle", "namespaceUIStyle.html", "namespaceUIStyle" ],
+    [ "UpdateChecker", "namespaceUpdateChecker.html", "namespaceUpdateChecker" ]
 ];

@@ -1,0 +1,17 @@
+<map id="src/backend/services/PresetService.h" name="src/backend/services/PresetService.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="37,5,194,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,249,167,277"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,49,94,174,89,235,84,233,89,173,109,52"/>
+<area shape="rect" id="Node000003" href="$BackendTypes_8h.html" title="Defines backend&#45;related data structures." alt="" coords="208,98,345,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="158,48,240,90,235,92,158,53"/>
+<area shape="poly" id="edge7_Node000003_Node000002" title=" " alt="" coords="206,125,158,144,135,158,115,175,98,204,90,235,86,232,93,202,111,172,132,154,156,140,210,122"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="124,174,269,201"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="265,125,224,165,221,161,260,128"/>
+<area shape="rect" id="Node000005" href="$String_8h.html" title=" " alt="" coords="294,174,420,201"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="292,124,334,163,329,163,290,129"/>
+<area shape="rect" id="Node000006" href="$AppConfig_8h.html" title=" " alt="" coords="444,174,598,201"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="321,124,465,168,460,170,320,129"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="622,174,696,201"/>
+<area shape="poly" id="edge8_Node000003_Node000007" title=" " alt="" coords="346,122,610,172,605,175,346,127"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="309,204,150,247,148,242,307,199"/>
+</map>

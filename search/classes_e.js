@@ -1,5 +1,21 @@
 var searchData=
 [
-  ['random_0',['Random',['../classharmonia_1_1Random.html',1,'harmonia']]],
-  ['randomizebutton_1',['RandomizeButton',['../classRandomizeButton.html',1,'']]]
+  ['paletteselector_0',['PaletteSelector',['../classPaletteSelector.html',1,'']]],
+  ['palettestate_1',['PaletteState',['../structPaletteState.html',1,'']]],
+  ['param_2',['Param',['../structHarmoniaCharter_1_1Param.html',1,'HarmoniaCharter']]],
+  ['particlefield_3',['ParticleField',['../classParticleField.html',1,'']]],
+  ['patchundo_4',['PatchUndo',['../classPatchUndo.html',1,'']]],
+  ['picker_5',['Picker',['../classPaletteSelector_1_1Picker.html',1,'PaletteSelector']]],
+  ['pillbutton_6',['PillButton',['../classUpdateDialog_1_1PillButton.html',1,'UpdateDialog']]],
+  ['pitchenv_7',['PitchEnv',['../classPitchEnv.html',1,'']]],
+  ['porta_8',['Porta',['../structPorta.html',1,'']]],
+  ['presetlabel_9',['PresetLabel',['../classPresetLabel.html',1,'']]],
+  ['presetlistresult_10',['PresetListResult',['../structPresetListResult.html',1,'']]],
+  ['presetresult_11',['PresetResult',['../structPresetResult.html',1,'']]],
+  ['presetservice_12',['PresetService',['../classPresetService.html',1,'']]],
+  ['problem_13',['Problem',['../structSignupRules_1_1Problem.html',1,'SignupRules']]],
+  ['profileresult_14',['ProfileResult',['../structProfileResult.html',1,'']]],
+  ['profileservice_15',['ProfileService',['../classProfileService.html',1,'']]],
+  ['profilesnapshot_16',['ProfileSnapshot',['../structProfileSnapshot.html',1,'']]],
+  ['prompteditor_17',['PromptEditor',['../classPromptEditor.html',1,'']]]
 ];

@@ -33,7 +33,11 @@ var namespaceStrings =
       [ "GuestTip", "namespaceStrings_1_1History.html#a152146da039a91837ca1adced7e377d1", null ],
       [ "OfflineAdvice", "namespaceStrings_1_1History.html#a728539872115342dcef9d94bbde62646", null ],
       [ "OfflineTip", "namespaceStrings_1_1History.html#a3c527ece55d47da299709c5e243c6ad7", null ],
-      [ "OfflineTitle", "namespaceStrings_1_1History.html#a34730119d7ac654d1015327f1f67ef1c", null ]
+      [ "OfflineTitle", "namespaceStrings_1_1History.html#a34730119d7ac654d1015327f1f67ef1c", null ],
+      [ "SavedEmptyTip", "namespaceStrings_1_1History.html#a32a037ffd13b9d489f4af838c1812046", null ],
+      [ "SavedTip", "namespaceStrings_1_1History.html#ae74d8f8a73247f27a513aa0eae297baf", null ],
+      [ "SharedEmptyTip", "namespaceStrings_1_1History.html#a11a5550c4c01a17bdfc2b985943e4d79", null ],
+      [ "SharedTip", "namespaceStrings_1_1History.html#af3a3046b55d4047e3cfb9393a0400355", null ]
     ] ],
     [ "Signup", "namespaceStrings_1_1Signup.html", [
       [ "EmailRule", "namespaceStrings_1_1Signup.html#a6aa41edb022c04b9d89988fa5df87609", null ],

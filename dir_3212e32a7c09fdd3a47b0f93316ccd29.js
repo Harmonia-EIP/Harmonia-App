@@ -25,5 +25,7 @@ var dir_3212e32a7c09fdd3a47b0f93316ccd29 =
     [ "PromptEditor.cpp", "PromptEditor_8cpp.html", null ],
     [ "PromptEditor.h", "PromptEditor_8h.html", "PromptEditor_8h" ],
     [ "PromptFont.h", "PromptFont_8h.html", "PromptFont_8h" ],
-    [ "RandomizeButton.h", "RandomizeButton_8h.html", "RandomizeButton_8h" ]
+    [ "RandomizeButton.h", "RandomizeButton_8h.html", "RandomizeButton_8h" ],
+    [ "SavedStyle.h", "SavedStyle_8h.html", "SavedStyle_8h" ],
+    [ "UpdateBadge.h", "UpdateBadge_8h.html", "UpdateBadge_8h" ]
 ];

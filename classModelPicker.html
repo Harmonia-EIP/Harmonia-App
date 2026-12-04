@@ -136,6 +136,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:abcc8e6f25402ae80cb5c5b6c92ff29be" id="r_abcc8e6f25402ae80cb5c5b6c92ff29be"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abcc8e6f25402ae80cb5c5b6c92ff29be">setInteractive</a> (bool shouldBeInteractive)</td></tr>
 <tr class="memitem:a4c1620079fcd37131462aaf34e489248" id="r_a4c1620079fcd37131462aaf34e489248"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c1620079fcd37131462aaf34e489248">paint</a> (juce::Graphics &amp;) override</td></tr>
 <tr class="memitem:a9fff009695b191f7d561a2af048ed238" id="r_a9fff009695b191f7d561a2af048ed238"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9fff009695b191f7d561a2af048ed238">mouseDown</a> (const juce::MouseEvent &amp;) override</td></tr>
+<tr class="memitem:aa06581b0166c1d93321409de3b7f8880" id="r_aa06581b0166c1d93321409de3b7f8880"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa06581b0166c1d93321409de3b7f8880">getTooltip</a> () override</td></tr>
+<tr class="memdesc:aa06581b0166c1d93321409de3b7f8880"><td class="mdescLeft">&#160;</td><td class="mdescRight">Toujours le nom complet du modèle (la capsule peut le tasser) ; sinon le texte fixé (invité...).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -144,6 +146,7 @@ Static Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a68dce19c1d25526ca06183df12ba68dd" id="r_a68dce19c1d25526ca06183df12ba68dd"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68dce19c1d25526ca06183df12ba68dd">onChange</a></td></tr>
+<tr class="memitem:ad310b34b8cf8ebfaa6d9e91af0f003f2" id="r_ad310b34b8cf8ebfaa6d9e91af0f003f2"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad310b34b8cf8ebfaa6d9e91af0f003f2">onMenuClosed</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -324,6 +327,33 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa06581b0166c1d93321409de3b7f8880" name="aa06581b0166c1d93321409de3b7f8880"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa06581b0166c1d93321409de3b7f8880">&#9670;&#160;</a></span>getTooltip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">juce::String ModelPicker::getTooltip </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Toujours le nom complet du modèle (la capsule peut le tasser) ; sinon le texte fixé (invité...). </p>
 
 </div>
 </div>
@@ -731,6 +761,20 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">std::function&lt;void()&gt; ModelPicker::onChange</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad310b34b8cf8ebfaa6d9e91af0f003f2" name="ad310b34b8cf8ebfaa6d9e91af0f003f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad310b34b8cf8ebfaa6d9e91af0f003f2">&#9670;&#160;</a></span>onMenuClosed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::function&lt;void()&gt; ModelPicker::onMenuClosed</td>
         </tr>
       </table>
 </div><div class="memdoc">

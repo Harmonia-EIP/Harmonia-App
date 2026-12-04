@@ -150,6 +150,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab1d9fc37565b10858d52bac65fda2f54" id="r_ab1d9fc37565b10858d52bac65fda2f54"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1d9fc37565b10858d52bac65fda2f54">resetPaletteSyncState</a> (const juce::StringArray &amp;colours, int slot)</td></tr>
 <tr class="memdesc:ab1d9fc37565b10858d52bac65fda2f54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Définit l'état "connu du serveur" (palette de la session, vide pour un invité).  <br /></td></tr>
 <tr class="memitem:ad7c5216d76013d7139e5712ede679f77" id="r_ad7c5216d76013d7139e5712ede679f77"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7c5216d76013d7139e5712ede679f77">deleteHistoryEntry</a> (int entryId)</td></tr>
+<tr class="memitem:ab4ab50145b114ab64ba0d2fc43c96bfd" id="r_ab4ab50145b114ab64ba0d2fc43c96bfd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structPresetListResult.html">PresetListResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab4ab50145b114ab64ba0d2fc43c96bfd">fetchLibrary</a> ()</td></tr>
+<tr class="memitem:adddc0925478a6dba977e14947c5c8f3d" id="r_adddc0925478a6dba977e14947c5c8f3d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structPresetListResult.html">PresetListResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adddc0925478a6dba977e14947c5c8f3d">fetchSharedWithMe</a> ()</td></tr>
+<tr class="memitem:a21a388ec266eab4cbe8ba14e2553c94b" id="r_a21a388ec266eab4cbe8ba14e2553c94b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structPresetResult.html">PresetResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21a388ec266eab4cbe8ba14e2553c94b">fetchPreset</a> (int presetId)</td></tr>
+<tr class="memitem:a9a2d3e7b21458aee70ff269fac4d8a07" id="r_a9a2d3e7b21458aee70ff269fac4d8a07"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structPresetResult.html">PresetResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a2d3e7b21458aee70ff269fac4d8a07">savePreset</a> (const juce::String &amp;name, const std::map&lt; juce::String, float &gt; &amp;parameters, const juce::String &amp;modelId={}, const juce::String &amp;modelName={})</td></tr>
+<tr class="memitem:abc616a574c321dc9bcaca574a5170534" id="r_abc616a574c321dc9bcaca574a5170534"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc616a574c321dc9bcaca574a5170534">removePreset</a> (const <a class="el" href="structSavedPreset.html">SavedPreset</a> &amp;preset)</td></tr>
 <tr class="memitem:a63e6d73fe56e6890aaf274fa70a47f52" id="r_a63e6d73fe56e6890aaf274fa70a47f52"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63e6d73fe56e6890aaf274fa70a47f52">clearHistory</a> ()</td></tr>
 <tr class="memitem:a2a9b0e7ec685af2539b7541c8701c5ad" id="r_a2a9b0e7ec685af2539b7541c8701c5ad"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a9b0e7ec685af2539b7541c8701c5ad">touchHistoryEntry</a> (int entryId)</td></tr>
 <tr class="memitem:abfaf058d370332559ca2a79da994e72f" id="r_abfaf058d370332559ca2a79da994e72f"><td class="memItemLeft" align="right" valign="top">const juce::String &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfaf058d370332559ca2a79da994e72f">getApiUrl</a> () const</td></tr>
@@ -165,6 +170,7 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a866da3ff1f66933df44f520cc708ab9e" id="r_a866da3ff1f66933df44f520cc708ab9e"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classAuthService.html">AuthService</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a866da3ff1f66933df44f520cc708ab9e">authService</a></td></tr>
 <tr class="memitem:a3a9d9602e4ac1ee75aaa190864c921ad" id="r_a3a9d9602e4ac1ee75aaa190864c921ad"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classProfileService.html">ProfileService</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a9d9602e4ac1ee75aaa190864c921ad">profileService</a></td></tr>
 <tr class="memitem:a7bfa8aaac3f39d9a58cb78334d7704b0" id="r_a7bfa8aaac3f39d9a58cb78334d7704b0"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classAiService.html">AiService</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7bfa8aaac3f39d9a58cb78334d7704b0">aiService</a></td></tr>
+<tr class="memitem:af33247737492310b60f21334f01c7855" id="r_af33247737492310b60f21334f01c7855"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classPresetService.html">PresetService</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af33247737492310b60f21334f01c7855">presetService</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Toujours créé par std::make_shared (voir <a class="el" href="classHarmoniaAudioProcessor.html" title="Main JUCE audio processor for the Harmonia synthesizer.">HarmoniaAudioProcessor</a>) : un thread de fond garde une copie (shared_from_this()) et le backend vit jusqu'à la fin de la requête, même si la fenêtre se ferme, qu'on se déconnecte ou que le plugin est retiré entre-temps. </p>
@@ -309,6 +315,57 @@ Private Attributes</h2></td></tr>
 
 <p>GET /ai/models : liste des modèles disponibles. </p>
 <p>Bloquant, ne pas appeler depuis le thread UI. </p>
+
+</div>
+</div>
+<a id="ab4ab50145b114ab64ba0d2fc43c96bfd" name="ab4ab50145b114ab64ba0d2fc43c96bfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4ab50145b114ab64ba0d2fc43c96bfd">&#9670;&#160;</a></span>fetchLibrary()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structPresetListResult.html">PresetListResult</a> BackendManager::fetchLibrary </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a21a388ec266eab4cbe8ba14e2553c94b" name="a21a388ec266eab4cbe8ba14e2553c94b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21a388ec266eab4cbe8ba14e2553c94b">&#9670;&#160;</a></span>fetchPreset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structPresetResult.html">PresetResult</a> BackendManager::fetchPreset </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>presetId</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adddc0925478a6dba977e14947c5c8f3d" name="adddc0925478a6dba977e14947c5c8f3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adddc0925478a6dba977e14947c5c8f3d">&#9670;&#160;</a></span>fetchSharedWithMe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structPresetListResult.html">PresetListResult</a> BackendManager::fetchSharedWithMe </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -520,6 +577,23 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="abc616a574c321dc9bcaca574a5170534" name="abc616a574c321dc9bcaca574a5170534"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc616a574c321dc9bcaca574a5170534">&#9670;&#160;</a></span>removePreset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BackendManager::removePreset </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structSavedPreset.html">SavedPreset</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>preset</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ab1d9fc37565b10858d52bac65fda2f54" name="ab1d9fc37565b10858d52bac65fda2f54"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab1d9fc37565b10858d52bac65fda2f54">&#9670;&#160;</a></span>resetPaletteSyncState()</h2>
 
@@ -540,6 +614,37 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Définit l'état "connu du serveur" (palette de la session, vide pour un invité). </p>
+
+</div>
+</div>
+<a id="a9a2d3e7b21458aee70ff269fac4d8a07" name="a9a2d3e7b21458aee70ff269fac4d8a07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a2d3e7b21458aee70ff269fac4d8a07">&#9670;&#160;</a></span>savePreset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structPresetResult.html">PresetResult</a> BackendManager::savePreset </td>
+          <td>(</td>
+          <td class="paramtype">const juce::String &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::map&lt; juce::String, float &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>parameters</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const juce::String &amp;</td>          <td class="paramname"><span class="paramname"><em>modelId</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const juce::String &amp;</td>          <td class="paramname"><span class="paramname"><em>modelName</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -787,6 +892,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">juce::SharedResourcePointer&lt;<a class="el" href="classBackendLogger.html">BackendLogger</a>&gt; BackendManager::logger</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af33247737492310b60f21334f01c7855" name="af33247737492310b60f21334f01c7855"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af33247737492310b60f21334f01c7855">&#9670;&#160;</a></span>presetService</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classPresetService.html">PresetService</a>&gt; BackendManager::presetService</td>
         </tr>
       </table>
   </td>

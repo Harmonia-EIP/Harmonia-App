@@ -67,18 +67,20 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ActionButton_8cpp.html",
-"aligned__buf_8h_source.html",
-"classFilterSlopeSelector.html",
-"classHeaderComponent.html#a550c1fd2de24092a7fc12a598163ae2c",
-"classKeyboardChip.html#ade6c34c81f4ba9503d6feadb0528ef32",
-"classModelPicker.html#a5f7e5473de691382923ded5f9c6bac3a",
-"classSynthComponent.html#a6269e57f5e2e7bc248dcce9f9ed9d4eb",
-"classharmonia_1_1Random.html#a4ede932657eb2f1ddabf18ffb8571090",
-"namespaceAvatarLoader.html#a6d75b7ca7ba4d3755b635557a57d0b43",
-"namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667facfb29cefebde45540571bdbc7f59b791",
-"namespaceSignupRules.html#a2b6b675f5dc376bf230949db8d952fee",
-"pitchenv_8h_source.html",
-"structHttpResponse.html#a80e39d7aa50b631f9e6e1a2a07721e73"
+"Tunings_8h_source.html",
+"classEnv.html#a92456eb1480aab71a4bbd1554bb0122b",
+"classHeaderComponent.html#a18b26b52225fe4fc2897e4a7f94347d8",
+"classHiveLookAndFeel.html#a5b15cbace33004b18c4fbeb8983a86c6",
+"classMainComponent.html#a340504f7f9f556b0b535016e23a4465f",
+"classPitchEnv.html#aee47e077d164f117f4cedc6057c6253c",
+"classUpdateDialog_1_1PillButton.html#a8bdef537507671e063b3c6ae4ae75dd0",
+"dir_34810421262f5091393c2abc61e40141.html",
+"namespaceBackendStrings.html#a80b9db651c56ec11fb481ae02e2e8d3f",
+"namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fae531e4894fdad395e2b18e4a34141de0",
+"namespaceSignupRules.html#ad2b15c6e3c1dc6aeb2644024f0ee090b",
+"namespacemembers_vars_s.html",
+"structHistoryItem.html#a09ff427bb74128dab8a61c6026ac2f9e",
+"tuning_8h_source.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

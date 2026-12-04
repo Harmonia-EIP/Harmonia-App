@@ -11,6 +11,7 @@ var classPaletteSelector_1_1Picker =
     [ "toHex", "classPaletteSelector_1_1Picker.html#a1f01c93771149078175342ac97ce7f4b", null ],
     [ "hexEditor", "classPaletteSelector_1_1Picker.html#ae37c136d9569270d785b2bb3e3ed03c0", null ],
     [ "hexLabel", "classPaletteSelector_1_1Picker.html#a4e6961b2f9736f4fd3cc79d2e1dbbec3", null ],
+    [ "onClosed", "classPaletteSelector_1_1Picker.html#a36bd841726b8a59b728ea515307bc075", null ],
     [ "onColour", "classPaletteSelector_1_1Picker.html#a6f6dc99b9936553c9e3159628288cb61", null ],
     [ "selector", "classPaletteSelector_1_1Picker.html#a968412f484077ba42ef83f8170f88d57", null ]
 ];

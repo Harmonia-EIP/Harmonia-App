@@ -9,6 +9,7 @@ var dir_68267d1309a1af8e8297ef4c3efbcdba =
     [ "sections", "dir_fbfb3173cd1e3fddb60ea42395eae556.html", "dir_fbfb3173cd1e3fddb60ea42395eae556" ],
     [ "themes", "dir_e081a7a5c590926bad9223559b89aad5.html", "dir_e081a7a5c590926bad9223559b89aad5" ],
     [ "tools", "dir_1563a38af0d3a5e4a6330d6d45e9792a.html", "dir_1563a38af0d3a5e4a6330d6d45e9792a" ],
+    [ "update", "dir_34810421262f5091393c2abc61e40141.html", "dir_34810421262f5091393c2abc61e40141" ],
     [ "AppController.cpp", "AppController_8cpp.html", null ],
     [ "AppController.h", "AppController_8h.html", "AppController_8h" ],
     [ "JuceHeader.h", "JuceHeader_8h.html", null ],

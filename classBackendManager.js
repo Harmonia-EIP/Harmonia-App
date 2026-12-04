@@ -7,6 +7,9 @@ var classBackendManager =
     [ "clearSession", "classBackendManager.html#a022a7ce81088cec16dbe4a5abda31dd4", null ],
     [ "deleteHistoryEntry", "classBackendManager.html#ad7c5216d76013d7139e5712ede679f77", null ],
     [ "fetchAiModels", "classBackendManager.html#ae85188dc45be6bc6f84a553263703392", null ],
+    [ "fetchLibrary", "classBackendManager.html#ab4ab50145b114ab64ba0d2fc43c96bfd", null ],
+    [ "fetchPreset", "classBackendManager.html#a21a388ec266eab4cbe8ba14e2553c94b", null ],
+    [ "fetchSharedWithMe", "classBackendManager.html#adddc0925478a6dba977e14947c5c8f3d", null ],
     [ "flushPaletteIfPending", "classBackendManager.html#a70e8894ed6ef9c092ddddef0f401cc7e", null ],
     [ "generatePreset", "classBackendManager.html#a7025c430fbbc875ec4b81ab333647228", null ],
     [ "getApiUrl", "classBackendManager.html#abfaf058d370332559ca2a79da994e72f", null ],
@@ -17,7 +20,9 @@ var classBackendManager =
     [ "loginUser", "classBackendManager.html#a27675e6f46e70bcbae60c9cbefba8fd6", null ],
     [ "operator=", "classBackendManager.html#a219e4768a45bc25e2af14c598b3b5050", null ],
     [ "refinePreset", "classBackendManager.html#ae21b50d7e7f6365cbf74c9ab3213e822", null ],
+    [ "removePreset", "classBackendManager.html#abc616a574c321dc9bcaca574a5170534", null ],
     [ "resetPaletteSyncState", "classBackendManager.html#ab1d9fc37565b10858d52bac65fda2f54", null ],
+    [ "savePreset", "classBackendManager.html#a9a2d3e7b21458aee70ff269fac4d8a07", null ],
     [ "saveSession", "classBackendManager.html#aa1b7b42c72d7e0293566eea70d004b0e", null ],
     [ "signupUser", "classBackendManager.html#a3fa4aa3de9a580bcdfa5d37816bbdec4", null ],
     [ "syncProfileParamsInBackground", "classBackendManager.html#ac65fb8b43eaa477042d88e40d9e371e5", null ],
@@ -29,6 +34,7 @@ var classBackendManager =
     [ "authService", "classBackendManager.html#a866da3ff1f66933df44f520cc708ab9e", null ],
     [ "http", "classBackendManager.html#a1e044fcc4310c1f171da8208ee6cda09", null ],
     [ "logger", "classBackendManager.html#a74eeaa7a5a2efca7cc2e9c0b47a38acc", null ],
+    [ "presetService", "classBackendManager.html#af33247737492310b60f21334f01c7855", null ],
     [ "profileService", "classBackendManager.html#a3a9d9602e4ac1ee75aaa190864c921ad", null ],
     [ "sessionStore", "classBackendManager.html#ac1ed8cf9e64775544e144d82808c9175", null ]
 ];

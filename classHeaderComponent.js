@@ -1,6 +1,7 @@
 var classHeaderComponent =
 [
     [ "HistoryList", "classHeaderComponent.html#a6b027833d01846b84aa329bf08ec745c", null ],
+    [ "SavedList", "classHeaderComponent.html#a216f6f975c49552da4a0738a2f42ba78", null ],
     [ "Mode", "classHeaderComponent.html#a3a1ad7c3ffcaf7a88c11ef0326297eb5", [
       [ "Generate", "classHeaderComponent.html#a3a1ad7c3ffcaf7a88c11ef0326297eb5a32b919d18cfaca89383f6000dcc9c031", null ],
       [ "Refine", "classHeaderComponent.html#a3a1ad7c3ffcaf7a88c11ef0326297eb5a9f79b65055f2201292e5f79666bf2579", null ]
@@ -9,6 +10,7 @@ var classHeaderComponent =
     [ "~HeaderComponent", "classHeaderComponent.html#a51931ed5f4ba30f320ad298f716a27fa", null ],
     [ "addHistoryEntry", "classHeaderComponent.html#a0fc9e7cccced0b4cc3b0f266fb94a627", null ],
     [ "applyColours", "classHeaderComponent.html#a358bc85022b2565bf0d1a42af2f85fd8", null ],
+    [ "clearUpdate", "classHeaderComponent.html#ae187d7da9a9b2a49176f7d5059ddb068", null ],
     [ "getDisplayedUsername", "classHeaderComponent.html#a92c572f9e1043e2aa9e31aaa7ab34bef", null ],
     [ "getGenerateButton", "classHeaderComponent.html#a6551cb77ad780fdff8ac86d606dd9796", null ],
     [ "getHistoryPicker", "classHeaderComponent.html#adb695fdd6c5de545499ce08f6ae00674", null ],
@@ -42,6 +44,9 @@ var classHeaderComponent =
     [ "setPaletteFromServer", "classHeaderComponent.html#ac5d828d78ba0bbe9a524f12dce46fbfe", null ],
     [ "setPresetName", "classHeaderComponent.html#a1a7d066495d8781702f7dec722f8fb62", null ],
     [ "setPromptText", "classHeaderComponent.html#a3fb52afb4a983458cf58259ae1c7d50b", null ],
+    [ "setSavedPresets", "classHeaderComponent.html#a967e6958b67f2076c254458a4b34cc7e", null ],
+    [ "setSharedPresets", "classHeaderComponent.html#aad41de77333ee23c9dbcccb272168ef1", null ],
+    [ "setUpdateAvailable", "classHeaderComponent.html#a237007fa90f23afd6870091e1e2271cd", null ],
     [ "setUsername", "classHeaderComponent.html#a9f221d2931fc4eedebec60a2ae07e55f", null ],
     [ "timerCallback", "classHeaderComponent.html#a18b26b52225fe4fc2897e4a7f94347d8", null ],
     [ "updateHistoryTooltip", "classHeaderComponent.html#ae11fef5843cea0db8368284908cbc50e", null ],
@@ -69,8 +74,16 @@ var classHeaderComponent =
     [ "onHistorySelected", "classHeaderComponent.html#ab68aa451e72367762684d1eb74fe15eb", null ],
     [ "onModeChanged", "classHeaderComponent.html#a3389babbb783a263d884c6f0ca9ddcd4", null ],
     [ "onPaletteChanged", "classHeaderComponent.html#a06b66a80872f22a1445684d6e0d4c086", null ],
+    [ "onPopupClosed", "classHeaderComponent.html#a7461f35a3f74dfa99e16ae1edd88da07", null ],
+    [ "onPresetListOpened", "classHeaderComponent.html#a833d149c1a1dc49ba36c4a500eebe854", null ],
     [ "onRandomize", "classHeaderComponent.html#acfdda4774ab985a7ab802178ef8ab805", null ],
+    [ "onSaveCurrent", "classHeaderComponent.html#a5a942fd5e794f97176096d846eb21dfc", null ],
+    [ "onSavedDeleted", "classHeaderComponent.html#a4de7c170967b3042cc74c1be3d246961", null ],
+    [ "onSavedSelected", "classHeaderComponent.html#abb9537b1dfd21c03d2c8f52f19849f5c", null ],
+    [ "onSharedRemoved", "classHeaderComponent.html#a49e3990ea96bf212178b3694bff5c4eb", null ],
+    [ "onSharedSelected", "classHeaderComponent.html#a978f20666c8c7f52f8ecd92d8ddcf097", null ],
     [ "onThemeChanged", "classHeaderComponent.html#acd1742393b646e2e9aa696d120e07382", null ],
+    [ "onUpdateClicked", "classHeaderComponent.html#ae221931d9eeb74b7313343ba5fed8b6a", null ],
     [ "paletteSelector", "classHeaderComponent.html#ac59efc850793da5ba5a8c8363a9806a9", null ],
     [ "presetLabel", "classHeaderComponent.html#a7d4de5f4d00ffd012ce88d613f4b7ae5", null ],
     [ "promptBounds", "classHeaderComponent.html#a1e19203a4ed07140f04e6f2864a0972d", null ],
@@ -78,8 +91,11 @@ var classHeaderComponent =
     [ "randomButton", "classHeaderComponent.html#a5a84b4de499ff40e3b8ee3c09a472cea", null ],
     [ "refineEnabled", "classHeaderComponent.html#aa19fc7692f717bd72ec2b6c776b7851a", null ],
     [ "saveButton", "classHeaderComponent.html#af6ed5c0426964af1796a01c782683f71", null ],
+    [ "savedPresets", "classHeaderComponent.html#ae6924f926c75d33d4d5fd4a8930c6697", null ],
     [ "session", "classHeaderComponent.html#ab65c20be7ce6572d9a7347f5a927ab66", null ],
+    [ "sharedPresets", "classHeaderComponent.html#a16bce79d6f9e1539becdc35920da8b32", null ],
     [ "targetAnim", "classHeaderComponent.html#ac23e2ccd70c66f69fba1e4a25c118602", null ],
     [ "titleLabel", "classHeaderComponent.html#a66e50ad65c1c37690fd0edd6bd9301c0", null ],
+    [ "updateBadge", "classHeaderComponent.html#a5fabf85a7032cbcd9e1aeeabc6bce2b0", null ],
     [ "waveAnim", "classHeaderComponent.html#ae64e1aff8676be588408a4a1b4892740", null ]
 ];

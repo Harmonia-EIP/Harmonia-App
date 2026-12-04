@@ -101,9 +101,11 @@ Inheritance diagram for SectionPanel:</div>
 <div class="dyncontent">
 <div class="center"><img src="classSectionPanel__inherit__graph.png" border="0" usemap="#aSectionPanel_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="aSectionPanel_inherit__map" id="aSectionPanel_inherit__map">
-<area shape="rect" title="Visual container for synthesizer UI sections." alt="" coords="19,81,123,109"/>
+<area shape="rect" title="Visual container for synthesizer UI sections." alt="" coords="98,81,202,109"/>
 <area shape="rect" title=" " alt="" coords="5,5,137,33"/>
-<area shape="poly" title=" " alt="" coords="73,47,74,81,68,80,69,51"/>
+<area shape="poly" title=" " alt="" coords="97,41,138,80,133,81,95,46"/>
+<area shape="rect" title=" " alt="" coords="161,5,298,33"/>
+<area shape="poly" title=" " alt="" coords="207,43,165,83,162,78,202,45"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <div class="dynheader">
@@ -111,19 +113,46 @@ Collaboration diagram for SectionPanel:</div>
 <div class="dyncontent">
 <div class="center"><img src="classSectionPanel__coll__graph.png" border="0" usemap="#aSectionPanel_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aSectionPanel_coll__map" id="aSectionPanel_coll__map">
-<area shape="rect" title="Visual container for synthesizer UI sections." alt="" coords="19,81,123,109"/>
+<area shape="rect" title="Visual container for synthesizer UI sections." alt="" coords="98,81,202,109"/>
 <area shape="rect" title=" " alt="" coords="5,5,137,33"/>
-<area shape="poly" title=" " alt="" coords="73,47,74,81,68,80,69,51"/>
+<area shape="poly" title=" " alt="" coords="97,41,138,80,133,81,95,46"/>
+<area shape="rect" title=" " alt="" coords="161,5,298,33"/>
+<area shape="poly" title=" " alt="" coords="207,43,165,83,162,78,202,45"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a93956a658976074bb1beebd048d6f2d5" id="r_a93956a658976074bb1beebd048d6f2d5"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93956a658976074bb1beebd048d6f2d5">LockState</a> { <a class="el" href="#a93956a658976074bb1beebd048d6f2d5a6adf97f83acf6453d4a6a4b1070f3754">None</a>
+, <a class="el" href="#a93956a658976074bb1beebd048d6f2d5a695c6ae413c00446733d926ccadefd8b">Some</a>
+, <a class="el" href="#a93956a658976074bb1beebd048d6f2d5ab1c94ca2fbc3e78fc30069c8d0f01680">All</a>
+ }</td></tr>
+<tr class="memdesc:a93956a658976074bb1beebd048d6f2d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verrouillage de toute la section (mode Refine) : point en haut à droite du panneau.  <a href="#a93956a658976074bb1beebd048d6f2d5">More...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a32902f9aa038869acc81af783768eecf" id="r_a32902f9aa038869acc81af783768eecf"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32902f9aa038869acc81af783768eecf">SectionPanel</a> (const juce::String &amp;titleText, juce::Colour tintCol=<a class="el" href="namespaceHarmoniaPalette.html#a0c04aca4dcf228ab423bd1fc8a2df4ae">HarmoniaPalette::accent</a>)</td></tr>
 <tr class="memitem:a040d57c157032b57112f96377ab62f6d" id="r_a040d57c157032b57112f96377ab62f6d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a040d57c157032b57112f96377ab62f6d">setAccentColour</a> (juce::Colour newColour)</td></tr>
 <tr class="memitem:a6776fb3ae339ac1836e8e14aa53e0631" id="r_a6776fb3ae339ac1836e8e14aa53e0631"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6776fb3ae339ac1836e8e14aa53e0631">paint</a> (juce::Graphics &amp;g) override</td></tr>
+<tr class="memitem:a944be5a60d4f496c14075402050dbe37" id="r_a944be5a60d4f496c14075402050dbe37"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a944be5a60d4f496c14075402050dbe37">paintSectionLock</a> (juce::Graphics &amp;g) const</td></tr>
+<tr class="memdesc:a944be5a60d4f496c14075402050dbe37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cadenas de section (mode Refine), un peu plus grand que ceux des paramètres :  <br /></td></tr>
 <tr class="memitem:a1d98d0ffc6c7955e6c68478415dcb7f9" id="r_a1d98d0ffc6c7955e6c68478415dcb7f9"><td class="memItemLeft" align="right" valign="top">juce::Rectangle&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d98d0ffc6c7955e6c68478415dcb7f9">getContentBounds</a> () const</td></tr>
 <tr class="memitem:af0485eb5dfdfb907bf08ce8c0ad0a1d4" id="r_af0485eb5dfdfb907bf08ce8c0ad0a1d4"><td class="memItemLeft" align="right" valign="top">juce::Colour&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af0485eb5dfdfb907bf08ce8c0ad0a1d4">getTint</a> () const noexcept</td></tr>
+<tr class="memitem:a5b500a84ee7da1b4c69d96fb7b161670" id="r_a5b500a84ee7da1b4c69d96fb7b161670"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b500a84ee7da1b4c69d96fb7b161670">setSectionLockVisible</a> (bool visible)</td></tr>
+<tr class="memdesc:a5b500a84ee7da1b4c69d96fb7b161670"><td class="mdescLeft">&#160;</td><td class="mdescRight">Visible en mode Refine seulement, et si la section a des paramètres verrouillables.  <br /></td></tr>
+<tr class="memitem:a63cf205fd66a4431a92465e6717e23db" id="r_a63cf205fd66a4431a92465e6717e23db"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63cf205fd66a4431a92465e6717e23db">isSectionLockVisible</a> () const noexcept</td></tr>
+<tr class="memitem:a326a54bfd30070420034d05da93953f3" id="r_a326a54bfd30070420034d05da93953f3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a326a54bfd30070420034d05da93953f3">setSectionLockState</a> (<a class="el" href="#a93956a658976074bb1beebd048d6f2d5">LockState</a> s)</td></tr>
+<tr class="memitem:a356cfb40ac1ba7a2061665d4cbcf47fe" id="r_a356cfb40ac1ba7a2061665d4cbcf47fe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a93956a658976074bb1beebd048d6f2d5">LockState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a356cfb40ac1ba7a2061665d4cbcf47fe">getSectionLockState</a> () const noexcept</td></tr>
+<tr class="memitem:a2bdf7a3ae1a0a33a03575dd0350a0cb9" id="r_a2bdf7a3ae1a0a33a03575dd0350a0cb9"><td class="memItemLeft" align="right" valign="top">juce::Rectangle&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2bdf7a3ae1a0a33a03575dd0350a0cb9">getSectionLockBounds</a> () const</td></tr>
+<tr class="memdesc:a2bdf7a3ae1a0a33a03575dd0350a0cb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zone cliquable du point (un peu plus grande que le point lui-même).  <br /></td></tr>
+<tr class="memitem:a5bfc02e19fdb83dc71719c8bb75d09a7" id="r_a5bfc02e19fdb83dc71719c8bb75d09a7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5bfc02e19fdb83dc71719c8bb75d09a7">mouseDown</a> (const juce::MouseEvent &amp;e) override</td></tr>
+<tr class="memitem:a373e1365691d7924a67aa7b77e995a92" id="r_a373e1365691d7924a67aa7b77e995a92"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a373e1365691d7924a67aa7b77e995a92">mouseMove</a> (const juce::MouseEvent &amp;e) override</td></tr>
+<tr class="memitem:ab43a13df2439ff70bd56b3e2d40631d4" id="r_ab43a13df2439ff70bd56b3e2d40631d4"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab43a13df2439ff70bd56b3e2d40631d4">getTooltip</a> () override</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:abf4d5032c3a1c5e0234fd2a3c5d7a69e" id="r_abf4d5032c3a1c5e0234fd2a3c5d7a69e"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf4d5032c3a1c5e0234fd2a3c5d7a69e">onSectionLockClicked</a></td></tr>
+<tr class="memdesc:abf4d5032c3a1c5e0234fd2a3c5d7a69e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clic sur le point : le parent verrouille tout (ou libère tout si tout est déjà gardé).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
@@ -133,6 +162,8 @@ Static Public Attributes</h2></td></tr>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a3493379c96dd53e7671ddb8f0a9daf69" id="r_a3493379c96dd53e7671ddb8f0a9daf69"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3493379c96dd53e7671ddb8f0a9daf69">title</a></td></tr>
 <tr class="memitem:aa621be963c3b49cd36acfc3661b51006" id="r_aa621be963c3b49cd36acfc3661b51006"><td class="memItemLeft" align="right" valign="top">juce::Colour&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa621be963c3b49cd36acfc3661b51006">tint</a></td></tr>
+<tr class="memitem:aefda2126f4142c837595c88ab4799b43" id="r_aefda2126f4142c837595c88ab4799b43"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aefda2126f4142c837595c88ab4799b43">sectionLockVisible</a> = false</td></tr>
+<tr class="memitem:a2b17213123c2ac8c213da66c1b295033" id="r_a2b17213123c2ac8c213da66c1b295033"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a93956a658976074bb1beebd048d6f2d5">LockState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b17213123c2ac8c213da66c1b295033">lockState</a> = <a class="el" href="#a93956a658976074bb1beebd048d6f2d5a6adf97f83acf6453d4a6a4b1070f3754">LockState::None</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Visual container for synthesizer UI sections. </p>
@@ -143,7 +174,37 @@ Private Attributes</h2></td></tr>
 <li>LFOs</li>
 </ul>
 <p>It provides a hardware-inspired interface style. </p>
-</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
+<a id="a93956a658976074bb1beebd048d6f2d5" name="a93956a658976074bb1beebd048d6f2d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93956a658976074bb1beebd048d6f2d5">&#9670;&#160;</a></span>LockState</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a93956a658976074bb1beebd048d6f2d5">SectionPanel::LockState</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verrouillage de toute la section (mode Refine) : point en haut à droite du panneau. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a93956a658976074bb1beebd048d6f2d5a6adf97f83acf6453d4a6a4b1070f3754" name="a93956a658976074bb1beebd048d6f2d5a6adf97f83acf6453d4a6a4b1070f3754"></a>None&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a93956a658976074bb1beebd048d6f2d5a695c6ae413c00446733d926ccadefd8b" name="a93956a658976074bb1beebd048d6f2d5a695c6ae413c00446733d926ccadefd8b"></a>Some&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a93956a658976074bb1beebd048d6f2d5ab1c94ca2fbc3e78fc30069c8d0f01680" name="a93956a658976074bb1beebd048d6f2d5ab1c94ca2fbc3e78fc30069c8d0f01680"></a>All&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a32902f9aa038869acc81af783768eecf" name="a32902f9aa038869acc81af783768eecf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a32902f9aa038869acc81af783768eecf">&#9670;&#160;</a></span>SectionPanel()</h2>
 
@@ -199,6 +260,58 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a2bdf7a3ae1a0a33a03575dd0350a0cb9" name="a2bdf7a3ae1a0a33a03575dd0350a0cb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bdf7a3ae1a0a33a03575dd0350a0cb9">&#9670;&#160;</a></span>getSectionLockBounds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">juce::Rectangle&lt; float &gt; SectionPanel::getSectionLockBounds </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Zone cliquable du point (un peu plus grande que le point lui-même). </p>
+
+</div>
+</div>
+<a id="a356cfb40ac1ba7a2061665d4cbcf47fe" name="a356cfb40ac1ba7a2061665d4cbcf47fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a356cfb40ac1ba7a2061665d4cbcf47fe">&#9670;&#160;</a></span>getSectionLockState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a93956a658976074bb1beebd048d6f2d5">LockState</a> SectionPanel::getSectionLockState </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="af0485eb5dfdfb907bf08ce8c0ad0a1d4" name="af0485eb5dfdfb907bf08ce8c0ad0a1d4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af0485eb5dfdfb907bf08ce8c0ad0a1d4">&#9670;&#160;</a></span>getTint()</h2>
 
@@ -218,6 +331,106 @@ Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab43a13df2439ff70bd56b3e2d40631d4" name="ab43a13df2439ff70bd56b3e2d40631d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab43a13df2439ff70bd56b3e2d40631d4">&#9670;&#160;</a></span>getTooltip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">juce::String SectionPanel::getTooltip </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a63cf205fd66a4431a92465e6717e23db" name="a63cf205fd66a4431a92465e6717e23db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63cf205fd66a4431a92465e6717e23db">&#9670;&#160;</a></span>isSectionLockVisible()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool SectionPanel::isSectionLockVisible </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5bfc02e19fdb83dc71719c8bb75d09a7" name="a5bfc02e19fdb83dc71719c8bb75d09a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bfc02e19fdb83dc71719c8bb75d09a7">&#9670;&#160;</a></span>mouseDown()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SectionPanel::mouseDown </td>
+          <td>(</td>
+          <td class="paramtype">const juce::MouseEvent &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a373e1365691d7924a67aa7b77e995a92" name="a373e1365691d7924a67aa7b77e995a92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a373e1365691d7924a67aa7b77e995a92">&#9670;&#160;</a></span>mouseMove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SectionPanel::mouseMove </td>
+          <td>(</td>
+          <td class="paramtype">const juce::MouseEvent &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -249,6 +462,38 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a944be5a60d4f496c14075402050dbe37" name="a944be5a60d4f496c14075402050dbe37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a944be5a60d4f496c14075402050dbe37">&#9670;&#160;</a></span>paintSectionLock()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SectionPanel::paintSectionLock </td>
+          <td>(</td>
+          <td class="paramtype">juce::Graphics &amp;</td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cadenas de section (mode Refine), un peu plus grand que ceux des paramètres : </p>
+<ul>
+<li>rien de gardé : ouvert, discret ;</li>
+<li>une partie : ouvert, corps rempli à moitié ;</li>
+<li>tout gardé : fermé, plein (comme le cadenas d'un paramètre verrouillé). </li>
+</ul>
+
+</div>
+</div>
 <a id="a040d57c157032b57112f96377ab62f6d" name="a040d57c157032b57112f96377ab62f6d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a040d57c157032b57112f96377ab62f6d">&#9670;&#160;</a></span>setAccentColour()</h2>
 
@@ -274,7 +519,119 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a326a54bfd30070420034d05da93953f3" name="a326a54bfd30070420034d05da93953f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a326a54bfd30070420034d05da93953f3">&#9670;&#160;</a></span>setSectionLockState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SectionPanel::setSectionLockState </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a93956a658976074bb1beebd048d6f2d5">LockState</a></td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5b500a84ee7da1b4c69d96fb7b161670" name="a5b500a84ee7da1b4c69d96fb7b161670"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b500a84ee7da1b4c69d96fb7b161670">&#9670;&#160;</a></span>setSectionLockVisible()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SectionPanel::setSectionLockVisible </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>visible</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Visible en mode Refine seulement, et si la section a des paramètres verrouillables. </p>
+
+</div>
+</div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a2b17213123c2ac8c213da66c1b295033" name="a2b17213123c2ac8c213da66c1b295033"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b17213123c2ac8c213da66c1b295033">&#9670;&#160;</a></span>lockState</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a93956a658976074bb1beebd048d6f2d5">LockState</a> SectionPanel::lockState = <a class="el" href="#a93956a658976074bb1beebd048d6f2d5a6adf97f83acf6453d4a6a4b1070f3754">LockState::None</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abf4d5032c3a1c5e0234fd2a3c5d7a69e" name="abf4d5032c3a1c5e0234fd2a3c5d7a69e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf4d5032c3a1c5e0234fd2a3c5d7a69e">&#9670;&#160;</a></span>onSectionLockClicked</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::function&lt;void()&gt; SectionPanel::onSectionLockClicked</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clic sur le point : le parent verrouille tout (ou libère tout si tout est déjà gardé). </p>
+
+</div>
+</div>
+<a id="aefda2126f4142c837595c88ab4799b43" name="aefda2126f4142c837595c88ab4799b43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefda2126f4142c837595c88ab4799b43">&#9670;&#160;</a></span>sectionLockVisible</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool SectionPanel::sectionLockVisible = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a347b54cb5a48575152d17c0bae3cf45b" name="a347b54cb5a48575152d17c0bae3cf45b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a347b54cb5a48575152d17c0bae3cf45b">&#9670;&#160;</a></span>shadowMargin</h2>
 

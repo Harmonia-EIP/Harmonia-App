@@ -1,9 +1,10 @@
 var searchData=
 [
-  ['tanh_0',['Tanh',['../classTanh.html',1,'']]],
-  ['themedef_1',['ThemeDef',['../structHarmoniaPalette_1_1ThemeDef.html',1,'HarmoniaPalette']]],
-  ['themepalette_2',['ThemePalette',['../structThemePalette.html',1,'']]],
-  ['tooltipveil_3',['TooltipVeil',['../classTooltipVeil.html',1,'']]],
-  ['tuning_4',['Tuning',['../structTunings_1_1Tuning.html',1,'Tunings']]],
-  ['tuningstate_5',['TuningState',['../classTuningState.html',1,'']]]
+  ['savedpreset_0',['SavedPreset',['../structSavedPreset.html',1,'']]],
+  ['sectionpanel_1',['SectionPanel',['../classSectionPanel.html',1,'']]],
+  ['semver_2',['SemVer',['../structSemVer.html',1,'']]],
+  ['sessionstore_3',['SessionStore',['../classSessionStore.html',1,'']]],
+  ['signuppage_4',['SignupPage',['../classSignupPage.html',1,'']]],
+  ['sin_5',['Sin',['../classSin.html',1,'']]],
+  ['synthcomponent_6',['SynthComponent',['../classSynthComponent.html',1,'']]]
 ];

@@ -22,5 +22,6 @@ var searchData=
   ['_7esignuppage_19',['~SignupPage',['../classSignupPage.html#a98bde77d5c610c0c434451e5aa113e4f',1,'SignupPage']]],
   ['_7esynthcomponent_20',['~SynthComponent',['../classSynthComponent.html#a4cec9f95fa7ea465e9a59d03a9176a2b',1,'SynthComponent']]],
   ['_7etuningstate_21',['~TuningState',['../classTuningState.html#a6a7eca818882ed4d29a6acfce581d90d',1,'TuningState']]],
-  ['_7ewelcomepage_22',['~WelcomePage',['../classWelcomePage.html#a7a336327432db29913ae5ed4eb61075b',1,'WelcomePage']]]
+  ['_7eupdatedialog_22',['~UpdateDialog',['../classUpdateDialog.html#a2341bc21f31089c290dbe9e37ac3872d',1,'UpdateDialog']]],
+  ['_7ewelcomepage_23',['~WelcomePage',['../classWelcomePage.html#a7a336327432db29913ae5ed4eb61075b',1,'WelcomePage']]]
 ];

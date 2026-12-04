@@ -1,0 +1,17 @@
+<map id="src/update/UpdateDialog.h" name="src/update/UpdateDialog.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="203,5,397,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,160,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="263,35,155,78,153,73,267,32"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="164,174,230,201"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="278,32,249,56,225,82,209,121,201,160,197,157,203,119,220,80,246,52,273,35"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="450,174,536,201"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="398,31,443,49,463,62,481,79,491,98,497,118,499,160,495,157,492,119,487,100,476,83,460,67,440,54,397,36"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="390,90,466,117"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="321,31,397,81,392,81,320,36"/>
+<area shape="rect" id="Node000006" href="$UpdateChecker_8h.html" title=" " alt="" coords="234,90,366,117"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="301,31,302,75,297,73,298,36"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="286,117,227,166,224,161,281,119"/>
+<area shape="poly" id="edge8_Node000006_Node000004" title=" " alt="" coords="331,115,451,167,445,167,330,120"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="254,174,415,201"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="307,116,326,161,321,159,304,120"/>
+</map>

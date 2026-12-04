@@ -19,13 +19,14 @@ var searchData=
   ['engineheadroomdb_16',['engineHeadroomDb',['../namespaceharmonia_1_1output.html#ab06b7a3b8a91896a79c872a8032aa32f',1,'harmonia::output']]],
   ['enginewatch_17',['engineWatch',['../classMainComponent.html#a2fdcf9e2f8a264ec7b1dad36ee03733c',1,'MainComponent']]],
   ['env_5f_18',['env_',['../classDx7Note.html#ab15d68314326905ef1b1028916921121',1,'Dx7Note']]],
-  ['error_19',['error',['../structAiResult.html#a4fa170e75f1ac9bf5c2d4415851b5fe1',1,'AiResult']]],
-  ['errorhttp_20',['ErrorHTTP',['../namespaceStrings_1_1Errors.html#a48e54dffc8d3531ed489f96e2c019598',1,'Strings::Errors']]],
-  ['errormessage_21',['errorMessage',['../structAuthResult.html#a57ebc92e8eb0dc628052888cf2dcead8',1,'AuthResult::errorMessage'],['../structProfileResult.html#a1a26c71da70ac17bcc686339ed13e78a',1,'ProfileResult::errorMessage'],['../structAiResult.html#adf5e13dc9827a5400f8764d268395f56',1,'AiResult::errorMessage'],['../structAiModelsResult.html#a34488d8eb644b9f2e0e98a269fe24c89',1,'AiModelsResult::errorMessage'],['../structPresetLoader_1_1LoadResult.html#af7c0b5d49595588cc47d2993eba1d731',1,'PresetLoader::LoadResult::errorMessage']]],
-  ['errortitle_22',['ErrorTitle',['../namespaceStrings_1_1Errors.html#a60f1a2e56d462ff6e03682300889b29a',1,'Strings::Errors']]],
-  ['exp2tab_23',['exp2tab',['../exp2_8cc.html#aa45b293eaa95da28b9f07753c4968450',1,'exp2tab:&#160;exp2.cc'],['../exp2_8h.html#aa45b293eaa95da28b9f07753c4968450',1,'exp2tab:&#160;exp2.cc']]],
-  ['exp_5fscale_5fdata_24',['exp_scale_data',['../dx7note_8cc.html#a742827e21b67b5b42544a5095e33bec3',1,'dx7note.cc']]],
-  ['expiresat_25',['expiresAt',['../structUserSession.html#a8c69a7e91dd44b84477decd3352eb954',1,'UserSession']]],
-  ['explanation_26',['explanation',['../classEngineBadge.html#a8d411041e33f254e69b9444a181d513d',1,'EngineBadge']]],
-  ['export_27',['Export',['../namespaceStrings_1_1Buttons.html#a3e2764f98724ef643a26506b10abf4e8',1,'Strings::Buttons']]]
+  ['error_19',['error',['../structAiResult.html#a4fa170e75f1ac9bf5c2d4415851b5fe1',1,'AiResult::error'],['../structUpdateChecker_1_1DownloadResult.html#ae05b5dad49fa71571d3fe29bd9c8356f',1,'UpdateChecker::DownloadResult::error']]],
+  ['errorcode_20',['errorCode',['../structPresetListResult.html#a36be5f191de13f15e1c47f29e7389915',1,'PresetListResult::errorCode'],['../structPresetResult.html#a597c54fec91b02a59bb6cc514c25b855',1,'PresetResult::errorCode']]],
+  ['errorhttp_21',['ErrorHTTP',['../namespaceStrings_1_1Errors.html#a48e54dffc8d3531ed489f96e2c019598',1,'Strings::Errors']]],
+  ['errormessage_22',['errorMessage',['../structPresetListResult.html#a23f7d5a59a7548892fafef34d304d6a8',1,'PresetListResult::errorMessage'],['../structPresetResult.html#ade1d3f910625c4d59970c6fb047439bb',1,'PresetResult::errorMessage'],['../structAuthResult.html#a57ebc92e8eb0dc628052888cf2dcead8',1,'AuthResult::errorMessage'],['../structProfileResult.html#a1a26c71da70ac17bcc686339ed13e78a',1,'ProfileResult::errorMessage'],['../structAiResult.html#adf5e13dc9827a5400f8764d268395f56',1,'AiResult::errorMessage'],['../structAiModelsResult.html#a34488d8eb644b9f2e0e98a269fe24c89',1,'AiModelsResult::errorMessage'],['../structPresetLoader_1_1LoadResult.html#af7c0b5d49595588cc47d2993eba1d731',1,'PresetLoader::LoadResult::errorMessage']]],
+  ['errortitle_23',['ErrorTitle',['../namespaceStrings_1_1Errors.html#a60f1a2e56d462ff6e03682300889b29a',1,'Strings::Errors']]],
+  ['exp2tab_24',['exp2tab',['../exp2_8cc.html#aa45b293eaa95da28b9f07753c4968450',1,'exp2tab:&#160;exp2.cc'],['../exp2_8h.html#aa45b293eaa95da28b9f07753c4968450',1,'exp2tab:&#160;exp2.cc']]],
+  ['exp_5fscale_5fdata_25',['exp_scale_data',['../dx7note_8cc.html#a742827e21b67b5b42544a5095e33bec3',1,'dx7note.cc']]],
+  ['expiresat_26',['expiresAt',['../structUserSession.html#a8c69a7e91dd44b84477decd3352eb954',1,'UserSession']]],
+  ['explanation_27',['explanation',['../classEngineBadge.html#a8d411041e33f254e69b9444a181d513d',1,'EngineBadge']]],
+  ['export_28',['Export',['../namespaceStrings_1_1Buttons.html#a3e2764f98724ef643a26506b10abf4e8',1,'Strings::Buttons']]]
 ];

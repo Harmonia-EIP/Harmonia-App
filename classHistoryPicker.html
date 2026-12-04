@@ -122,15 +122,29 @@ Collaboration diagram for HistoryPicker:</div>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:aa557e6e49c2f513aa031e07f45e17083" id="r_aa557e6e49c2f513aa031e07f45e17083"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a> { <a class="el" href="#aa557e6e49c2f513aa031e07f45e17083a16d2b386b2034b9488996466aaae0b57">History</a>
+, <a class="el" href="#aa557e6e49c2f513aa031e07f45e17083a248336101b461380a4b2391a7625493d">Saved</a>
+, <a class="el" href="#aa557e6e49c2f513aa031e07f45e17083aa6156ea9d66fef24e87e841fbabf7cca">Shared</a>
+ }</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ac73c422cd8ac64982be53c1ac57a3f99" id="r_ac73c422cd8ac64982be53c1ac57a3f99"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac73c422cd8ac64982be53c1ac57a3f99">HistoryPicker</a> ()</td></tr>
 <tr class="memitem:a24dcd037f4bef5deaea58118705e188d" id="r_a24dcd037f4bef5deaea58118705e188d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24dcd037f4bef5deaea58118705e188d">~HistoryPicker</a> () override</td></tr>
 <tr class="memitem:a7d70c8e49513653c0fac227c3346ad64" id="r_a7d70c8e49513653c0fac227c3346ad64"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d70c8e49513653c0fac227c3346ad64">setItems</a> (const <a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp;newItems)</td></tr>
+<tr class="memitem:aee9465be7820c024150617f7c64b0d87" id="r_aee9465be7820c024150617f7c64b0d87"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee9465be7820c024150617f7c64b0d87">setSavedItems</a> (const <a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp;newItems)</td></tr>
+<tr class="memitem:ae13abe905df398f2af9417c647fceb91" id="r_ae13abe905df398f2af9417c647fceb91"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae13abe905df398f2af9417c647fceb91">setSharedItems</a> (const <a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp;newItems)</td></tr>
+<tr class="memitem:af95cff875ec328be7520389f320abf61" id="r_af95cff875ec328be7520389f320abf61"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af95cff875ec328be7520389f320abf61">getListMode</a> () const noexcept</td></tr>
+<tr class="memitem:a78dd943b2612aba4879920ecf45c5b15" id="r_a78dd943b2612aba4879920ecf45c5b15"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78dd943b2612aba4879920ecf45c5b15">setListMode</a> (<a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a> m, bool notify=true)</td></tr>
+<tr class="memdesc:a78dd943b2612aba4879920ecf45c5b15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Change de mode (le cube pivote) ; si la liste est ouverte, elle suit.  <br /></td></tr>
 <tr class="memitem:aacbdc847b8a008a01b4a8f7de2ce7357" id="r_aacbdc847b8a008a01b4a8f7de2ce7357"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aacbdc847b8a008a01b4a8f7de2ce7357">setInteractive</a> (bool shouldBeInteractive)</td></tr>
 <tr class="memitem:aa102002c91cfa0ac80ec83cbd188bf90" id="r_aa102002c91cfa0ac80ec83cbd188bf90"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa102002c91cfa0ac80ec83cbd188bf90">setUnavailable</a> (bool shouldBeUnavailable)</td></tr>
-<tr class="memdesc:aa102002c91cfa0ac80ec83cbd188bf90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serveur injoignable : la capsule affiche une icône "hors ligne" à la place du nombre, et un clic appelle onUnavailableClick (le header affiche le message).  <br /></td></tr>
+<tr class="memdesc:aa102002c91cfa0ac80ec83cbd188bf90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serveur injoignable : l'historique affiche "!" à la place du nombre.  <br /></td></tr>
 <tr class="memitem:aa8712cba335d83a71b0cda43bee26905" id="r_aa8712cba335d83a71b0cda43bee26905"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8712cba335d83a71b0cda43bee26905">isUnavailable</a> () const noexcept</td></tr>
+<tr class="memitem:a048404e7599fdaad6af0e631fb0305c7" id="r_a048404e7599fdaad6af0e631fb0305c7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a048404e7599fdaad6af0e631fb0305c7">setDefaultSaveName</a> (const juce::String &amp;name)</td></tr>
+<tr class="memdesc:a048404e7599fdaad6af0e631fb0305c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nom proposé quand on enregistre (le nom du preset dans le plugin).  <br /></td></tr>
 <tr class="memitem:aa7e787c9905d3a46df24463041458b3c" id="r_aa7e787c9905d3a46df24463041458b3c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7e787c9905d3a46df24463041458b3c">paint</a> (juce::Graphics &amp;) override</td></tr>
 <tr class="memitem:a20fd533742cdb3068d5f128e05500bf8" id="r_a20fd533742cdb3068d5f128e05500bf8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a20fd533742cdb3068d5f128e05500bf8">mouseEnter</a> (const juce::MouseEvent &amp;) override</td></tr>
 <tr class="memitem:a83a003eafe81d3d5c41f3a385ec30038" id="r_a83a003eafe81d3d5c41f3a385ec30038"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83a003eafe81d3d5c41f3a385ec30038">mouseExit</a> (const juce::MouseEvent &amp;) override</td></tr>
@@ -138,19 +152,30 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
+<tr class="memitem:afbb9e1c5cdb7ab0e89a59fecc5fcc9ad" id="r_afbb9e1c5cdb7ab0e89a59fecc5fcc9ad"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(<a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a>)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbb9e1c5cdb7ab0e89a59fecc5fcc9ad">onListModeChanged</a></td></tr>
+<tr class="memdesc:afbb9e1c5cdb7ab0e89a59fecc5fcc9ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Le mode a changé (onglet du menu) : le header met à jour l'info-bulle.  <br /></td></tr>
 <tr class="memitem:a50834f8827633aa76bac854c7c1d5dfa" id="r_a50834f8827633aa76bac854c7c1d5dfa"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50834f8827633aa76bac854c7c1d5dfa">onUnavailableClick</a></td></tr>
+<tr class="memitem:a48885b0938be70e0ec2cdfbf7948a3b9" id="r_a48885b0938be70e0ec2cdfbf7948a3b9"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a48885b0938be70e0ec2cdfbf7948a3b9">onMenuOpened</a></td></tr>
+<tr class="memitem:afdfcd95034ddc67fa92910752e3b17db" id="r_afdfcd95034ddc67fa92910752e3b17db"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afdfcd95034ddc67fa92910752e3b17db">onMenuClosed</a></td></tr>
 <tr class="memitem:a8e82d524ea3e496ed5c82cc56dea1097" id="r_a8e82d524ea3e496ed5c82cc56dea1097"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(int)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e82d524ea3e496ed5c82cc56dea1097">onSelect</a></td></tr>
 <tr class="memitem:a50f0e16e5bdef600705fd30fbb1b71d0" id="r_a50f0e16e5bdef600705fd30fbb1b71d0"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(int)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50f0e16e5bdef600705fd30fbb1b71d0">onDelete</a></td></tr>
 <tr class="memitem:aec14aa3b5bbd0caf5a5f6f065b606c99" id="r_aec14aa3b5bbd0caf5a5f6f065b606c99"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec14aa3b5bbd0caf5a5f6f065b606c99">onClear</a></td></tr>
+<tr class="memitem:afcc726afe862b8f13ae37a366ff72d87" id="r_afcc726afe862b8f13ae37a366ff72d87"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(const juce::String &amp;)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afcc726afe862b8f13ae37a366ff72d87">onSaveCurrent</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
 <tr class="memitem:a50991a1bda8b4dfe50d2e3b4407ec1a4" id="r_a50991a1bda8b4dfe50d2e3b4407ec1a4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50991a1bda8b4dfe50d2e3b4407ec1a4">timerCallback</a> () override</td></tr>
 <tr class="memitem:a80549d080ee2724b74615401a46d3431" id="r_a80549d080ee2724b74615401a46d3431"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80549d080ee2724b74615401a46d3431">showMenu</a> ()</td></tr>
 <tr class="memitem:a429041d721a448d4ac83af616c5c662e" id="r_a429041d721a448d4ac83af616c5c662e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a429041d721a448d4ac83af616c5c662e">closeMenu</a> ()</td></tr>
+<tr class="memitem:ae708b7bf79937d8594e0da74d841f34f" id="r_ae708b7bf79937d8594e0da74d841f34f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae708b7bf79937d8594e0da74d841f34f">refreshPanel</a> (bool animateTabs)</td></tr>
 <tr class="memitem:abea5f548cd13cd983476e66b028a41f3" id="r_abea5f548cd13cd983476e66b028a41f3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abea5f548cd13cd983476e66b028a41f3">removeEntry</a> (int index)</td></tr>
 <tr class="memitem:ab677be12d5785fae313b9a0bdfbd43e0" id="r_ab677be12d5785fae313b9a0bdfbd43e0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab677be12d5785fae313b9a0bdfbd43e0">clearAll</a> ()</td></tr>
-<tr class="memitem:a984c6f3e2fc41d86481531e682ea1fe4" id="r_a984c6f3e2fc41d86481531e682ea1fe4"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a984c6f3e2fc41d86481531e682ea1fe4">getValueText</a> () const</td></tr>
+<tr class="memitem:a08ad9293a42aa6ed44b8431e005371c5" id="r_a08ad9293a42aa6ed44b8431e005371c5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08ad9293a42aa6ed44b8431e005371c5">listFor</a> (<a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a> m)</td></tr>
+<tr class="memitem:a9c024ad421b90176b960e4c500ac7925" id="r_a9c024ad421b90176b960e4c500ac7925"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c024ad421b90176b960e4c500ac7925">listFor</a> (<a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a> m) const</td></tr>
+<tr class="memitem:a9f4260320827ec8ae7e50ccd65820866" id="r_a9f4260320827ec8ae7e50ccd65820866"><td class="memItemLeft" align="right" valign="top"><a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f4260320827ec8ae7e50ccd65820866">current</a> ()</td></tr>
+<tr class="memitem:a68ef6a67296e411c466db7caf96ea2b6" id="r_a68ef6a67296e411c466db7caf96ea2b6"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68ef6a67296e411c466db7caf96ea2b6">current</a> () const</td></tr>
+<tr class="memitem:accab91b7ed7912ccd3beeb451c44d60d" id="r_accab91b7ed7912ccd3beeb451c44d60d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#accab91b7ed7912ccd3beeb451c44d60d">paintFaceContent</a> (juce::Graphics &amp;, juce::Rectangle&lt; float &gt; face, <a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a> mode, float lit, float alpha) const</td></tr>
+<tr class="memdesc:accab91b7ed7912ccd3beeb451c44d60d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contenu d'une face (icône + nombre), dessiné à plat dans face.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
@@ -159,14 +184,48 @@ Static Private Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a88c0380cdd68b81dd5eae2229f083f75" id="r_a88c0380cdd68b81dd5eae2229f083f75"><td class="memItemLeft" align="right" valign="top"><a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a88c0380cdd68b81dd5eae2229f083f75">items</a></td></tr>
+<tr class="memitem:a1cdefbf0b76c8ad3a9c11cbf9b4b7ae0" id="r_a1cdefbf0b76c8ad3a9c11cbf9b4b7ae0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1cdefbf0b76c8ad3a9c11cbf9b4b7ae0">savedItems</a></td></tr>
+<tr class="memitem:a829653a43a357dedaece354955a66d58" id="r_a829653a43a357dedaece354955a66d58"><td class="memItemLeft" align="right" valign="top"><a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a829653a43a357dedaece354955a66d58">sharedItems</a></td></tr>
+<tr class="memitem:afd9c360538f8bfda414f6e7a08960564" id="r_afd9c360538f8bfda414f6e7a08960564"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afd9c360538f8bfda414f6e7a08960564">defaultSaveName</a></td></tr>
+<tr class="memitem:ae0be7a1e70404b759d311cec523bee66" id="r_ae0be7a1e70404b759d311cec523bee66"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0be7a1e70404b759d311cec523bee66">listMode</a> = <a class="el" href="#aa557e6e49c2f513aa031e07f45e17083a16d2b386b2034b9488996466aaae0b57">ListMode::History</a></td></tr>
+<tr class="memitem:ace3c152f8a82b108cc0945ed730266cd" id="r_ace3c152f8a82b108cc0945ed730266cd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace3c152f8a82b108cc0945ed730266cd">previousMode</a> = <a class="el" href="#aa557e6e49c2f513aa031e07f45e17083a16d2b386b2034b9488996466aaae0b57">ListMode::History</a></td></tr>
+<tr class="memitem:ab0b79aedf3cfc4d84336c101ebac54ac" id="r_ab0b79aedf3cfc4d84336c101ebac54ac"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0b79aedf3cfc4d84336c101ebac54ac">fadeT</a> = 1.0f</td></tr>
+<tr class="memitem:a8872343e8745474db19f1810db83790c" id="r_a8872343e8745474db19f1810db83790c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8872343e8745474db19f1810db83790c">animClock</a> = 0.0f</td></tr>
 <tr class="memitem:ac09b0bad48137d91bfae24c41b7ec8d0" id="r_ac09b0bad48137d91bfae24c41b7ec8d0"><td class="memItemLeft" align="right" valign="top">juce::Component::SafePointer&lt; <a class="el" href="classHistoryOverlay.html">HistoryOverlay</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac09b0bad48137d91bfae24c41b7ec8d0">overlay</a></td></tr>
-<tr class="memitem:aa39c3164e190aea417e778e2db7f6762" id="r_aa39c3164e190aea417e778e2db7f6762"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(const <a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp;)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa39c3164e190aea417e778e2db7f6762">pushToPanel</a></td></tr>
 <tr class="memitem:a11ba109417f364a070838e561ab9cd55" id="r_a11ba109417f364a070838e561ab9cd55"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11ba109417f364a070838e561ab9cd55">menuOpen</a> = false</td></tr>
 <tr class="memitem:acf9cb5ba4bd2d65c3c79f2870fb7f6f0" id="r_acf9cb5ba4bd2d65c3c79f2870fb7f6f0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf9cb5ba4bd2d65c3c79f2870fb7f6f0">interactive</a> = true</td></tr>
 <tr class="memitem:a242052fae20cf88453444045a55f436a" id="r_a242052fae20cf88453444045a55f436a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a242052fae20cf88453444045a55f436a">unavailable</a> = false</td></tr>
 <tr class="memitem:a9a32039cdf327f40327bb45ae53b07f7" id="r_a9a32039cdf327f40327bb45ae53b07f7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a32039cdf327f40327bb45ae53b07f7">hoverAnim</a> = 0.0f</td></tr>
 <tr class="memitem:a3ad11cee3f573fef4148fad71d2fd90b" id="r_a3ad11cee3f573fef4148fad71d2fd90b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ad11cee3f573fef4148fad71d2fd90b">openAnim</a> = 0.0f</td></tr>
 </table>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
+<a id="aa557e6e49c2f513aa031e07f45e17083" name="aa557e6e49c2f513aa031e07f45e17083"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa557e6e49c2f513aa031e07f45e17083">&#9670;&#160;</a></span>ListMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">HistoryPicker::ListMode</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aa557e6e49c2f513aa031e07f45e17083a16d2b386b2034b9488996466aaae0b57" name="aa557e6e49c2f513aa031e07f45e17083a16d2b386b2034b9488996466aaae0b57"></a>History&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa557e6e49c2f513aa031e07f45e17083a248336101b461380a4b2391a7625493d" name="aa557e6e49c2f513aa031e07f45e17083a248336101b461380a4b2391a7625493d"></a>Saved&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa557e6e49c2f513aa031e07f45e17083aa6156ea9d66fef24e87e841fbabf7cca" name="aa557e6e49c2f513aa031e07f45e17083aa6156ea9d66fef24e87e841fbabf7cca"></a>Shared&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ac73c422cd8ac64982be53c1ac57a3f99" name="ac73c422cd8ac64982be53c1ac57a3f99"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac73c422cd8ac64982be53c1ac57a3f99">&#9670;&#160;</a></span>HistoryPicker()</h2>
@@ -286,8 +345,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a984c6f3e2fc41d86481531e682ea1fe4" name="a984c6f3e2fc41d86481531e682ea1fe4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a984c6f3e2fc41d86481531e682ea1fe4">&#9670;&#160;</a></span>getValueText()</h2>
+<a id="a9f4260320827ec8ae7e50ccd65820866" name="a9f4260320827ec8ae7e50ccd65820866"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f4260320827ec8ae7e50ccd65820866">&#9670;&#160;</a></span>current() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -296,7 +355,32 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">juce::String HistoryPicker::getValueText </td>
+          <td class="memname"><a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp; HistoryPicker::current </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a68ef6a67296e411c466db7caf96ea2b6" name="a68ef6a67296e411c466db7caf96ea2b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68ef6a67296e411c466db7caf96ea2b6">&#9670;&#160;</a></span>current() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp; HistoryPicker::current </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -304,7 +388,32 @@ Private Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af95cff875ec328be7520389f320abf61" name="af95cff875ec328be7520389f320abf61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af95cff875ec328be7520389f320abf61">&#9670;&#160;</a></span>getListMode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a> HistoryPicker::getListMode </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -336,6 +445,56 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a08ad9293a42aa6ed44b8431e005371c5" name="a08ad9293a42aa6ed44b8431e005371c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08ad9293a42aa6ed44b8431e005371c5">&#9670;&#160;</a></span>listFor() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp; HistoryPicker::listFor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a></td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9c024ad421b90176b960e4c500ac7925" name="a9c024ad421b90176b960e4c500ac7925"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c024ad421b90176b960e4c500ac7925">&#9670;&#160;</a></span>listFor() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp; HistoryPicker::listFor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a></td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="abd05a1569941810d009224858afe1e4e" name="abd05a1569941810d009224858afe1e4e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abd05a1569941810d009224858afe1e4e">&#9670;&#160;</a></span>mouseDown()</h2>
 
@@ -354,7 +513,7 @@ Private Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -436,6 +595,77 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="accab91b7ed7912ccd3beeb451c44d60d" name="accab91b7ed7912ccd3beeb451c44d60d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accab91b7ed7912ccd3beeb451c44d60d">&#9670;&#160;</a></span>paintFaceContent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HistoryPicker::paintFaceContent </td>
+          <td>(</td>
+          <td class="paramtype">juce::Graphics &amp;</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">juce::Rectangle&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>face</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a></td>          <td class="paramname"><span class="paramname"><em>mode</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>lit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>alpha</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Contenu d'une face (icône + nombre), dessiné à plat dans face. </p>
+
+</div>
+</div>
+<a id="ae708b7bf79937d8594e0da74d841f34f" name="ae708b7bf79937d8594e0da74d841f34f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae708b7bf79937d8594e0da74d841f34f">&#9670;&#160;</a></span>refreshPanel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HistoryPicker::refreshPanel </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>animateTabs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="abea5f548cd13cd983476e66b028a41f3" name="abea5f548cd13cd983476e66b028a41f3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abea5f548cd13cd983476e66b028a41f3">&#9670;&#160;</a></span>removeEntry()</h2>
 
@@ -458,6 +688,25 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a048404e7599fdaad6af0e631fb0305c7" name="a048404e7599fdaad6af0e631fb0305c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a048404e7599fdaad6af0e631fb0305c7">&#9670;&#160;</a></span>setDefaultSaveName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HistoryPicker::setDefaultSaveName </td>
+          <td>(</td>
+          <td class="paramtype">const juce::String &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Nom proposé quand on enregistre (le nom du preset dans le plugin). </p>
 
 </div>
 </div>
@@ -495,6 +744,63 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a78dd943b2612aba4879920ecf45c5b15" name="a78dd943b2612aba4879920ecf45c5b15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78dd943b2612aba4879920ecf45c5b15">&#9670;&#160;</a></span>setListMode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HistoryPicker::setListMode </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a></td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>notify</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Change de mode (le cube pivote) ; si la liste est ouverte, elle suit. </p>
+
+</div>
+</div>
+<a id="aee9465be7820c024150617f7c64b0d87" name="aee9465be7820c024150617f7c64b0d87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee9465be7820c024150617f7c64b0d87">&#9670;&#160;</a></span>setSavedItems()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HistoryPicker::setSavedItems </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>newItems</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae13abe905df398f2af9417c647fceb91" name="ae13abe905df398f2af9417c647fceb91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae13abe905df398f2af9417c647fceb91">&#9670;&#160;</a></span>setSharedItems()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HistoryPicker::setSharedItems </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>newItems</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="aa102002c91cfa0ac80ec83cbd188bf90" name="aa102002c91cfa0ac80ec83cbd188bf90"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa102002c91cfa0ac80ec83cbd188bf90">&#9670;&#160;</a></span>setUnavailable()</h2>
 
@@ -510,7 +816,7 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Serveur injoignable : la capsule affiche une icône "hors ligne" à la place du nombre, et un clic appelle onUnavailableClick (le header affiche le message). </p>
+<p>Serveur injoignable : l'historique affiche "!" à la place du nombre. </p>
 
 </div>
 </div>
@@ -565,6 +871,72 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a8872343e8745474db19f1810db83790c" name="a8872343e8745474db19f1810db83790c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8872343e8745474db19f1810db83790c">&#9670;&#160;</a></span>animClock</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float HistoryPicker::animClock = 0.0f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afd9c360538f8bfda414f6e7a08960564" name="afd9c360538f8bfda414f6e7a08960564"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd9c360538f8bfda414f6e7a08960564">&#9670;&#160;</a></span>defaultSaveName</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">juce::String HistoryPicker::defaultSaveName</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab0b79aedf3cfc4d84336c101ebac54ac" name="ab0b79aedf3cfc4d84336c101ebac54ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0b79aedf3cfc4d84336c101ebac54ac">&#9670;&#160;</a></span>fadeT</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float HistoryPicker::fadeT = 1.0f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a9a32039cdf327f40327bb45ae53b07f7" name="a9a32039cdf327f40327bb45ae53b07f7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9a32039cdf327f40327bb45ae53b07f7">&#9670;&#160;</a></span>hoverAnim</h2>
 
@@ -631,6 +1003,28 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ae0be7a1e70404b759d311cec523bee66" name="ae0be7a1e70404b759d311cec523bee66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0be7a1e70404b759d311cec523bee66">&#9670;&#160;</a></span>listMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a> HistoryPicker::listMode = <a class="el" href="#aa557e6e49c2f513aa031e07f45e17083a16d2b386b2034b9488996466aaae0b57">ListMode::History</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a11ba109417f364a070838e561ab9cd55" name="a11ba109417f364a070838e561ab9cd55"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a11ba109417f364a070838e561ab9cd55">&#9670;&#160;</a></span>menuOpen</h2>
 
@@ -675,6 +1069,64 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">std::function&lt;void (int)&gt; HistoryPicker::onDelete</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afbb9e1c5cdb7ab0e89a59fecc5fcc9ad" name="afbb9e1c5cdb7ab0e89a59fecc5fcc9ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbb9e1c5cdb7ab0e89a59fecc5fcc9ad">&#9670;&#160;</a></span>onListModeChanged</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::function&lt;void (<a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a>)&gt; HistoryPicker::onListModeChanged</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Le mode a changé (onglet du menu) : le header met à jour l'info-bulle. </p>
+
+</div>
+</div>
+<a id="afdfcd95034ddc67fa92910752e3b17db" name="afdfcd95034ddc67fa92910752e3b17db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdfcd95034ddc67fa92910752e3b17db">&#9670;&#160;</a></span>onMenuClosed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::function&lt;void()&gt; HistoryPicker::onMenuClosed</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a48885b0938be70e0ec2cdfbf7948a3b9" name="a48885b0938be70e0ec2cdfbf7948a3b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48885b0938be70e0ec2cdfbf7948a3b9">&#9670;&#160;</a></span>onMenuOpened</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::function&lt;void()&gt; HistoryPicker::onMenuOpened</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afcc726afe862b8f13ae37a366ff72d87" name="afcc726afe862b8f13ae37a366ff72d87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcc726afe862b8f13ae37a366ff72d87">&#9670;&#160;</a></span>onSaveCurrent</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::function&lt;void (const juce::String&amp;)&gt; HistoryPicker::onSaveCurrent</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -753,8 +1205,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="aa39c3164e190aea417e778e2db7f6762" name="aa39c3164e190aea417e778e2db7f6762"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa39c3164e190aea417e778e2db7f6762">&#9670;&#160;</a></span>pushToPanel</h2>
+<a id="ace3c152f8a82b108cc0945ed730266cd" name="ace3c152f8a82b108cc0945ed730266cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace3c152f8a82b108cc0945ed730266cd">&#9670;&#160;</a></span>previousMode</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -763,7 +1215,51 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::function&lt;void (const <a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a>&amp;)&gt; HistoryPicker::pushToPanel</td>
+          <td class="memname"><a class="el" href="#aa557e6e49c2f513aa031e07f45e17083">ListMode</a> HistoryPicker::previousMode = <a class="el" href="#aa557e6e49c2f513aa031e07f45e17083a16d2b386b2034b9488996466aaae0b57">ListMode::History</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1cdefbf0b76c8ad3a9c11cbf9b4b7ae0" name="a1cdefbf0b76c8ad3a9c11cbf9b4b7ae0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1cdefbf0b76c8ad3a9c11cbf9b4b7ae0">&#9670;&#160;</a></span>savedItems</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> HistoryPicker::savedItems</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a829653a43a357dedaece354955a66d58" name="a829653a43a357dedaece354955a66d58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a829653a43a357dedaece354955a66d58">&#9670;&#160;</a></span>sharedItems</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="HistoryItem_8h.html#a9cba6f6065ea40079e3b13e0f532d56a">HistoryItems</a> HistoryPicker::sharedItems</td>
         </tr>
       </table>
   </td>
