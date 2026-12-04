@@ -13,6 +13,7 @@ Refine mode: a padlock on each section keeps or releases all of its parameters i
 Changed
 Keyboard focus returns to the piano after closing the history, the AI model menu, the colour picker or a file dialog.
 Presets remember the AI model that generated them.
+The prompt bar always shows the Harmonia logo: your account avatar now only appears on the website.
 Presets saved locally by older versions are uploaded once to your account.
 
 Details
