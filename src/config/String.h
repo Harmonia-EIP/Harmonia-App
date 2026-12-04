@@ -37,6 +37,10 @@ namespace Strings
         inline const juce::String DefaultTip  = "Generation & Refinement History";
         inline const juce::String GuestTip    = "Sign in to see your history";
         inline const juce::String EmptyTip    = "No generations yet: your AI sounds will show up here";
+        inline const juce::String SavedTip      = "Saved presets";
+        inline const juce::String SavedEmptyTip = "No saved presets yet: open the list, Saved tab, then + saves the current sound";
+        inline const juce::String SharedTip      = "Presets shared with you";
+        inline const juce::String SharedEmptyTip = "Nothing shared with you yet: presets other people share with you will show up here";
         inline const juce::String OfflineTip  = "History unavailable: the Harmonia server can't be reached. "
                                                 "Check your internet connection, it reloads when you come back to the window.";
         inline const juce::String OfflineTitle = "History unavailable";

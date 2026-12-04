@@ -34,6 +34,10 @@ struct UserSession
 
     juce::StringArray paletteColours;   // 3 hex "#RRGGBB", vide = pas encore reçu du backend
     int paletteSlot = 0;                // 0..2 côté front (backend : last_color_id 1..3)
+
+    // Info-bulles du compte (backend : tooltip_mode), choisies sur le site :
+    // "all", "audio", "header" ou "none". Voir Tooltips::fromApi.
+    juce::String tooltipMode { "all" };
 };
 
 struct HistoryEntry
@@ -43,6 +47,38 @@ struct HistoryEntry
     juce::String modelId, modelName;     // modèle IA demandé ("latest", "charter_v1"...), vide si inconnu
     std::map<juce::String, float> parameters;
     juce::String prompt;                 // prompt d'origine ; vide si le serveur ne l'envoie pas
+};
+
+// Preset de « My presets » (GET /library, la même liste que sur le site) ou partagé avec
+// moi (GET /presets/shared-with-me). Les paramètres manquent dans les résumés (partagés) :
+// on les demande avec GET /presets/{id} au moment de charger.
+struct SavedPreset
+{
+    int id = 0;
+    juce::String name, createdAt;        // createdAt : ISO 8601 UTC (date d'ajout à ma liste)
+    juce::String status;                 // "private" / "shared" / "published"
+    bool isOwner = true;                 // false : preset de quelqu'un d'autre, ajouté à ma liste
+    int  authorId = 0;
+    juce::String author;                 // pseudo de l'auteur
+    juce::String prompt;
+    juce::String modelId, modelName;     // modèle IA qui a fait ce son ; vide si inconnu
+    std::map<juce::String, float> parameters;   // id -> valeur normalisée [0..1]
+};
+
+struct PresetListResult
+{
+    bool success = false;
+    bool networkError = false;
+    juce::String errorCode, errorMessage;
+    std::vector<SavedPreset> presets;
+};
+
+struct PresetResult
+{
+    bool success = false;
+    bool networkError = false;
+    juce::String errorCode, errorMessage;   // errorCode : "LIBRARY_FULL"...
+    SavedPreset preset;
 };
 
 struct ProfileSnapshot

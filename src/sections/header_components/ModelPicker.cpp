@@ -3,7 +3,8 @@
 
 namespace
 {
-    constexpr float textGap = 6.0f;   // espace entre la colonne de l'icône et le texte
+    constexpr float textGap = 3.0f;   // espace entre la colonne de l'icône et le texte
+    constexpr float iconCol = 27.0f;  // colonne de l'étincelle (étroite : le nom a la place)
 }
 
 // étincelle à 4 branches (symétrique tous les 90°), partagée avec les cartes d'historique
@@ -90,7 +91,7 @@ void ModelPicker::showMenu()
 
     juce::PopupMenu menu;
     menu.setLookAndFeel (menuLnF.get());
-    menuLnF->setIconColumnWidth ((int) b.getHeight());   // pastille / texte alignés sur le picker
+    menuLnF->setIconColumnWidth ((int) (b.getX() + iconCol));   // étincelle / texte alignés sur le picker
 
     for (const auto& it : items)
         menu.addItem (it.id, it.name, true, it.id == selectedId);
@@ -122,6 +123,9 @@ void ModelPicker::showMenu()
             if (safe->onChange)
                 safe->onChange();
         }
+
+        if (safe != nullptr && safe->onMenuClosed)
+            safe->onMenuClosed();
     });
 }
 
@@ -135,7 +139,7 @@ void ModelPicker::paint (juce::Graphics& g)
     const auto b = getLocalBounds().toFloat().reduced (1.0f);
 
     // l'icône est centrée dans une colonne carrée à gauche, mais sans bloc ni séparateur
-    const juce::Point<float> ic (b.getX() + b.getHeight() * 0.5f, b.getCentreY());
+    const juce::Point<float> ic (b.getX() + iconCol * 0.5f + 1.0f, b.getCentreY());
 
     juce::Path shape;
     shape.addRoundedRectangle (b, r);
@@ -173,9 +177,9 @@ void ModelPicker::paint (juce::Graphics& g)
     // ---------- ICÔNE : respiration + quart de tour au survol ----------
     const float breathe = 0.5f + 0.5f * std::sin (phase);
     const float scale   = 1.0f + 0.06f * breathe + 0.30f * burst;
-    const float outer   = 8.0f * scale;
+    const float outer   = 7.0f * scale;
     const float inner   = outer * (0.36f + 0.06f * h);   // les branches s'ouvrent un peu au survol
-    const float haloR   = juce::jmin (b.getHeight() * 0.5f, 20.0f);
+    const float haloR   = juce::jmin (iconCol * 0.5f + 3.0f, 20.0f);
 
     // halo doux directement sur le fond sombre
     {
@@ -196,8 +200,8 @@ void ModelPicker::paint (juce::Graphics& g)
                                                juce::PathStrokeType::rounded));
 
     // ---------- TEXTES ----------
-    const int textX = (int) (b.getX() + b.getHeight() + textGap + 2.0f * h);   // léger glissement au survol
-    const int textR = (int) b.getRight() - 12;
+    const int textX = (int) (b.getX() + iconCol + textGap + 2.0f * h);   // léger glissement au survol
+    const int textR = (int) b.getRight() - 8;
     const int textW = juce::jmax (0, textR - textX);
 
     constexpr int labelH = 10, nameH = 15;
@@ -214,6 +218,6 @@ void ModelPicker::paint (juce::Graphics& g)
 
     g.setColour (nameCol);
     g.setFont (juce::Font (juce::FontOptions (12.5f).withStyle ("Bold")));
-    g.drawText (getSelectedName(), textX, top + labelH, textW, nameH,
-                juce::Justification::centredLeft, true);
+    g.drawFittedText (getSelectedName(), textX, top + labelH, textW, nameH,
+                      juce::Justification::centredLeft, 1, 0.85f);
 }

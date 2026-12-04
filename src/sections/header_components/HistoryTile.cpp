@@ -1,6 +1,7 @@
 #include "HistoryTile.h"
 #include "HistoryUtils.h"
 #include "ModelPicker.h"
+#include "SavedStyle.h"
 
 namespace
 {
@@ -48,12 +49,14 @@ namespace
     //  - metaR  : bord droit de la ligne méta (la date s'y aligne)
     struct Cols { int badgeW, titleX, titleW, restW, metaR; };
 
-    Cols columns (int width)
+    // withBadge = false (presets enregistrés) : pas de badge, le titre démarre au bord
+    Cols columns (int width, bool withBadge)
     {
         Cols c;
-        c.badgeW = juce::jmax (textWidth (badgeFont(), "GEN"),
-                               textWidth (badgeFont(), "REF")) + 16;
-        c.titleX = textLeft + c.badgeW + badgeGap;
+        c.badgeW = withBadge ? juce::jmax (textWidth (badgeFont(), "GEN"),
+                                           textWidth (badgeFont(), "REF")) + 16
+                             : 0;
+        c.titleX = withBadge ? textLeft + c.badgeW + badgeGap : textLeft;
         c.titleW = juce::jmax (20, width - rightPad - crossW - titleGap - c.titleX - safety);
         c.restW  = juce::jmax (20, width - restRightPad - c.titleX - safety);
         c.metaR  = width - restRightPad;
@@ -150,7 +153,11 @@ HistoryTile::HistoryTile (int idx, const HistoryItem& item)
       title (item.title),
       date (item.date),
       model (item.model),
-      refined (HistoryUtils::isRefined (item.type))
+      refined (HistoryUtils::isRefined (item.type)),
+      saved (item.type.isEmpty()),
+      shared (item.shared),
+      canDelete (item.canDelete),
+      confirmDelete (item.confirmDelete)
 {
     setMouseCursor (juce::MouseCursor::PointingHandCursor);
     lines.add (title);
@@ -158,7 +165,7 @@ HistoryTile::HistoryTile (int idx, const HistoryItem& item)
 
 void HistoryTile::wrapTitle (int width)
 {
-    const auto col  = columns (width);
+    const auto col  = columns (width, ! saved);
     const auto font = titleFont (refined);
 
     lines = wrap (title, font, col.titleW, col.restW);
@@ -177,7 +184,8 @@ void HistoryTile::wrapTitle (int width)
         lines.add (elide (rest.joinIntoString (" "), font, maxLines == 1 ? col.titleW : col.restW));
     }
 
-    setTooltip (truncated ? title : juce::String());
+    titleTooltip = truncated ? title : juce::String();
+    setTooltip (titleTooltip);
 }
 
 int HistoryTile::metaTop() const
@@ -269,10 +277,12 @@ void HistoryTile::paint (juce::Graphics& g)
         g.fillPath (dashed);
     }
 
-    const auto col = columns (w);
+    const auto col = columns (w, ! saved);
     const int rowY = padY + lineH / 2;           // centre de la première ligne
 
-    // --- badge (à gauche du titre) : GEN ou REF ---
+    // --- badge (à gauche du titre) : GEN ou REF ; aucun pour un preset enregistré ---
+    if (! saved)
+    {
     const auto label = refined ? juce::String ("REF") : juce::String ("GEN");
     const auto badge = juce::Rectangle<int> (textLeft, rowY - 7, col.badgeW, 14).toFloat();
 
@@ -290,6 +300,7 @@ void HistoryTile::paint (juce::Graphics& g)
     g.setColour ((refined ? acc : acc.brighter (0.3f)).withAlpha (0.9f));
     g.setFont (badgeFont());
     g.drawText (label, badge, juce::Justification::centred, false);
+    }
 
     // --- titre : la 1re ligne s'arrête avant la date, les suivantes prennent toute la largeur ---
     // (la zone de dessin est élargie de 'safety' : le texte n'est jamais rogné,
@@ -311,13 +322,27 @@ void HistoryTile::paint (juce::Graphics& g)
         g.setColour (juce::Colours::white.withAlpha (0.06f));
         g.fillRect ((float) textLeft, (float) sepY, (float) (col.metaR - textLeft), 1.0f);
 
-        // même étincelle que la capsule "AI MODEL" du header
-        const auto star = ModelPicker::sparkle ({ (float) textLeft + 5.5f, cy }, 5.5f, 2.0f);
-        g.setColour (acc.withAlpha (0.25f));
-        g.fillPath (star);
-        g.setColour (acc.withAlpha (0.95f));
-        g.strokePath (star, juce::PathStrokeType (1.0f, juce::PathStrokeType::mitered,
-                                                  juce::PathStrokeType::rounded));
+        // même étincelle que la capsule "AI MODEL" du header ; disquette pour un preset
+        // enregistré, personne pour un preset partagé avec moi
+        if (shared)
+        {
+            SavedStyle::drawSharedIcon (g, { (float) textLeft - 0.5f, cy - 6.0f, 15.0f, 12.0f },
+                                        acc.withAlpha (0.95f), 0.25f, 1.0f);
+        }
+        else if (saved)
+        {
+            SavedStyle::drawIcon (g, { (float) textLeft - 0.5f, cy - 6.0f, 12.0f, 12.0f },
+                                  acc.withAlpha (0.95f), 0.25f, 1.0f);
+        }
+        else
+        {
+            const auto star = ModelPicker::sparkle ({ (float) textLeft + 5.5f, cy }, 5.5f, 2.0f);
+            g.setColour (acc.withAlpha (0.25f));
+            g.fillPath (star);
+            g.setColour (acc.withAlpha (0.95f));
+            g.strokePath (star, juce::PathStrokeType (1.0f, juce::PathStrokeType::mitered,
+                                                      juce::PathStrokeType::rounded));
+        }
 
         // date à droite (largeur réelle) ; le modèle prend le reste et s'abrège si besoin
         const int dateW  = textWidth (dateFont(), date);
@@ -335,13 +360,23 @@ void HistoryTile::paint (juce::Graphics& g)
                     juce::Justification::centredLeft, false);
     }
 
-    // --- croix : simplement plus claire au survol (pas de pastille, pas de rouge) ---
+    // --- croix : simplement plus claire au survol (pas de pastille, pas de rouge).
+    //     Armée (mon preset, 1er clic) : rouge dans une pastille, le 2e clic supprime partout.
+    if (canDelete)
     {
-        const auto c = crossBounds().toFloat().getCentre();
+        const auto zone = crossBounds().toFloat();
+        const auto c = zone.getCentre();
         const float s = 3.6f;
 
-        g.setColour (crossHover ? acc.brighter (0.6f)
-                                : HarmoniaPalette::textMuted.withAlpha (hover ? 1.0f : 0.6f));
+        if (deleteArmed)
+        {
+            g.setColour (HistoryUtils::danger().withAlpha (0.16f));
+            g.fillEllipse (juce::Rectangle<float> (18.0f, 18.0f).withCentre (c));
+        }
+
+        g.setColour (deleteArmed ? HistoryUtils::danger()
+                     : crossHover ? acc.brighter (0.6f)
+                                  : HarmoniaPalette::textMuted.withAlpha (hover ? 1.0f : 0.6f));
         g.drawLine (c.x - s, c.y - s, c.x + s, c.y + s, 1.5f);
         g.drawLine (c.x - s, c.y + s, c.x + s, c.y - s, 1.5f);
     }
@@ -362,6 +397,13 @@ void HistoryTile::mouseMove (const juce::MouseEvent& e)
 void HistoryTile::mouseExit (const juce::MouseEvent&)
 {
     hover = crossHover = false;
+
+    if (deleteArmed)   // on quitte la tuile : la suppression est abandonnée
+    {
+        deleteArmed = false;
+        setTooltip (titleTooltip);
+    }
+
     repaint();
 }
 
@@ -370,8 +412,16 @@ void HistoryTile::mouseUp (const juce::MouseEvent& e)
     if (! getLocalBounds().contains (e.getPosition()))
         return;
 
-    if (crossBounds().contains (e.getPosition()))
+    if (canDelete && crossBounds().contains (e.getPosition()))
     {
+        if (confirmDelete && ! deleteArmed)
+        {
+            deleteArmed = true;
+            setTooltip ("Click again to delete this preset everywhere (plugin and website)");
+            repaint();
+            return;
+        }
+
         if (onDelete) onDelete (index);
     }
     else if (onSelect)
@@ -387,6 +437,6 @@ juce::Rectangle<int> HistoryTile::crossBounds() const
 
 void HistoryTile::updateHover (const juce::MouseEvent& e)
 {
-    crossHover = crossBounds().contains (e.getPosition());
+    crossHover = canDelete && crossBounds().contains (e.getPosition());
     repaint();
 }

@@ -1,5 +1,34 @@
-CHANGELOG.md 📜 - 12/11/2026
+CHANGELOG.md 📜 - 03/12/2026
 All notable changes to the Harmonia plugin (JUCE / C++ interface) will be documented in this file.
+
+[2.0.0] - Community
+Added
+Saved presets: save the current sound from the plugin under a name you choose. The list is the same "My presets" as on the website.
+Shared with me: presets your friends shared with you, loaded in one click.
+History, Saved and Shared tabs in a single capsule, each with its own animated icon.
+Delete one of your presets from the plugin (two clicks: it is deleted everywhere, plugin and website).
+Automatic updates: a pop-up tells you when a new version is available, then downloads and installs it.
+Tooltip level and plugin colours chosen on the website now apply in the plugin.
+Refine mode: a padlock on each section keeps or releases all of its parameters in one click.
+Changed
+Keyboard focus returns to the piano after closing the history, the AI model menu, the colour picker or a file dialog.
+Presets remember the AI model that generated them.
+Presets saved locally by older versions are uploaded once to your account.
+
+Details
+- Saving: the "+" button turns the search bar into an editable name field, prefilled with the current preset name (Enter / tick saves, Esc cancels). Sent to `POST /presets` (private preset, added to "My presets"); a full list shows a clear message (`LIBRARY_FULL`).
+- Lists: `GET /library` (My presets) and `GET /presets/shared-with-me`, refreshed each time the capsule opens (at most every 3 s) and after sign-in. Shared presets without parameters are fetched with `GET /presets/{id}` when loaded.
+- Deleting: my own preset -> `DELETE /presets/{id}` (everywhere); someone else's preset -> `DELETE /library/{id}` (only removed from my list). Shared-with-me presets cannot be deleted from the plugin.
+- Each saved preset shows its status (Private / Shared with friends / Published) or its author.
+- Capsule icons: cards (history), disk with an oscilloscope wave (saved), two people with equalizer bars (shared). Hover and open animations, fade between tabs.
+- Update check: reads `https://harmonia-eip.com/downloads/latest.json` once per launch, compares with the plugin version, shows the pop-up (once per launch) and an "Update x.y.z" badge under import / export. "Skip this version" hides it until the next one. The installer is only accepted over HTTPS with a valid SHA-256. Standalone: silent install, then the app restarts. In a DAW: the installer asks to close the DAW.
+- Versions older than `min_version` get a mandatory "Update required" pop-up.
+
+Infra / CI
+Single version number in `CMakeLists.txt`: MAJOR.MINOR set by hand, PATCH computed by the CI on each merge to main (see `docs/RELEASING.md`).
+Windows installer (Inno Setup, `installer/Harmonia.iss`): app in Program Files, VST3 in the standard VST3 folder.
+`build-deploy.yml` builds the installer and publishes `HarmoniaSetup.exe` + `latest.json` (version, minimum version, notes, SHA-256) next to the zips; `latest.json` is moved last.
+Tests: update check (versions, `latest.json`), presets mapping, keyboard focus.
 
 [1.4.0] - Generation & Refinement History
 Added

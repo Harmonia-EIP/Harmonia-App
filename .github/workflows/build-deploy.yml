@@ -24,15 +24,30 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+          fetch-depth: 0   # historique complet : le patch compte les merges sur main
 
       - name: Setup MSVC
         uses: ilammy/msvc-dev-cmd@v1
+
+      # PATCH = nombre de merges sur main depuis le dernier changement de
+      # HARMONIA_VERSION_MAJOR / MINOR dans CMakeLists.txt (docs/RELEASING.md)
+      - name: Version patch
+        id: version
+        shell: bash
+        run: |
+          base=$(git log -1 --format=%H -G'HARMONIA_VERSION_M' -- CMakeLists.txt)
+          test -n "$base" || { echo "::error::HARMONIA_VERSION_MAJOR/MINOR introuvables"; exit 1; }
+          patch=$(git rev-list --first-parent --count "$base..HEAD")
+          echo "patch=$patch" >> "$GITHUB_OUTPUT"
+          echo "Patch : $patch (depuis $base)"
 
       - name: Configure
         run: >
           cmake --fresh -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
           -DCMAKE_POLICY_DEFAULT_CMP0141=NEW
           -DCMAKE_MSVC_DEBUG_INFORMATION_FORMAT=Embedded
+          -DHARMONIA_VERSION_PATCH=${{ steps.version.outputs.patch }}
+          -DHARMONIA_OFFICIAL_BUILD=ON
 
       - name: Build
         run: cmake --build build --clean-first
@@ -48,6 +63,24 @@ jobs:
         with:
           name: Harmonia-Standalone
           path: build/Harmonia_artefacts/Release/Standalone/
+
+      # Installateur (Inno Setup) : c'est lui que le plugin télécharge pour se mettre à jour
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $version = (Get-Content build/release-info.json -Raw | ConvertFrom-Json).version
+          Write-Host "Version : $version"
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
+          & $iscc "/DAppVersion=$version" "/DBuildDir=$PWD\build\Harmonia_artefacts\Release" "/O$PWD\build\installer" installer\Harmonia.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item build/release-info.json build/installer/
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Harmonia-Installer
+          path: build/installer/
 
   deploy:
     needs: build
@@ -66,12 +99,26 @@ jobs:
           name: Harmonia-Standalone
           path: release/standalone
 
+      - name: Download installer artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: Harmonia-Installer
+          path: release/installer
+
+      # Seulement pour les notes de version de latest.json
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
+
       - name: Check files
         run: |
           ls -R release/vst3
           ls -R release/standalone
           test -d release/vst3/Harmonia.vst3 || (echo "VST3 bundle manquant!" && exit 1)
           test -f release/standalone/Harmonia.exe || (echo "Standalone exe manquant!" && exit 1)
+          test -f release/installer/HarmoniaSetup.exe || (echo "Installateur manquant!" && exit 1)
 
       - name: Create ZIPs
         run: |
@@ -83,13 +130,30 @@ jobs:
           echo "VST3_SHA=$(sha256sum Harmonia.vst3.zip | cut -d' ' -f1)" >> $GITHUB_ENV
           echo "EXE_SHA=$(sha256sum Harmonia.exe.zip | cut -d' ' -f1)" >> $GITHUB_ENV
 
+      # latest.json : ce que le plugin lit pour savoir s'il y a une mise à jour
+      - name: Create latest.json
+        run: |
+          cp release/installer/HarmoniaSetup.exe .
+          sha=$(sha256sum HarmoniaSetup.exe | cut -d' ' -f1)
+          size=$(stat -c%s HarmoniaSetup.exe)
+          # notes = début de la première section du CHANGELOG : de « [x.y.z] - Titre »
+          # jusqu'à la première ligne vide (la partie technique qui suit n'est pas affichée)
+          notes=$(awk '/^\[/{n++} n==1{if ($0 == "") exit; print} n==2{exit}' repo/CHANGELOG.md | head -n 30)
+          jq --arg notes "$notes" --arg sha "$sha" --argjson size "$size" \
+             --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+             '. + {notes: $notes, published_at: $date,
+                   windows: {url: "HarmoniaSetup.exe", sha256: $sha, size: $size}}' \
+             release/installer/release-info.json > latest.json
+          cat latest.json
+          echo "SETUP_SHA=$sha" >> $GITHUB_ENV
+
       - name: Upload ZIPs (temp)
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          source: "Harmonia.vst3.zip,Harmonia.exe.zip"
+          source: "Harmonia.vst3.zip,Harmonia.exe.zip,HarmoniaSetup.exe,latest.json"
           target: "/var/www/harmonia-downloads/tmp/"
           overwrite: true
 
@@ -98,11 +162,12 @@ jobs:
         env:
           VST3_SHA: ${{ env.VST3_SHA }}
           EXE_SHA: ${{ env.EXE_SHA }}
+          SETUP_SHA: ${{ env.SETUP_SHA }}
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          envs: VST3_SHA,EXE_SHA
+          envs: VST3_SHA,EXE_SHA,SETUP_SHA
           script_stop: true
           script: |
             cd /var/www/harmonia-downloads
@@ -112,9 +177,13 @@ jobs:
 
             mv -f tmp/Harmonia.vst3.zip Harmonia.vst3.zip
             mv -f tmp/Harmonia.exe.zip Harmonia.exe.zip
+            mv -f tmp/HarmoniaSetup.exe HarmoniaSetup.exe
+            # en DERNIER : un plugin ne voit la nouvelle version qu'une fois l'installateur en place
+            mv -f tmp/latest.json latest.json
 
             echo "--- dossier final ---"
             ls -l --time-style=full-iso
 
             echo "$VST3_SHA  Harmonia.vst3.zip" | sha256sum -c -
             echo "$EXE_SHA  Harmonia.exe.zip" | sha256sum -c -
+            echo "$SETUP_SHA  HarmoniaSetup.exe" | sha256sum -c -
