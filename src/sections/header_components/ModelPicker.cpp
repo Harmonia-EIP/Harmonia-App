@@ -200,12 +200,18 @@ void ModelPicker::paint (juce::Graphics& g)
                                                juce::PathStrokeType::rounded));
 
     // ---------- TEXTES ----------
-    const int textX = (int) (b.getX() + iconCol + textGap + 2.0f * h);   // léger glissement au survol
-    const int textR = (int) b.getRight() - 8;
+    // Zone de texte FIXE (même largeur survolé ou non) : le nom n'est jamais recalibré
+    // pendant l'animation. Le léger glissement au survol est une translation en
+    // virgule flottante, sans arrondi au pixel : pas de saccade.
+    const int textX = (int) (b.getX() + iconCol + textGap);
+    const int textR = (int) b.getRight() - 8 - 2;   // garde la place du glissement
     const int textW = juce::jmax (0, textR - textX);
 
     constexpr int labelH = 10, nameH = 15;
     const int top = (getHeight() - (labelH + nameH)) / 2;
+
+    juce::Graphics::ScopedSaveState textState (g);
+    g.addTransform (juce::AffineTransform::translation (2.0f * h, 0.0f));
 
     g.setColour (HarmoniaPalette::textMuted.interpolatedWith (acc, h * 0.6f));
     g.setFont (juce::Font (juce::FontOptions (8.0f).withStyle ("Bold"))
