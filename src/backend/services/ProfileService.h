@@ -46,11 +46,16 @@ public:
 
     ProfileResult getProfile();
     
+    /** networkError (optionnel) : mis à true si l'échec vient du réseau (pas de connexion, timeout). */
     static std::optional<ProfileSnapshot> fetchAndStoreProfile (const HttpClient&, SessionStore&,
-                                                            BackendLogger&, const UserSession&);
+                                                            BackendLogger&, const UserSession&,
+                                                            bool* networkError = nullptr);
 
+    /** onFailed (optionnel, appelé depuis le thread de fond) : le profil n'a pas pu être
+        chargé ; true = problème de réseau (serveur injoignable). */
     void refreshSessionAsync (const UserSession& session,
-                            std::function<void (ProfileSnapshot)> onDone);
+                            std::function<void (ProfileSnapshot)> onDone,
+                            std::function<void (bool networkError)> onFailed = {});
 
     /** DELETE d'une entrée. Refuse les invités. true = supprimée côté serveur. */
     bool deleteHistoryEntry (int entryId);

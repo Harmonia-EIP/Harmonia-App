@@ -257,8 +257,19 @@ void LoginPage::resized()
         cx - backW * 0.5f, y, (float) backW, 34.f).toNearestInt());
 }
 
+void LoginPage::setBusy (bool isBusy)
+{
+    busy = isBusy;
+    loginButton.setEnabled (! isBusy);
+    backButton.setEnabled (! isBusy);
+    loginButton.setButtonText (isBusy ? Strings::Buttons::SigningIn : Strings::Buttons::SignIn);
+}
+
 void LoginPage::handleLogin()
 {
+    if (busy)
+        return;   // Entrée ou double clic pendant la requête
+
     auto identifier = identifierField.getText().trim();
     auto password   = passwordField.getText().trim();
 
@@ -269,13 +280,30 @@ void LoginPage::handleLogin()
         return;
     }
 
-    auto result = backend.loginUser(identifier, password);
+    // Requête HTTP sur un thread de fond : sur le thread de l'interface, elle la gelait
+    // jusqu'à la réponse (jusqu'à 10 s, et dans un DAW l'interface de l'hôte aussi).
+    setBusy (true);
 
-    if (!result.success)
+    juce::Thread::launch ([safe = juce::Component::SafePointer<LoginPage> (this), be = backend.shared_from_this(),
+                           identifier, password]
     {
-        HarmoniaAlert::error(this, Strings::Errors::AuthenticationError, result.errorMessage, HarmoniaAlert::Position::TopRight);
-        return;
-    }
+        auto result = be->loginUser (identifier, password);
 
-    onSuccess(result.session);
+        juce::MessageManager::callAsync ([safe, result]
+        {
+            if (safe == nullptr)
+                return;   // page fermée pendant la requête
+
+            safe->setBusy (false);
+
+            if (! result.success)
+            {
+                HarmoniaAlert::error (safe.getComponent(), Strings::Errors::AuthenticationError,
+                                      result.errorMessage, HarmoniaAlert::Position::TopRight);
+                return;
+            }
+
+            safe->onSuccess (result.session);   // en dernier : change d'écran (détruit cette page)
+        });
+    });
 }

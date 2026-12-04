@@ -12,7 +12,6 @@
 #include "../backend/BackendPalette.h"
 #include "../backend/BackendTypes.h"
 #include "../tools/Alert.h"
-#include "../tools/AvatarLoader.h"
 #include "../config/AiConfig.h"
 
 #include "header_components/HeaderColours.h"
@@ -25,6 +24,9 @@
 #include "header_components/HistoryPicker.h"
 #include "header_components/PromptEditor.h"
 #include "header_components/RandomizeButton.h"
+#include "header_components/UpdateBadge.h"
+
+#include <map>
 
 // Label dont le tooltip est calculé à la demande : toujours à jour,
 // et présent seulement si le texte est coupé par les "..."
@@ -50,6 +52,7 @@ public:
     // Type de l'historique reçu du serveur (adapte "HistoryEntry" au nom réel
     // défini dans ProfileSnapshot.h)
     using HistoryList = std::vector<HistoryEntry>;
+    using SavedList   = std::vector<SavedPreset>;
 
     // Même limite que MAX_HISTORY_PER_USER côté serveur
     static constexpr size_t maxHistoryEntries = 50;
@@ -71,6 +74,7 @@ public:
     juce::Button& getLogoutButton()   { return homeButton; }
     juce::Button& getLogoButton()     { return logoButton; }
     juce::Button& getRandomButton()   { return randomButton; }
+    HistoryPicker& getHistoryPicker() { return historyPicker; }
 
     juce::TextEditor& getPromptEditor()    { return promptEditor; }
     juce::Label&      getPresetLabel()     { return presetLabel; }
@@ -78,10 +82,15 @@ public:
 
     Mode getMode() const { return mode; }
     void setMode (Mode m, bool notify = true);
+
+    /** Remet un texte dans la barre de prompt (chargement d'une entrée de l'historique). */
+    void setPromptText (const juce::String& text);
     void restoreSlot (int slot);
     void reapplyTheme();
 
-    void setAvatarUrl (const juce::String& url);
+    /** Pseudo affiché en haut à gauche (mis à jour quand le profil revient du serveur). */
+    void setUsername (const juce::String& username);
+    juce::String getDisplayedUsername() const { return titleLabel.getText(); }
 
     // Remonte une entrée existante en tête de liste (mise à jour locale, sans réseau).
     void moveHistoryToTop (int id);
@@ -122,6 +131,10 @@ public:
     // et remplit le menu déroulant Historique.
     void setHistory (const HistoryList& entries);
 
+    /** Historique impossible à charger (serveur injoignable) : capsule "!" + message au clic.
+        Repasse à false dès qu'un historique arrive (setHistory). */
+    void setHistoryUnavailable (bool unavailable);
+
     // Reçoit la palette du serveur (3 hex "#RRGGBB" + slot actif 0..2).
     // Ignorée si la liste n'a pas exactement 3 couleurs ou si c'est un invité.
     // NE déclenche PAS onPaletteChanged (pas de renvoi inutile au serveur).
@@ -142,11 +155,35 @@ public:
 
     void setPresetName (const juce::String& name);
 
-private:
+    /** "+" puis ✓ du menu des presets enregistrés : le MainComponent enregistre l'état
+        actuel sous ce nom (vide : "Untitled preset"). */
+    std::function<void (const juce::String&)> onSaveCurrent;
 
-    juce::Image  defaultLogo;
-    juce::String currentAvatarUrl;
-    int          avatarRequestId = 0;
+    // --- Presets enregistrés (même capsule que l'historique, mode ⇄) -----------
+    void setSavedPresets (const SavedList& presets);
+    std::function<void (const SavedPreset&)> onSavedSelected;
+    std::function<void (const SavedPreset&)> onSavedDeleted;
+
+    // --- Presets partagés avec moi (3e onglet) ---------------------------------
+    // Rempli par le parent quand le backend les renvoie ; "supprimer" ne fait que
+    // les retirer de ma liste.
+    void setSharedPresets (const SavedList& presets);
+    std::function<void (const SavedPreset&)> onSharedSelected;
+    std::function<void (const SavedPreset&)> onSharedRemoved;
+
+    /** La liste (historique / enregistrés / partagés) s'ouvre : le parent resynchronise. */
+    std::function<void()> onPresetListOpened;
+
+    /** Une fenêtre flottante du header se ferme (historique, menu des modèles, bulle de
+        couleur) : le parent rend le focus au clavier. */
+    std::function<void()> onPopupClosed;
+
+    /** Pastille « Update » sous les boutons import / export (vide = cachée). */
+    void setUpdateAvailable (const juce::String& version, const juce::String& current, bool mandatory);
+    void clearUpdate();
+    std::function<void()> onUpdateClicked;
+
+private:
 
     void timerCallback() override;
 
@@ -163,12 +200,20 @@ private:
     AIModelList models;          // doit rester APRES `session` (ordre d'initialisation)
 
     HistoryList historyEntries;  // historique reçu du serveur (source de vérité)
+    SavedList   savedPresets;    // presets enregistrés (même ordre que la liste affichée)
+    SavedList   sharedPresets;   // presets partagés avec moi (même ordre que la liste affichée)
+
+    // Prompts des générations faites depuis ce plugin, par id d'entrée : le serveur ne les
+    // renvoie pas (encore) dans l'historique, on les garde pour les remettre dans la barre.
+    std::map<int, juce::String> knownPrompts;
+
+    void updateHistoryTooltip();
 
     // true pendant l'application d'une palette venant du serveur : coupe onPaletteChanged
     bool applyingServerPalette = false;
 
     juce::Label titleLabel;
-    PresetLabel presetLabel; 
+    PresetLabel presetLabel;
 
     IconButton homeButton { IconButton::Icon::Home };
     IconButton loadButton { IconButton::Icon::Import };
@@ -178,6 +223,7 @@ private:
     ActionButton actionButton;
 
     ModelPicker      modelPicker;
+    UpdateBadge      updateBadge;
     HistoryPicker    historyPicker;
     RandomizeButton  randomButton;
     PromptEditor     promptEditor;

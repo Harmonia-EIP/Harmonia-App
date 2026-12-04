@@ -24,7 +24,7 @@ HarmoniaAudioProcessor::~HarmoniaAudioProcessor()
 {
     // Projet fermé / plugin déchargé : envoie le changement de palette en attente
     // (non bloquant, thread détaché avec timeout court).
-    backend.flushPaletteIfPending();
+    backend->flushPaletteIfPending();
 }
 
 const juce::String HarmoniaAudioProcessor::getName() const   { return "HarmoniaPlugin"; }
@@ -58,7 +58,7 @@ void HarmoniaAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlo
     effectsScratch.setSize (2, juce::jmax (1, samplesPerBlock));
 
     outputGain.reset (sampleRate, 0.05);   // 50 ms : pas de clic quand on tourne le knob
-    outputGain.setCurrentAndTargetValue (harmonia::output::dbToGain (outputVolumeDb->load()));
+    outputGain.setCurrentAndTargetValue (outputGainFor (outputVolumeDb->load()));
 }
 
 void HarmoniaAudioProcessor::releaseResources() {}
@@ -135,18 +135,29 @@ void HarmoniaAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer,
         }
     }
 
-    applyOutputStage (buffer, numSamples);
+    if (! applyOutputStage (buffer, numSamples))
+    {
+        // NaN / infini quelque part (voix ou effets) : silence déjà écrit en sortie ;
+        // on coupe les voix et on vide les effets pour que ça ne reste pas coincé dans
+        // les boucles de réinjection
+        synth.allNotesOff (0, false);
+        effects.reset();
+        nonFiniteRecoveries.fetch_add (1);
+    }
 
     {
-        const juce::ScopedLock sl (oscLock);
-        if (oscilloscope != nullptr)
+        // jamais bloquant côté audio : si l'interface tient le verrou (elle attache ou
+        // détache l'oscilloscope), on saute juste l'affichage de ce bloc
+        const juce::ScopedTryLock sl (oscLock);
+        if (sl.isLocked() && oscilloscope != nullptr)
             oscilloscope->pushBuffer (buffer, 0, buffer.getNumSamples());
     }
 }
 
-void HarmoniaAudioProcessor::applyOutputStage (juce::AudioBuffer<float>& buffer, int numSamples) noexcept
+bool HarmoniaAudioProcessor::applyOutputStage (juce::AudioBuffer<float>& buffer, int numSamples) noexcept
 {
-    outputGain.setTargetValue (harmonia::output::dbToGain (outputVolumeDb->load()));
+    bool allFinite = true;
+    outputGain.setTargetValue (outputGainFor (outputVolumeDb->load()));
 
     const int numChannels = buffer.getNumChannels();
     auto* const* channels = buffer.getArrayOfWritePointers();
@@ -158,7 +169,11 @@ void HarmoniaAudioProcessor::applyOutputStage (juce::AudioBuffer<float>& buffer,
 
         for (int ch = 0; ch < numChannels; ++ch)
         {
-            const float y = harmonia::output::softLimit (channels[ch][s] * gain);
+            const float x = channels[ch][s] * gain;
+            if (! std::isfinite (x))
+                allFinite = false;
+
+            const float y = harmonia::output::softLimit (harmonia::output::sanitize (x));
             channels[ch][s] = y;
             peak = juce::jmax (peak, std::abs (y));
         }
@@ -167,6 +182,8 @@ void HarmoniaAudioProcessor::applyOutputStage (juce::AudioBuffer<float>& buffer,
     // le vumètre lit puis remet à zéro : on garde la plus haute crête en attendant
     float previous = outputPeak.load (std::memory_order_relaxed);
     while (peak > previous && ! outputPeak.compare_exchange_weak (previous, peak, std::memory_order_relaxed)) {}
+
+    return allFinite;
 }
 
 bool HarmoniaAudioProcessor::hasEditor() const { return true; }
@@ -201,6 +218,7 @@ void HarmoniaAudioProcessor::setStateInformation (const void* data, int sizeInBy
     if (state.getProperty (charterVersionId).toString().startsWith ("3"))
     {
         apvts.replaceState (state);
+        patchUndo.clear();   // projet rechargé : l'historique d'annulation ne correspond plus
         return;
     }
 
@@ -218,6 +236,7 @@ void HarmoniaAudioProcessor::setStateInformation (const void* data, int sizeInBy
         if (state.getChild (i).hasProperty ("id") && state.getChild (i).hasProperty ("value"))
             state.removeChild (i, nullptr);
     apvts.replaceState (state);
+    patchUndo.clear();
 
     // Applique les règles de migration du charter (défaut si le paramètre n'a pas de règle v2).
     for (int i = 0; i < HarmoniaCharter::analog::count; ++i)

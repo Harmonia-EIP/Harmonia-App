@@ -8,6 +8,9 @@ namespace Strings
         inline const juce::String ErrorTitle = "Error";
         inline const juce::String MissingPrompt = "Missing Prompt";
         inline const juce::String MissingPromptAdvice = "Please enter a prompt before generating.";
+        inline const juce::String PromptTooShort = "Prompt too short";
+        inline const juce::String PromptTooLong = "Prompt too long";
+        inline const juce::String PromptTooShortAdvice = "Describe the sound in at least 3 characters (e.g. \"warm pad\").";
         inline const juce::String AiError       = "AI Error";
         inline const juce::String UnknownError  = "An unknown error occurred.";
         inline const juce::String MissingFields = "Missing fields";
@@ -15,6 +18,7 @@ namespace Strings
         inline const juce::String EmptyPrompt = "Can't generate patch from an empty prompt.";
         inline const juce::String NoUserConnected = "No user connected.";
         inline const juce::String SessionExpired = "Session expired";
+        inline const juce::String SessionExpiredAdvice = "Your session has expired. Log in again to use the AI service.";
         inline const juce::String ErrorHTTP = "HTTP error";
         inline const juce::String UnreadableAIResponse = "Unreadable AI response.";
         inline const juce::String ThemeUpdateFailed = "Failed to update theme.";
@@ -26,6 +30,38 @@ namespace Strings
         inline const juce::String AuthenticationError = "Authentication error";
         inline const juce::String NetworkError = "Network connection failed";
         inline const juce::String NetworkErrorAdvice = "Check your internet connection and try again.";
+    }
+
+    namespace History
+    {
+        inline const juce::String DefaultTip  = "Generation & Refinement History";
+        inline const juce::String GuestTip    = "Sign in to see your history";
+        inline const juce::String EmptyTip    = "No generations yet: your AI sounds will show up here";
+        inline const juce::String SavedTip      = "Saved presets";
+        inline const juce::String SavedEmptyTip = "No saved presets yet: open the list, Saved tab, then + saves the current sound";
+        inline const juce::String SharedTip      = "Presets shared with you";
+        inline const juce::String SharedEmptyTip = "Nothing shared with you yet: presets other people share with you will show up here";
+        inline const juce::String OfflineTip  = "History unavailable: the Harmonia server can't be reached. "
+                                                "Check your internet connection, it reloads when you come back to the window.";
+        inline const juce::String OfflineTitle = "History unavailable";
+        inline const juce::String OfflineAdvice = "The Harmonia server can't be reached, so your history can't be loaded. "
+                                                  "Check your internet connection: it reloads automatically "
+                                                  "when you come back to the plugin window.";
+    }
+
+    namespace Signup
+    {
+        // Mêmes règles que le backend (schemas/auth.py et schemas/common.py)
+        inline const juce::String UsernameRule = "3 to 30 characters: letters, digits, '_', '.' or '-' (no spaces).";
+        inline const juce::String PasswordRule = "At least 6 characters.";
+        inline const juce::String EmailRule    = "A valid email address, e.g. name@example.com.";
+
+        inline const juce::String InvalidUsernameTitle = "Invalid username";
+        inline const juce::String InvalidEmailTitle    = "Invalid email";
+        inline const juce::String InvalidPasswordTitle = "Invalid password";
+        inline const juce::String NameTooLongTitle     = "Name too long";
+        inline const juce::String NameTooLong          = "First and last name: 50 characters max each.";
+        inline const juce::String PasswordTooLong      = "Password too long: 72 bytes max (about 72 characters).";
     }
 
     namespace Success
@@ -47,6 +83,11 @@ namespace Strings
 
     namespace Labels
     {
+        // info-bulle des panneaux grisés et du badge quand le patch est un patch DX7
+        inline const juce::String Dx7Explanation =
+            "This sound plays on a DX7, Yamaha's classic FM synthesizer (1983). "
+            "Its FM settings come from the AI and can't be edited here, "
+            "which is why the analog sections are greyed out.";
         inline const juce::String Waveform = "Waveform";
         inline const juce::String Filter = "Filter";
         inline const juce::String Prompt = "Prompt";
@@ -59,11 +100,12 @@ namespace Strings
     namespace Placeholders
     {
         inline const juce::String identifier = "Email or username";
-        inline const juce::String Username  = "Username";
+        inline const juce::String Username  = "Username (3-30 characters)";
         inline const juce::String FirstName = "First name";
         inline const juce::String LastName  = "Last name";
         inline const juce::String Email     = "Email";
         inline const juce::String Password  = "Password";
+        inline const juce::String NewPassword = "Password (6+ characters)";
         inline const juce::juce_wchar PasswordChar = '*';
         inline const juce::String Prompt = "Describe your sound";
         inline const juce::String Refine = "Refine the current sound";
@@ -74,6 +116,8 @@ namespace Strings
         inline const juce::String Export = "Export";
         inline const juce::String Load   = "Load";
         inline const juce::String SignIn = "Sign in";
+        inline const juce::String SigningIn = "Signing in...";
+        inline const juce::String CreatingAccount = "Creating account...";
         inline const juce::String SignUp = "Sign up";
         inline const juce::String Logout = "Logout";
         inline const juce::String Generate = "Generate";

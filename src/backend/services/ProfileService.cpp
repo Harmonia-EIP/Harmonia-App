@@ -114,20 +114,29 @@ ProfileResult ProfileService::getProfile()
 }
 
 void ProfileService::refreshSessionAsync (const UserSession& session,
-                                          std::function<void (ProfileSnapshot)> onDone)
+                                          std::function<void (ProfileSnapshot)> onDone,
+                                          std::function<void (bool)> onFailed)
 {
     if (session.isGuest || session.accessToken.isEmpty())
         return;
 
-    pool.addJob ([this, session, onDone = std::move (onDone)]
+    pool.addJob ([this, session, onDone = std::move (onDone), onFailed = std::move (onFailed)]
     {
+        bool networkError = false;
+
         try
         {
-            if (auto snap = fetchAndStoreProfile (http, store, logger, session))
+            if (auto snap = fetchAndStoreProfile (http, store, logger, session, &networkError))
+            {
                 if (onDone)
                     onDone (std::move (*snap));
+                return;
+            }
         }
         catch (...) {}
+
+        if (onFailed)
+            onFailed (networkError);
     });
 }
 
@@ -137,7 +146,8 @@ void ProfileService::refreshSessionAsync (const UserSession& session,
 std::optional<ProfileSnapshot> ProfileService::fetchAndStoreProfile (const HttpClient& http,
                                                                      SessionStore& store,
                                                                      BackendLogger& logger,
-                                                                     const UserSession& session)
+                                                                     const UserSession& session,
+                                                                     bool* networkError)
 {
     if (session.isGuest || session.accessToken.isEmpty())
         return std::nullopt;
@@ -147,6 +157,9 @@ std::optional<ProfileSnapshot> ProfileService::fetchAndStoreProfile (const HttpC
 
     if (! response.isSuccess())
     {
+        if (networkError != nullptr)
+            *networkError = response.networkError;
+
         logger.warn ("Session sync failed: " + response.describe());
         return std::nullopt;
     }

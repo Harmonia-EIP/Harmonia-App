@@ -13,7 +13,9 @@
 #pragma once
 
 #include <juce_gui_basics/juce_gui_basics.h>
+#include <functional>
 #include "../themes/HarmoniaPalette.h"
+#include "LockableControl.h"
 
 /**
  * @class SectionPanel
@@ -28,9 +30,12 @@
  *
  * It provides a hardware-inspired interface style.
  */
-class SectionPanel : public juce::Component
+class SectionPanel : public juce::Component,
+                     public juce::TooltipClient
 {
 public:
+    /** Verrouillage de toute la section (mode Refine) : point en haut à droite du panneau. */
+    enum class LockState { None, Some, All };
     SectionPanel (const juce::String& titleText,
                   juce::Colour tintCol = HarmoniaPalette::accent)
         : title (titleText), tint (tintCol)
@@ -87,9 +92,42 @@ public:
                     titleArea.withTrimmedLeft (12),
                     juce::Justification::centredLeft);
 
+        // trait sous le titre : 3 px plus bas qu'avant, pour respirer sous le titre et le cadenas
         g.setColour (tint.withAlpha (0.30f));
-        g.fillRect (juce::Rectangle<float> (16.0f, 24.0f,
+        g.fillRect (juce::Rectangle<float> (16.0f, 27.0f,
                                             (float) getWidth() - 32.0f, 1.0f));
+
+        if (sectionLockVisible)
+            paintSectionLock (g);
+    }
+
+    /** Cadenas de section (mode Refine), un peu plus grand que ceux des paramètres :
+        - rien de gardé  : ouvert, discret ;
+        - une partie     : ouvert, corps rempli à moitié ;
+        - tout gardé     : fermé, plein (comme le cadenas d'un paramètre verrouillé). */
+    void paintSectionLock (juce::Graphics& g) const
+    {
+        const auto area = getSectionLockBounds().withSizeKeepingCentre (10.0f, 12.0f);
+
+        if (lockState == LockState::All)
+        {
+            LockableControl::drawPadlock (g, area, true, HarmoniaPalette::textPrimary);
+            return;
+        }
+
+        const auto colour = lockState == LockState::Some ? HarmoniaPalette::textPrimary
+                                                         : HarmoniaPalette::textMuted.withAlpha (0.55f);
+        LockableControl::drawPadlock (g, area, false, colour);
+
+        if (lockState == LockState::Some)
+        {
+            // même géométrie que le corps dessiné par drawPadlock (45 % du haut = anse)
+            const float bodyTop = area.getY() + area.getHeight() * 0.45f;
+            const juce::Rectangle<float> body (area.getX(), bodyTop, area.getWidth(), area.getBottom() - bodyTop);
+
+            g.setColour (colour);
+            g.fillRoundedRectangle (body.withTrimmedTop (body.getHeight() * 0.5f).reduced (0.6f), 1.2f);
+        }
     }
 
     juce::Rectangle<int> getContentBounds() const
@@ -103,7 +141,71 @@ public:
 
     juce::Colour getTint() const noexcept { return tint; }
 
+    //==========================================================================
+    // Point de section (mode Refine) : un clic garde / libère tous les paramètres du panneau.
+    // Le panneau ne connaît pas ses contrôles : le MainComponent calcule l'état et réagit.
+
+    /** Clic sur le point : le parent verrouille tout (ou libère tout si tout est déjà gardé). */
+    std::function<void()> onSectionLockClicked;
+
+    /** Visible en mode Refine seulement, et si la section a des paramètres verrouillables. */
+    void setSectionLockVisible (bool visible)
+    {
+        if (sectionLockVisible == visible)
+            return;
+
+        sectionLockVisible = visible;
+        if (! visible)
+            setMouseCursor (juce::MouseCursor::NormalCursor);
+        repaint();
+    }
+
+    bool isSectionLockVisible() const noexcept { return sectionLockVisible; }
+
+    void setSectionLockState (LockState s)
+    {
+        if (lockState == s)
+            return;
+
+        lockState = s;
+        repaint();
+    }
+
+    LockState getSectionLockState() const noexcept { return lockState; }
+
+    /** Zone cliquable du point (un peu plus grande que le point lui-même). */
+    juce::Rectangle<float> getSectionLockBounds() const
+    {
+        return juce::Rectangle<float> (16.0f, 16.0f)
+                   .withCentre ({ (float) getWidth() - 22.0f, 16.0f });
+    }
+
+    void mouseDown (const juce::MouseEvent& e) override
+    {
+        if (sectionLockVisible && getSectionLockBounds().contains (e.position) && onSectionLockClicked)
+            onSectionLockClicked();
+    }
+
+    void mouseMove (const juce::MouseEvent& e) override
+    {
+        setMouseCursor (sectionLockVisible && getSectionLockBounds().contains (e.position)
+                            ? juce::MouseCursor::PointingHandCursor
+                            : juce::MouseCursor::NormalCursor);
+    }
+
+    juce::String getTooltip() override
+    {
+        if (! sectionLockVisible || ! getSectionLockBounds().contains (getMouseXYRelative().toFloat()))
+            return {};
+
+        return lockState == LockState::All ? "Release every parameter of this section"
+                                           : "Keep every parameter of this section (Refine)";
+    }
+
 private:
     juce::String title;
     juce::Colour tint;
+
+    bool sectionLockVisible = false;
+    LockState lockState = LockState::None;
 };

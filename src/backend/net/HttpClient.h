@@ -38,6 +38,7 @@ struct HttpResponse
     std::string body;
 
     bool networkError = false;           // pas d'Internet, DNS, timeout, serveur inaccessible...
+    bool timedOut = false;               // le serveur n'a pas répondu dans le délai (cas particulier de networkError)
     int networkErrorCode = 0;
     juce::String networkErrorMessage;
 

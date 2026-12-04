@@ -32,8 +32,15 @@
 
 class AuthService;
 class ProfileService;
+class PresetService;
 
-class BackendManager
+/**
+ * Toujours créé par std::make_shared (voir HarmoniaAudioProcessor) : un thread de fond
+ * garde une copie (shared_from_this()) et le backend vit jusqu'à la fin de la requête,
+ * même si la fenêtre se ferme, qu'on se déconnecte ou que le plugin est retiré entre-temps.
+ * Ne jamais capturer `this` (un composant) ni une référence au backend dans un thread.
+ */
+class BackendManager : public std::enable_shared_from_this<BackendManager>
 {
 public:
     BackendManager();
@@ -87,7 +94,9 @@ public:
     ProfileResult getProfile();
 
     /** Resync de la session depuis GET /profile/me, sur un thread de fond. */
-    void syncProfileParamsInBackground (const UserSession& session, std::function<void (ProfileSnapshot)> onDone);
+    /** onFailed (optionnel, thread de fond) : profil non chargé ; true = serveur injoignable. */
+    void syncProfileParamsInBackground (const UserSession& session, std::function<void (ProfileSnapshot)> onDone,
+                                        std::function<void (bool networkError)> onFailed = {});
 
     /** Palette, bloquant. Refuse invités et palettes invalides. */
     ProfileResult updatePalette (const juce::StringArray& colours, int slot);
@@ -102,6 +111,18 @@ public:
     void resetPaletteSyncState (const juce::StringArray& colours, int slot);
 
     bool deleteHistoryEntry (int entryId);
+
+    // =========================================================
+    // PRESETS (« My presets », liste commune avec le site) — bloquant, thread de fond
+    // =========================================================
+
+    PresetListResult fetchLibrary();
+    PresetListResult fetchSharedWithMe();
+    PresetResult     fetchPreset (int presetId);
+    PresetResult     savePreset (const juce::String& name, const std::map<juce::String, float>& parameters,
+                                 const juce::String& modelId = {}, const juce::String& modelName = {});
+    bool             removePreset (const SavedPreset& preset);
+
     bool clearHistory();
     bool touchHistoryEntry (int entryId);
 
@@ -126,4 +147,5 @@ private:
     std::unique_ptr<AuthService>    authService;
     std::unique_ptr<ProfileService> profileService;
     std::unique_ptr<AiService>      aiService;
+    std::unique_ptr<PresetService>  presetService;
 };

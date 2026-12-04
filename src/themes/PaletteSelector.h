@@ -2,6 +2,7 @@
 
 #include <array>
 #include <functional>
+#include <optional>
 #include <juce_gui_basics/juce_gui_basics.h>
 #include <juce_gui_extra/juce_gui_extra.h>   // juce::ColourSelector
 #include "HarmoniaPalette.h"
@@ -114,10 +115,10 @@ public:
     HarmoniaPalette::Theme getCurrentTheme() const { return HarmoniaPalette::Theme::Custom; }
 
     std::function<void()> onThemeUpdated;
+    std::function<void()> onEditorClosed;   // bulle de couleur fermée : le parent rend le clavier
 
-private:
     //==========================================================================
-    // Contenu de la CallOutBox : sélecteur de couleur + champ hex
+    // Contenu de la CallOutBox : sélecteur de couleur + champ hex (public pour les tests)
     class Picker : public juce::Component,
                    private juce::ChangeListener
     {
@@ -145,7 +146,15 @@ private:
             setSize (240, 240);
         }
 
-        ~Picker() override { selector.removeChangeListener (this); }
+        ~Picker() override
+        {
+            selector.removeChangeListener (this);
+
+            if (onClosed)   // la bulle se ferme
+                onClosed();
+        }
+
+        std::function<void()> onClosed;
 
         void resized() override
         {
@@ -160,38 +169,58 @@ private:
     private:
         static juce::String toHex (juce::Colour c) { return "#" + c.toDisplayString (false); }
 
-        void applyHex()
+        /** Couleur décrite par le texte ("#00aaff", "00aaff", "#0af"), ou rien si incomplet. */
+        static std::optional<juce::Colour> parseHex (const juce::String& text)
         {
-            auto t = hexEditor.getText().trim().removeCharacters ("#");
+            auto t = text.trim().removeCharacters ("#");
 
             if (t.length() != 6 && t.length() != 3)
-                return;                                   // pas encore un code valide
+                return std::nullopt;                      // pas encore un code valide
 
             if (t.length() == 3)                          // #0af -> #00aaff
                 t = t.substring (0, 1) + t.substring (0, 1)
                   + t.substring (1, 2) + t.substring (1, 2)
                   + t.substring (2, 3) + t.substring (2, 3);
 
+            return juce::Colour::fromString ("ff" + t);
+        }
+
+        void applyHex()
+        {
             // déclenche changeListenerCallback -> onColour
-            selector.setCurrentColour (juce::Colour::fromString ("ff" + t));
+            if (const auto c = parseHex (hexEditor.getText()))
+                selector.setCurrentColour (*c);
         }
 
         void changeListenerCallback (juce::ChangeBroadcaster*) override
         {
             const auto c = selector.getCurrentColour();
 
-            if (! hexEditor.hasKeyboardFocus (true))      // ne pas écraser ce que l'utilisateur tape
+            // Le champ suit le carré et le curseur de teinte en direct. On ne le réécrit pas
+            // s'il décrit déjà cette couleur : c'est ce que l'utilisateur vient de taper
+            // (on garderait sinon "#00AAFF" à la place de son "#0af", et le curseur sauterait).
+            // (Avant : jamais mis à jour tant que le champ avait le focus, donc presque jamais.)
+            if (parseHex (hexEditor.getText()) != std::optional<juce::Colour> (c))
                 hexEditor.setText (toHex (c), false);
 
             if (onColour)
                 onColour (c);
         }
 
+    public:
+        /** Pour les tests : le sélecteur de couleur et le champ hex. */
+        juce::ColourSelector& getSelector() noexcept { return selector; }
+        juce::TextEditor&     getHexEditor() noexcept { return hexEditor; }
+
+    private:
+
         juce::ColourSelector selector;
         juce::Label hexLabel;
         juce::TextEditor hexEditor;
         std::function<void (juce::Colour)> onColour;
     };
+
+private:
 
     //==========================================================================
     void openEditor()
@@ -206,6 +235,12 @@ private:
                 safe->slotColours[(size_t) safe->activeSlot] = c;   // modifie la pastille active
                 safe->applyActiveSlot();
             });
+
+        picker->onClosed = [safe = juce::Component::SafePointer<PaletteSelector> (this)]
+        {
+            if (safe != nullptr && safe->onEditorClosed)
+                safe->onEditorClosed();
+        };
 
         juce::CallOutBox::launchAsynchronously (std::move (picker),
                                                 getScreenBounds().withLeft (getScreenX() + (int) getDotsWidth()),

@@ -18,6 +18,17 @@ namespace
         if (field == "email")
             return BackendStrings::InvalidEmail;
 
+        // prompt de plus de PROMPT_MAX_LENGTH caractères (schemas/ai.py du backend)
+        if (field == "prompt" && type == "string_too_long")
+        {
+            int maxLength = 0;
+
+            if (f.contains ("ctx") && f["ctx"].is_object())
+                maxLength = JsonUtil::getInt (f["ctx"], "max_length", 0);
+
+            return BackendStrings::promptTooLong (maxLength);
+        }
+
         if (field == "password" && type == "string_too_short")
         {
             int minLength = 0;
@@ -27,6 +38,15 @@ namespace
 
             return BackendStrings::passwordTooShort (minLength);
         }
+
+        if (field == "password")   // trop long (limite bcrypt : 72 octets)
+            return Strings::Signup::PasswordTooLong;
+
+        if (field == "username")   // longueur ou caractère interdit
+            return "Username: " + Strings::Signup::UsernameRule;
+
+        if ((field == "first_name" || field == "last_name") && type == "string_too_long")
+            return Strings::Signup::NameTooLong;
 
         if (type == "missing")
             return BackendStrings::MissingField;
@@ -43,7 +63,8 @@ ApiError parseApiError (const HttpResponse& response)
     if (response.networkError)
     {
         error.kind    = ApiError::Kind::Network;
-        error.message = Strings::Errors::NetworkError;
+        error.message = response.timedOut ? BackendStrings::Timeout       // serveur trop lent (IA figée...)
+                                          : Strings::Errors::NetworkError; // pas de connexion
         return error;
     }
 

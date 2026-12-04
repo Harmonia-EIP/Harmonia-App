@@ -2,6 +2,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 #include <functional>
+#include <memory>
 #include <vector>
 
 #include "ModelMenuLookAndFeel.h"
@@ -15,6 +16,15 @@ class ModelPicker : public juce::Component,
 {
 public:
     ModelPicker() { setMouseCursor (juce::MouseCursor::PointingHandCursor); }
+
+    /** Menu encore ouvert (déconnexion, fenêtre fermée...) : on le ferme avant de disparaître. */
+    ~ModelPicker() override
+    {
+        if (menuOpen)
+            juce::PopupMenu::dismissAllActiveMenus();
+    }
+
+    bool isMenuOpen() const noexcept { return menuOpen; }
 
     // Étincelle à 4 branches de la capsule (réutilisée par les cartes d'historique)
     static juce::Path sparkle (juce::Point<float> centre, float outer, float inner, float rotation = 0.0f);
@@ -37,9 +47,19 @@ public:
     }
 
     std::function<void()> onChange;
+    std::function<void()> onMenuClosed;   // menu fermé (choix ou non) : le parent rend le clavier
 
     void paint (juce::Graphics&) override;
     void mouseDown (const juce::MouseEvent&) override { if (interactive) showMenu(); }
+
+    /** Toujours le nom complet du modèle (la capsule peut le tasser) ; sinon le texte fixé (invité...). */
+    juce::String getTooltip() override
+    {
+        if (interactive && ! items.empty())
+            return "AI model: " + getSelectedName() + " (click to change)";
+
+        return SettableTooltipClient::getTooltip();
+    }
 
 private:
     struct Item { juce::String name; int id; };
@@ -49,7 +69,9 @@ private:
     juce::String getSelectedName() const;
 
     std::vector<Item> items;
-    ModelMenuLookAndFeel menuLnF;
+    /** Partagé avec le menu ouvert (capturé par son callback) : le menu garde son
+        look-and-feel même si ce ModelPicker est détruit pendant qu'il est affiché. */
+    std::shared_ptr<ModelMenuLookAndFeel> menuLnF = std::make_shared<ModelMenuLookAndFeel>();
     juce::String placeholder;
     int selectedId = 0;
     bool menuOpen = false;

@@ -90,8 +90,8 @@ L'accent sert directement de couleur de texte (valeurs, titres de section). La r
 | Pastille | Couleur | Ratio sur `panelTop` |
 |---|---|---|
 | 1 | `#00D4FF` cyan | 7,62 |
-| 2 | `#7B8CFF` violet | 4,52 (la limite basse) |
-| 3 | `#9AA5B8` gris bleuté | 5,43 |
+| 2 | `#B884FF` violet | 5,00 |
+| 3 | `#D4D8DE` gris clair | 9,43 |
 
 Pour changer une couleur par défaut (`HarmoniaPalette::defaultSlots`), choisis-en une d'au moins 4,5:1 sur `#2A2F35`.
 
@@ -100,6 +100,8 @@ Pour changer une couleur par défaut (`HarmoniaPalette::defaultSlots`), choisis-
 ## 3. Résultats avec les 3 couleurs par défaut
 
 Les ratios ont été calculés avec les formules ci-dessus, sur les couleurs exactes du code.
+
+> Ce tableau a été calculé avec les anciennes pastilles 2 et 3 (`#7B8CFF`, `#9AA5B8`). Les nouvelles (`#B884FF`, `#D4D8DE`) sont plus lumineuses : sur ces fonds sombres, chaque ratio est au moins aussi bon que celui indiqué.
 
 | Élément | Taille | Cyan `00D4FF` | Violet `7B8CFF` | Gris `9AA5B8` |
 |---|---|---|---|---|
