@@ -235,8 +235,8 @@ namespace HarmoniaPalette
     inline const std::array<juce::Colour, 3> defaultSlots
     {
         juce::Colour (0xFF00D4FF),   // 1 : bleu cyan
-        juce::Colour (0xFF7B8CFF),   // 2 : violet / bleu foncé
-        juce::Colour (0xFF9AA5B8)    // 3 : gris bleuté
+        juce::Colour (0xFFB884FF),   // 2 : violet
+        juce::Colour (0xFFD4D8DE)    // 3 : gris clair
     };
 
     // ── CUSTOM ACCENT ─────────────────────────────────────────────────────
