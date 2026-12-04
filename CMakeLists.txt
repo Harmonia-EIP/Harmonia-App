@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.15)
 
 # =========================
-# VERSION (voir docs/RELEASING.md)
+# VERSION (voir RELEASING.md)
 # =========================
 # MAJEUR.MINEUR : changés à la main, dans une PR, quand on le décide.
 # PATCH : calculé par le CI au déploiement (nombre de merges sur main depuis le dernier

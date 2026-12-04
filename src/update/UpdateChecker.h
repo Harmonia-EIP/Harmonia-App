@@ -5,7 +5,7 @@
 #include <functional>
 
 /**
- * Mise à jour du plugin (voir docs/RELEASING.md).
+ * Mise à jour du plugin (voir RELEASING.md).
  *
  * Le CI publie à chaque déploiement, à côté des zips :
  *   https://harmonia-eip.com/downloads/latest.json

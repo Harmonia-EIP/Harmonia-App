@@ -210,7 +210,7 @@ private:
     /** evenFromOwnTextField : true reprend le focus même au prompt (requête lancée...). */
     void focusKeyboardSoon (bool evenFromOwnTextField = true);
 
-    // Mise à jour (docs/RELEASING.md) : latest.json lu en fond, pastille dans le header,
+    // Mise à jour (RELEASING.md) : latest.json lu en fond, pastille dans le header,
     // fenêtre par-dessus l'interface (ouverte d'office si la mise à jour est obligatoire)
     void checkForUpdatesAsync();
     void showUpdateDialog();
