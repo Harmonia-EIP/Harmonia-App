@@ -217,17 +217,13 @@ HeaderComponent::HeaderComponent (const UserSession& s, AIModelList initialModel
     logoButton.setTooltip ("Refine mode (coming soon)");
     addAndMakeVisible (actionButton);
 
-    // Logo chargé directement ici (plus besoin de setLogo depuis le parent)
+    // Toujours le logo Harmonia dans la barre (l'avatar du compte n'est affiché que sur le site)
     {
         auto img = juce::ImageCache::getFromMemory (BinaryData::harmonia_logo_png,
                                                     BinaryData::harmonia_logo_pngSize);
         jassert (img.isValid());
-        defaultLogo = img;
         logoButton.setLogo (img);
     }
-
-    // Avatar du compte : invité ou pas d'avatar -> le logo Harmonia reste
-    setAvatarUrl (session.avatarUrl);
 
     // Clic ailleurs que sur la barre => le curseur disparaît et le placeholder revient
     juce::Desktop::getInstance().addGlobalMouseListener (this);
@@ -249,44 +245,6 @@ HeaderComponent::HeaderComponent (const UserSession& s, AIModelList initialModel
 HeaderComponent::~HeaderComponent()
 {
     juce::Desktop::getInstance().removeGlobalMouseListener (this);
-}
-
-void HeaderComponent::setAvatarUrl (const juce::String& rawUrl)
-{
-    const auto url = session.isGuest ? juce::String() : rawUrl.trim();
-
-    if (url == currentAvatarUrl)
-        return;
-
-    currentAvatarUrl = url;
-    const int requestId = ++avatarRequestId;
-
-    // Pas d'avatar (ou supprimé depuis le site) : logo Harmonia
-    if (! AvatarLoader::isUsableUrl (url))
-    {
-        logoButton.setLogo (defaultLogo);
-        return;
-    }
-
-    // Déjà en cache : affiché tout de suite, sans flash du logo
-    const auto cached = AvatarLoader::loadFromCache (url);
-
-    if (cached.isValid())
-    {
-        logoButton.setLogo (cached);
-        return;
-    }
-
-    logoButton.setLogo (defaultLogo);   // le temps du téléchargement
-
-    AvatarLoader::fetchAsync (url,
-        [safe = juce::Component::SafePointer<HeaderComponent> (this), requestId] (juce::Image img)
-        {
-            if (safe == nullptr || ! img.isValid() || safe->avatarRequestId != requestId)
-                return;
-
-            safe->logoButton.setLogo (img);
-        });
 }
 
 //==============================================================================

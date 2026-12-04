@@ -12,7 +12,6 @@
 #include "../backend/BackendPalette.h"
 #include "../backend/BackendTypes.h"
 #include "../tools/Alert.h"
-#include "../tools/AvatarLoader.h"
 #include "../config/AiConfig.h"
 
 #include "header_components/HeaderColours.h"
@@ -88,8 +87,6 @@ public:
     void setPromptText (const juce::String& text);
     void restoreSlot (int slot);
     void reapplyTheme();
-
-    void setAvatarUrl (const juce::String& url);
 
     /** Pseudo affiché en haut à gauche (mis à jour quand le profil revient du serveur). */
     void setUsername (const juce::String& username);
@@ -187,10 +184,6 @@ public:
     std::function<void()> onUpdateClicked;
 
 private:
-
-    juce::Image  defaultLogo;
-    juce::String currentAvatarUrl;
-    int          avatarRequestId = 0;
 
     void timerCallback() override;
 

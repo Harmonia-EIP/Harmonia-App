@@ -28,7 +28,7 @@ struct UserSession
 
     juce::String pseudo;
     juce::String email;
-    juce::String avatarUrl;             // vide = pas d'avatar -> logo Harmonia
+    juce::String avatarUrl;             // affiché sur le site seulement (le plugin garde le logo)
     juce::String accessToken;
     juce::Time   expiresAt;
 
