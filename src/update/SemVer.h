@@ -4,7 +4,7 @@
 #include <array>
 
 /**
- * Version MAJEUR.MINEUR.PATCH, comparable (voir docs/RELEASING.md).
+ * Version MAJEUR.MINEUR.PATCH, comparable (voir RELEASING.md).
  *
  *   SemVer::parse ("1.4.12") < SemVer::parse ("1.10.0")   // true : comparé nombre par nombre
  *

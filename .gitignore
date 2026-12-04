@@ -7,5 +7,7 @@ html/
 latex/
 .bak
 docs/
-installer/
+installer/*
+!installer/Harmonia.iss
+!installer/release-info.json.in
 test-plugin-harmonia/

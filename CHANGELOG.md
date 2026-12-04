@@ -25,7 +25,7 @@ Details
 - Versions older than `min_version` get a mandatory "Update required" pop-up.
 
 Infra / CI
-Single version number in `CMakeLists.txt`: MAJOR.MINOR set by hand, PATCH computed by the CI on each merge to main (see `docs/RELEASING.md`).
+Single version number in `CMakeLists.txt`: MAJOR.MINOR set by hand, PATCH computed by the CI on each merge to main (see `RELEASING.md`).
 Windows installer (Inno Setup, `installer/Harmonia.iss`): app in Program Files, VST3 in the standard VST3 folder.
 `build-deploy.yml` builds the installer and publishes `HarmoniaSetup.exe` + `latest.json` (version, minimum version, notes, SHA-256) next to the zips; `latest.json` is moved last.
 Tests: update check (versions, `latest.json`), presets mapping, keyboard focus.

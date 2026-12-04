@@ -30,7 +30,7 @@ jobs:
         uses: ilammy/msvc-dev-cmd@v1
 
       # PATCH = nombre de merges sur main depuis le dernier changement de
-      # HARMONIA_VERSION_MAJOR / MINOR dans CMakeLists.txt (docs/RELEASING.md)
+      # HARMONIA_VERSION_MAJOR / MINOR dans CMakeLists.txt (RELEASING.md)
       - name: Version patch
         id: version
         shell: bash
