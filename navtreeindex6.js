@@ -1,11 +1,5 @@
 var NAVTREEINDEX6 =
 {
-"classPitchEnv.html#aee47e077d164f117f4cedc6057c6253c":[1,0,79,5],
-"classPitchEnv.html#aeffc60c6f374f57dc3be1ceb24255396":[1,0,79,9],
-"classPresetLabel.html":[1,0,81],
-"classPresetLabel.html#a31852dc9d64c81ca882d9f6e0e8d1500":[1,0,81,0],
-"classPresetService.html":[1,0,84],
-"classPresetService.html#a460b692010b8cfd99d30baf951ad212c":[1,0,84,7],
 "classPresetService.html#a5436efcdbf51766f72e318b56627061a":[1,0,84,2],
 "classPresetService.html#a5ad2a3bdcb7c9761e7c1a560e6e94910":[1,0,84,6],
 "classPresetService.html#a5b3f8fed0e48164a2768d586c8bd5d28":[1,0,84,3],
@@ -168,13 +162,13 @@ var NAVTREEINDEX6 =
 "classTooltipVeil.html#a832f435fc6dfac1effa96c41ddcefe41":[1,0,99,2],
 "classTooltipVeil.html#aa915db81cfe49f2cbef044794daae79d":[1,0,99,1],
 "classTooltipVeil.html#af5fc21f43c1d89e8bfd3b437f981c8e1":[1,0,99,0],
-"classTooltips_1_1Window.html":[0,0,30,0],
+"classTooltips_1_1Window.html":[0,0,29,0],
 "classTooltips_1_1Window.html":[1,0,6,0],
-"classTooltips_1_1Window.html#a20d1524ccde85b7eb49082e879308929":[0,0,30,0,2],
+"classTooltips_1_1Window.html#a20d1524ccde85b7eb49082e879308929":[0,0,29,0,2],
 "classTooltips_1_1Window.html#a20d1524ccde85b7eb49082e879308929":[1,0,6,0,2],
-"classTooltips_1_1Window.html#a4f8aa91501cefbcd34dfa4e98b171e30":[0,0,30,0,0],
+"classTooltips_1_1Window.html#a4f8aa91501cefbcd34dfa4e98b171e30":[0,0,29,0,0],
 "classTooltips_1_1Window.html#a4f8aa91501cefbcd34dfa4e98b171e30":[1,0,6,0,0],
-"classTooltips_1_1Window.html#ac59f4bc52b8ee970c802e1934f84be93":[0,0,30,0,1],
+"classTooltips_1_1Window.html#ac59f4bc52b8ee970c802e1934f84be93":[0,0,29,0,1],
 "classTooltips_1_1Window.html#ac59f4bc52b8ee970c802e1934f84be93":[1,0,6,0,1],
 "classTuningState.html":[1,0,100],
 "classTuningState.html#a6a7eca818882ed4d29a6acfce581d90d":[1,0,100,0],
@@ -249,5 +243,11 @@ var NAVTREEINDEX6 =
 "classUpdateDialog_1_1PillButton.html":[1,0,102,0],
 "classUpdateDialog_1_1PillButton.html#a04a0d7c1c529e2101a4b4997fb7fd0ba":[1,0,102,0,1],
 "classUpdateDialog_1_1PillButton.html#a38ddef69b48a7f704f2fcddfee23b9bd":[1,0,102,0,6],
-"classUpdateDialog_1_1PillButton.html#a76ced9bdcfe92a8810a1222ec47598d7":[1,0,102,0,4]
+"classUpdateDialog_1_1PillButton.html#a76ced9bdcfe92a8810a1222ec47598d7":[1,0,102,0,4],
+"classUpdateDialog_1_1PillButton.html#a8bdef537507671e063b3c6ae4ae75dd0":[1,0,102,0,0],
+"classUpdateDialog_1_1PillButton.html#a8bdef537507671e063b3c6ae4ae75dd0a074de7e7c226d5c60f8af14c20725352":[1,0,102,0,0,0],
+"classUpdateDialog_1_1PillButton.html#a8bdef537507671e063b3c6ae4ae75dd0a0c7d6cf19426e01dcfa32434828ed266":[1,0,102,0,0,1],
+"classUpdateDialog_1_1PillButton.html#a8bdef537507671e063b3c6ae4ae75dd0a97e7c9a7d06eac006a28bf05467fcc8b":[1,0,102,0,0,2],
+"classUpdateDialog_1_1PillButton.html#a8f3097bbf937774a2ff249327e4c5889":[1,0,102,0,3],
+"classUpdateDialog_1_1PillButton.html#ac6e53ab405b024995f57000224027aef":[1,0,102,0,5]
 };

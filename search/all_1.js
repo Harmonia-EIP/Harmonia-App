@@ -156,10 +156,6 @@ var searchData=
   ['authservice_2eh_153',['AuthService.h',['../AuthService_8h.html',1,'']]],
   ['available_154',['available',['../structUpdateChecker_1_1Info.html#ac9c807051a5a59399bc17599ebb3edf8',1,'UpdateChecker::Info']]],
   ['availablerangesize_155',['availableRangeSize',['../namespaceAppConfig_1_1Synth.html#a83b8dd3842f0445ea84da288d874ce43',1,'AppConfig::Synth']]],
-  ['avatarloader_156',['AvatarLoader',['../namespaceAvatarLoader.html',1,'']]],
-  ['avatarloader_2eh_157',['AvatarLoader.h',['../AvatarLoader_8h.html',1,'']]],
-  ['avatarpx_158',['avatarPx',['../namespaceAvatarLoader.html#abc5d8e44ca761460d8d5ebc6976ff2ca',1,'AvatarLoader']]],
-  ['avatarrequestid_159',['avatarRequestId',['../classHeaderComponent.html#a68f1acd8395479e38f46022a33fddba0',1,'HeaderComponent']]],
-  ['avatarurl_160',['avatarUrl',['../structUserSession.html#ac74126c9559c56f52401c666471272d5',1,'UserSession::avatarUrl'],['../structUserProfile.html#a8a9d6fc2c5f33b451639aff5092633c8',1,'UserProfile::avatarUrl']]],
-  ['azerty_161',['Azerty',['../classHarmoniaKeyboard.html#a08dbd02f900db7eaf33140bca2939165af957c3b748aa5d068f8d9f7f320ca1c3',1,'HarmoniaKeyboard']]]
+  ['avatarurl_156',['avatarUrl',['../structUserSession.html#ac74126c9559c56f52401c666471272d5',1,'UserSession::avatarUrl'],['../structUserProfile.html#a8a9d6fc2c5f33b451639aff5092633c8',1,'UserProfile::avatarUrl']]],
+  ['azerty_157',['Azerty',['../classHarmoniaKeyboard.html#a08dbd02f900db7eaf33140bca2939165af957c3b748aa5d068f8d9f7f320ca1c3',1,'HarmoniaKeyboard']]]
 ];

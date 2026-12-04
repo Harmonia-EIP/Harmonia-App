@@ -1,11 +1,5 @@
 var NAVTREEINDEX5 =
 {
-"classMainComponent.html#a340504f7f9f556b0b535016e23a4465f":[1,0,69,38],
-"classMainComponent.html#a363e9998d814df6754bd2279a3b7e147":[1,0,69,96],
-"classMainComponent.html#a37b119a54837beb753857f331ed6dffe":[1,0,69,54],
-"classMainComponent.html#a381f9c90aeb6319e092bbb0477da0541":[1,0,69,55],
-"classMainComponent.html#a3861168103f7c69d6c00567efb5a6469":[1,0,69,2],
-"classMainComponent.html#a39638816c16ba61e627a72c2f02d6737":[1,0,69,116],
 "classMainComponent.html#a3a3c5ab0871264d94dec43b7723c67a7":[1,0,69,73],
 "classMainComponent.html#a3ac474695856b816a4a5cabdc4ece74a":[1,0,69,52],
 "classMainComponent.html#a3dce0311e6189a43fb633a41d448d8d9":[1,0,69,76],
@@ -249,5 +243,11 @@ var NAVTREEINDEX5 =
 "classPitchEnv.html#acba1a800710f442fa84b9ed4cc0d2841":[1,0,79,0],
 "classPitchEnv.html#ade6dbb462a5bef3716e3e7e0a8675749":[1,0,79,12],
 "classPitchEnv.html#ae4d11f2168abeffb2466dded234d8ca1":[1,0,79,13],
-"classPitchEnv.html#ae988c0afe7dfec2062f437d2e2ddb912":[1,0,79,14]
+"classPitchEnv.html#ae988c0afe7dfec2062f437d2e2ddb912":[1,0,79,14],
+"classPitchEnv.html#aee47e077d164f117f4cedc6057c6253c":[1,0,79,5],
+"classPitchEnv.html#aeffc60c6f374f57dc3be1ceb24255396":[1,0,79,9],
+"classPresetLabel.html":[1,0,81],
+"classPresetLabel.html#a31852dc9d64c81ca882d9f6e0e8d1500":[1,0,81,0],
+"classPresetService.html":[1,0,84],
+"classPresetService.html#a460b692010b8cfd99d30baf951ad212c":[1,0,84,7]
 };

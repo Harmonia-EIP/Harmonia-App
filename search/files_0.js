@@ -18,6 +18,5 @@ var searchData=
   ['audioconfig_2eh_15',['AudioConfig.h',['../AudioConfig_8h.html',1,'']]],
   ['authpagelookandfeel_2eh_16',['AuthPageLookAndFeel.h',['../AuthPageLookAndFeel_8h.html',1,'']]],
   ['authservice_2ecpp_17',['AuthService.cpp',['../AuthService_8cpp.html',1,'']]],
-  ['authservice_2eh_18',['AuthService.h',['../AuthService_8h.html',1,'']]],
-  ['avatarloader_2eh_19',['AvatarLoader.h',['../AvatarLoader_8h.html',1,'']]]
+  ['authservice_2eh_18',['AuthService.h',['../AuthService_8h.html',1,'']]]
 ];

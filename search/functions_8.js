@@ -37,10 +37,9 @@ var searchData=
   ['istokenerror_34',['isTokenError',['../namespaceErrorCodes.html#afbe2fc462a3fbabec0744cacdb9173ad',1,'ErrorCodes']]],
   ['istop_35',['isTop',['../classHarmoniaAlert.html#ac4708abb428abed95c038b3339b9f540',1,'HarmoniaAlert']]],
   ['isunavailable_36',['isUnavailable',['../classHistoryPicker.html#aa8712cba335d83a71b0cda43bee26905',1,'HistoryPicker']]],
-  ['isusableurl_37',['isUsableUrl',['../namespaceAvatarLoader.html#a71baa644899703180eddf9328f2186d5',1,'AvatarLoader']]],
-  ['isvalidemail_38',['isValidEmail',['../namespaceSignupRules.html#a28168df41fa5cee4b74204f107ca49ba',1,'SignupRules']]],
-  ['isvalidhex_39',['isValidHex',['../namespacePaletteMapper.html#ac6d65112332c87bc3ec965297518c4a0',1,'PaletteMapper']]],
-  ['isvalidpalette_40',['isValidPalette',['../namespacePaletteMapper.html#a4f3827b0f1b060866f3e0b83fe8098d6',1,'PaletteMapper']]],
-  ['isvalidusername_41',['isValidUsername',['../namespaceSignupRules.html#a66d0a83566fdda1521f096b0c1ed4052',1,'SignupRules']]],
-  ['iswindowactive_42',['isWindowActive',['../classMainComponent.html#abcae60ddcb6e81cf86e227e4e406b8fc',1,'MainComponent']]]
+  ['isvalidemail_37',['isValidEmail',['../namespaceSignupRules.html#a28168df41fa5cee4b74204f107ca49ba',1,'SignupRules']]],
+  ['isvalidhex_38',['isValidHex',['../namespacePaletteMapper.html#ac6d65112332c87bc3ec965297518c4a0',1,'PaletteMapper']]],
+  ['isvalidpalette_39',['isValidPalette',['../namespacePaletteMapper.html#a4f3827b0f1b060866f3e0b83fe8098d6',1,'PaletteMapper']]],
+  ['isvalidusername_40',['isValidUsername',['../namespaceSignupRules.html#a66d0a83566fdda1521f096b0c1ed4052',1,'SignupRules']]],
+  ['iswindowactive_41',['isWindowActive',['../classMainComponent.html#abcae60ddcb6e81cf86e227e4e406b8fc',1,'MainComponent']]]
 ];

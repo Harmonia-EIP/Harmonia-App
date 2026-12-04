@@ -90,13 +90,12 @@ var searchData=
   ['istokenerror_87',['isTokenError',['../namespaceErrorCodes.html#afbe2fc462a3fbabec0744cacdb9173ad',1,'ErrorCodes']]],
   ['istop_88',['isTop',['../classHarmoniaAlert.html#ac4708abb428abed95c038b3339b9f540',1,'HarmoniaAlert']]],
   ['isunavailable_89',['isUnavailable',['../classHistoryPicker.html#aa8712cba335d83a71b0cda43bee26905',1,'HistoryPicker']]],
-  ['isusableurl_90',['isUsableUrl',['../namespaceAvatarLoader.html#a71baa644899703180eddf9328f2186d5',1,'AvatarLoader']]],
-  ['isvalidemail_91',['isValidEmail',['../namespaceSignupRules.html#a28168df41fa5cee4b74204f107ca49ba',1,'SignupRules']]],
-  ['isvalidhex_92',['isValidHex',['../namespacePaletteMapper.html#ac6d65112332c87bc3ec965297518c4a0',1,'PaletteMapper']]],
-  ['isvalidpalette_93',['isValidPalette',['../namespacePaletteMapper.html#a4f3827b0f1b060866f3e0b83fe8098d6',1,'PaletteMapper']]],
-  ['isvalidusername_94',['isValidUsername',['../namespaceSignupRules.html#a66d0a83566fdda1521f096b0c1ed4052',1,'SignupRules']]],
-  ['iswindowactive_95',['isWindowActive',['../classMainComponent.html#abcae60ddcb6e81cf86e227e4e406b8fc',1,'MainComponent']]],
-  ['item_96',['Item',['../structModelPicker_1_1Item.html',1,'ModelPicker']]],
-  ['items_97',['items',['../classHistoryPanel.html#a1f5cbb218d0f934166d09614d943bb25',1,'HistoryPanel::items'],['../classHistoryPicker.html#a88c0380cdd68b81dd5eae2229f083f75',1,'HistoryPicker::items'],['../classModelPicker.html#a299659ea24a94f728e8e29d1572db42f',1,'ModelPicker::items']]],
-  ['ix_5f_98',['ix_',['../classEnv.html#a6e78b6e741a25ea8920d93dad3fd2420',1,'Env::ix_'],['../classPitchEnv.html#a2a50e977db752cc27a76046b44cc81bf',1,'PitchEnv::ix_']]]
+  ['isvalidemail_90',['isValidEmail',['../namespaceSignupRules.html#a28168df41fa5cee4b74204f107ca49ba',1,'SignupRules']]],
+  ['isvalidhex_91',['isValidHex',['../namespacePaletteMapper.html#ac6d65112332c87bc3ec965297518c4a0',1,'PaletteMapper']]],
+  ['isvalidpalette_92',['isValidPalette',['../namespacePaletteMapper.html#a4f3827b0f1b060866f3e0b83fe8098d6',1,'PaletteMapper']]],
+  ['isvalidusername_93',['isValidUsername',['../namespaceSignupRules.html#a66d0a83566fdda1521f096b0c1ed4052',1,'SignupRules']]],
+  ['iswindowactive_94',['isWindowActive',['../classMainComponent.html#abcae60ddcb6e81cf86e227e4e406b8fc',1,'MainComponent']]],
+  ['item_95',['Item',['../structModelPicker_1_1Item.html',1,'ModelPicker']]],
+  ['items_96',['items',['../classHistoryPanel.html#a1f5cbb218d0f934166d09614d943bb25',1,'HistoryPanel::items'],['../classHistoryPicker.html#a88c0380cdd68b81dd5eae2229f083f75',1,'HistoryPicker::items'],['../classModelPicker.html#a299659ea24a94f728e8e29d1572db42f',1,'ModelPicker::items']]],
+  ['ix_5f_97',['ix_',['../classEnv.html#a6e78b6e741a25ea8920d93dad3fd2420',1,'Env::ix_'],['../classPitchEnv.html#a2a50e977db752cc27a76046b44cc81bf',1,'PitchEnv::ix_']]]
 ];

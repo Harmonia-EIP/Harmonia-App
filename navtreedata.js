@@ -67,20 +67,19 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ActionButton_8cpp.html",
-"Tunings_8h_source.html",
-"classEnv.html#a92456eb1480aab71a4bbd1554bb0122b",
-"classHeaderComponent.html#a18b26b52225fe4fc2897e4a7f94347d8",
-"classHiveLookAndFeel.html#a5b15cbace33004b18c4fbeb8983a86c6",
-"classMainComponent.html#a340504f7f9f556b0b535016e23a4465f",
-"classPitchEnv.html#aee47e077d164f117f4cedc6057c6253c",
-"classUpdateDialog_1_1PillButton.html#a8bdef537507671e063b3c6ae4ae75dd0",
-"dir_34810421262f5091393c2abc61e40141.html",
-"namespaceBackendStrings.html#a80b9db651c56ec11fb481ae02e2e8d3f",
-"namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fae531e4894fdad395e2b18e4a34141de0",
-"namespaceSignupRules.html#ad2b15c6e3c1dc6aeb2644024f0ee090b",
-"namespacemembers_vars_s.html",
-"structHistoryItem.html#a09ff427bb74128dab8a61c6026ac2f9e",
-"tuning_8h_source.html"
+"UIStyle_8h_source.html",
+"classEnv.html#a96759d8417abf455e1f509e6b026d215",
+"classHeaderComponent.html#a1d6a4468f97c466bf5ccf0448d9edadb",
+"classHiveLookAndFeel.html#acddecb1547df06a2a2f4769f196de870",
+"classMainComponent.html#a3a3c5ab0871264d94dec43b7723c67a7",
+"classPresetService.html#a5436efcdbf51766f72e318b56627061a",
+"classUpdateDialog_1_1PillButton.html#ad4bf41a4fe7ebf977be6d4b129ea49c6",
+"dir_958f6af5ee2582f546a0ac9a696a25e5.html",
+"namespaceBackendStrings.html#aeb874894b80c7b9c03e862711b3c3e4e",
+"namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667faf58a94f32b621d5a441e1ab404e9e8a3",
+"namespaceStrings_1_1Buttons.html#aa9235c360dd771d977f6811679315eb3",
+"porta_8cpp.html",
+"structHttpResponse.html#a1aab779a623a1ef029bd9a9a71327359"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

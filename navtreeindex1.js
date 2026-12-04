@@ -1,7 +1,5 @@
 var NAVTREEINDEX1 =
 {
-"Tunings_8h_source.html":[2,0,0,3,0,4],
-"UIStyle_8h.html":[2,0,0,2,4],
 "UIStyle_8h_source.html":[2,0,0,2,4],
 "UpdateBadge_8h.html":[2,0,0,6,0,27],
 "UpdateBadge_8h_source.html":[2,0,0,6,0,27],
@@ -249,5 +247,7 @@ var NAVTREEINDEX1 =
 "classEnv.html#a6acf423d01b1df8ff045daf68d100000":[1,0,29,20],
 "classEnv.html#a6e78b6e741a25ea8920d93dad3fd2420":[1,0,29,14],
 "classEnv.html#a86526bcc1aa02aa3853406b85783da21":[1,0,29,3],
-"classEnv.html#a88debff4aa59b20983482dbce68e677a":[1,0,29,10]
+"classEnv.html#a88debff4aa59b20983482dbce68e677a":[1,0,29,10],
+"classEnv.html#a92456eb1480aab71a4bbd1554bb0122b":[1,0,29,21],
+"classEnv.html#a95e1e6da1048f42a93c7e21cc1090d73":[1,0,29,4]
 };

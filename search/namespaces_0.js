@@ -16,6 +16,5 @@ var searchData=
   ['audioconfig_3a_3afilter_3a_3acutoff_13',['Cutoff',['../namespaceAudioConfig_1_1Filter_1_1Cutoff.html',1,'AudioConfig::Filter']]],
   ['audioconfig_3a_3afilter_3a_3aresonance_14',['Resonance',['../namespaceAudioConfig_1_1Filter_1_1Resonance.html',1,'AudioConfig::Filter']]],
   ['audioconfig_3a_3afrequency_15',['Frequency',['../namespaceAudioConfig_1_1Frequency.html',1,'AudioConfig']]],
-  ['audioconfig_3a_3avolume_16',['Volume',['../namespaceAudioConfig_1_1Volume.html',1,'AudioConfig']]],
-  ['avatarloader_17',['AvatarLoader',['../namespaceAvatarLoader.html',1,'']]]
+  ['audioconfig_3a_3avolume_16',['Volume',['../namespaceAudioConfig_1_1Volume.html',1,'AudioConfig']]]
 ];

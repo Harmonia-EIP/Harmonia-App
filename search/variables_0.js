@@ -67,7 +67,5 @@ var searchData=
   ['authservice_64',['authService',['../classBackendManager.html#a866da3ff1f66933df44f520cc708ab9e',1,'BackendManager']]],
   ['available_65',['available',['../structUpdateChecker_1_1Info.html#ac9c807051a5a59399bc17599ebb3edf8',1,'UpdateChecker::Info']]],
   ['availablerangesize_66',['availableRangeSize',['../namespaceAppConfig_1_1Synth.html#a83b8dd3842f0445ea84da288d874ce43',1,'AppConfig::Synth']]],
-  ['avatarpx_67',['avatarPx',['../namespaceAvatarLoader.html#abc5d8e44ca761460d8d5ebc6976ff2ca',1,'AvatarLoader']]],
-  ['avatarrequestid_68',['avatarRequestId',['../classHeaderComponent.html#a68f1acd8395479e38f46022a33fddba0',1,'HeaderComponent']]],
-  ['avatarurl_69',['avatarUrl',['../structUserSession.html#ac74126c9559c56f52401c666471272d5',1,'UserSession::avatarUrl'],['../structUserProfile.html#a8a9d6fc2c5f33b451639aff5092633c8',1,'UserProfile::avatarUrl']]]
+  ['avatarurl_67',['avatarUrl',['../structUserSession.html#ac74126c9559c56f52401c666471272d5',1,'UserSession::avatarUrl'],['../structUserProfile.html#a8a9d6fc2c5f33b451639aff5092633c8',1,'UserProfile::avatarUrl']]]
 ];

@@ -194,7 +194,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a3fb52afb4a983458cf58259ae1c7d50b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remet un texte dans la barre de prompt (chargement d'une entrée de l'historique).  <br /></td></tr>
 <tr class="memitem:a5b22414cba1f63cb02e4b2443c02a059" id="r_a5b22414cba1f63cb02e4b2443c02a059"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b22414cba1f63cb02e4b2443c02a059">restoreSlot</a> (int slot)</td></tr>
 <tr class="memitem:a7863886eb144d0113754dc7feb298c5f" id="r_a7863886eb144d0113754dc7feb298c5f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7863886eb144d0113754dc7feb298c5f">reapplyTheme</a> ()</td></tr>
-<tr class="memitem:aff18fab1fda9760b7f54ed5406a7d8f7" id="r_aff18fab1fda9760b7f54ed5406a7d8f7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff18fab1fda9760b7f54ed5406a7d8f7">setAvatarUrl</a> (const juce::String &amp;url)</td></tr>
 <tr class="memitem:a9f221d2931fc4eedebec60a2ae07e55f" id="r_a9f221d2931fc4eedebec60a2ae07e55f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f221d2931fc4eedebec60a2ae07e55f">setUsername</a> (const juce::String &amp;username)</td></tr>
 <tr class="memdesc:a9f221d2931fc4eedebec60a2ae07e55f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pseudo affiché en haut à gauche (mis à jour quand le profil revient du serveur).  <br /></td></tr>
 <tr class="memitem:a92c572f9e1043e2aa9e31aaa7ab34bef" id="r_a92c572f9e1043e2aa9e31aaa7ab34bef"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92c572f9e1043e2aa9e31aaa7ab34bef">getDisplayedUsername</a> () const</td></tr>
@@ -252,9 +251,6 @@ Private Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
-<tr class="memitem:a2dbdcdc021d933f290a40084347d6eb7" id="r_a2dbdcdc021d933f290a40084347d6eb7"><td class="memItemLeft" align="right" valign="top">juce::Image&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2dbdcdc021d933f290a40084347d6eb7">defaultLogo</a></td></tr>
-<tr class="memitem:a1cbf08a11fc15a3c6562bf73e8fc411d" id="r_a1cbf08a11fc15a3c6562bf73e8fc411d"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1cbf08a11fc15a3c6562bf73e8fc411d">currentAvatarUrl</a></td></tr>
-<tr class="memitem:a68f1acd8395479e38f46022a33fddba0" id="r_a68f1acd8395479e38f46022a33fddba0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68f1acd8395479e38f46022a33fddba0">avatarRequestId</a> = 0</td></tr>
 <tr class="memitem:aa19fc7692f717bd72ec2b6c776b7851a" id="r_aa19fc7692f717bd72ec2b6c776b7851a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa19fc7692f717bd72ec2b6c776b7851a">refineEnabled</a> = true</td></tr>
 <tr class="memitem:ab65c20be7ce6572d9a7347f5a927ab66" id="r_ab65c20be7ce6572d9a7347f5a927ab66"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structUserSession.html">UserSession</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab65c20be7ce6572d9a7347f5a927ab66">session</a></td></tr>
 <tr class="memitem:a72aa4edbe8991e9806dc533d3bebb644" id="r_a72aa4edbe8991e9806dc533d3bebb644"><td class="memItemLeft" align="right" valign="top"><a class="el" href="AiConfig_8h.html#a2a0cefbb9fa717ffd560776e4ae2cb0d">AIModelList</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72aa4edbe8991e9806dc533d3bebb644">models</a></td></tr>
@@ -999,23 +995,6 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="aff18fab1fda9760b7f54ed5406a7d8f7" name="aff18fab1fda9760b7f54ed5406a7d8f7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aff18fab1fda9760b7f54ed5406a7d8f7">&#9670;&#160;</a></span>setAvatarUrl()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void HeaderComponent::setAvatarUrl </td>
-          <td>(</td>
-          <td class="paramtype">const juce::String &amp;</td>          <td class="paramname"><span class="paramname"><em>url</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a47b17549526fb094b60dfe6402c81716" name="a47b17549526fb094b60dfe6402c81716"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a47b17549526fb094b60dfe6402c81716">&#9670;&#160;</a></span>setHistory()</h2>
 
@@ -1363,72 +1342,6 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">bool HeaderComponent::applyingServerPalette = false</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a68f1acd8395479e38f46022a33fddba0" name="a68f1acd8395479e38f46022a33fddba0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a68f1acd8395479e38f46022a33fddba0">&#9670;&#160;</a></span>avatarRequestId</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int HeaderComponent::avatarRequestId = 0</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a1cbf08a11fc15a3c6562bf73e8fc411d" name="a1cbf08a11fc15a3c6562bf73e8fc411d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1cbf08a11fc15a3c6562bf73e8fc411d">&#9670;&#160;</a></span>currentAvatarUrl</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">juce::String HeaderComponent::currentAvatarUrl</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a2dbdcdc021d933f290a40084347d6eb7" name="a2dbdcdc021d933f290a40084347d6eb7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2dbdcdc021d933f290a40084347d6eb7">&#9670;&#160;</a></span>defaultLogo</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">juce::Image HeaderComponent::defaultLogo</td>
         </tr>
       </table>
   </td>
