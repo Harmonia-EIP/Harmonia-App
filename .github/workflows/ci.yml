@@ -75,7 +75,7 @@ jobs:
       # Installe, met à jour et désinstalle pour de vrai, avec une mini-bibliothèque de sons
       - name: Install, update, uninstall
         shell: pwsh
-        run: installer/test_installer.ps1 build/Harmonia_artefacts/Release
+        run: packaging/test_windows_installer.ps1 build/Harmonia_artefacts/Release
 
       - name: Upload test report
         if: always()

@@ -20,7 +20,7 @@ Details
 Infra / CI
 macOS: `packaging/make_pkg.sh` builds `HarmoniaSetup.pkg` (VST3, app and sounds, universal). Minimum version of macOS set to 11.0 (`CMAKE_OSX_DEPLOYMENT_TARGET`), architectures chosen with `HARMONIA_OSX_ARCHITECTURES`.
 The sounds come from the `samples-1.0.0` release of Harmonia-AI, pinned in `packaging/sounds.json` and fetched by `packaging/fetch_sounds.py`. `latest.json` gains `sounds`, `windows_update` and `macos`. `packaging/README.txt` is the install guide, in English and French.
-Every PR installs Harmonia for real: on Windows, full installer, light update and uninstall (`installer/test_installer.ps1`); on macOS, the package and the launch of the app.
+Every PR installs Harmonia for real: on Windows, full installer, light update and uninstall (`packaging/test_windows_installer.ps1`); on macOS, the package and the launch of the app.
 Tests: chords beyond the number of voices on recorded instruments and on a 16-voice DX7 unison, preset, engine and folder changes during chords, one library for several instances, lack of memory. Also run with AddressSanitizer, UndefinedBehaviorSanitizer and ThreadSanitizer.
 
 [2.0.0] - Community
