@@ -1,18 +1,6 @@
 {
   "version": "1.0.0",
-  "url": "https://github.com/Harmonia-EIP/Harmonia-AI/releases/download/samples-1.0.0/",
-  "archives": [
-    {
-      "name": "harmonia-samples-full-salamander-samples-1.0.0.tar",
-      "sha256": "1498be9f0da14d251f5420c9efb24aebdf550969f7bc9321cfe4ef6f0b0dbf40"
-    },
-    {
-      "name": "harmonia-samples-full-vsco2-samples-1.0.0.tar",
-      "sha256": "2c7e385f838a4cc4129667715ab4f67ebfb785c762e7b45fbe2aecfcf5732ddb"
-    },
-    {
-      "name": "harmonia-samples-full-vcsl-samples-1.0.0.tar",
-      "sha256": "27b3c10b12091d211e7888ff556bebaaf5f2fa5296a5c2fa2974cd6c0b776215"
-    }
-  ]
+  "url": "https://github.com/Harmonia-EIP/Harmonia-App/releases/download/sounds-1.0.0/harmonia-sounds-1.0.0.tar",
+  "sha256": "6d9dd15ad82fe677a2ffdffc509ef8c69ca29a55b6304f9393a9a7a781eb4d84",
+  "bytes": 1323304960
 }

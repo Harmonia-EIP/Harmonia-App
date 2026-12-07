@@ -2,7 +2,7 @@
 #
 #   pwsh packaging/test_windows_installer.ps1 <build>\Harmonia_artefacts\Release [-Sounds <folder of fetch_sounds.py>]
 #
-# Without -Sounds, a tiny library stands in for the 3 GB one.
+# Without -Sounds, a tiny library stands in for the real one (1.3 GB).
 param([Parameter(Mandatory)][string]$BuildDir, [string]$Sounds = "", [string]$Out = "build\installer-test")
 $ErrorActionPreference = "Stop"
 

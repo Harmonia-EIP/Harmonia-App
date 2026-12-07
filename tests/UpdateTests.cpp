@@ -107,7 +107,7 @@ TEST_CASE ("Mise à jour : légère seulement si ces sons sont déjà installés
     CHECK (file ("1.0.0") == "HarmoniaUpdate.exe");
     CHECK (file ({}) == "HarmoniaSetup.exe");          // pas de sons : l'installateur complet
     CHECK (file ("0.9.0") == "HarmoniaSetup.exe");     // une nouvelle version des sons est sortie
-    CHECK (UpdateChecker::parse (json, base, "2.0.2").size == 2950000000);   // 3 Go : plus qu'un int 32 bits
+    CHECK (UpdateChecker::parse (json, base, "2.0.2").size == 2950000000);   // plus qu'un int 32 bits
 
     // un latest.json d'avant la 2.1, sans fichier léger
     CHECK (UpdateChecker::parse (latestJson ("2.1.4", "0.0.0"), base, "2.1.0", "1.0.0").installerUrl.getFileName() == "HarmoniaSetup.exe");

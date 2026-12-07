@@ -124,7 +124,7 @@ jobs:
       - name: Run plugin tests
         run: build/tests/Harmonia_Tests "~[ui]"
 
-      # Avec une mini-bibliothèque de sons : la vraie (3 Go) n'est ajoutée qu'au déploiement
+      # Avec une mini-bibliothèque de sons : la vraie (1,3 Go) n'est ajoutée qu'au déploiement
       - name: Build the installer and install it
         run: |
           version=$(jq -r .version build/release-info.json)
