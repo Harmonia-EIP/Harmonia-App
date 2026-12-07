@@ -44,7 +44,7 @@ propose jamais de mise à jour.
 3. Merger `dev` dans `main`. `build-deploy.yml` fait le reste :
    - compile et lance les tests, avec le patch calculé ;
    - construit les installateurs Windows (Inno Setup, `installer/Harmonia.iss`) : `HarmoniaSetup.exe`, avec la
-     bibliothèque de sons (1,4 Go), et `HarmoniaUpdate.exe`, sans, pour les mises à jour ;
+     bibliothèque de sons (1,3 Go), et `HarmoniaUpdate.exe`, sans, pour les mises à jour ;
    - construit l'installateur macOS `HarmoniaSetup.pkg`, avec les sons (`packaging/make_pkg.sh`) ;
    - les publie dans une release GitHub `v<version>`, et vérifie qu'ils se téléchargent intacts. Le site pointe sur
      `releases/latest/download/…`, donc toujours sur la dernière ;
@@ -119,7 +119,7 @@ Elle est dans les installateurs : l'utilisateur l'a toujours. Ils la posent dans
 l'app, `C:\ProgramData\Harmonia\Samples` ou `/Library/Application Support/Harmonia/Samples`, avec un `VERSION.txt`.
 
 - Pour une mise à jour Windows, le plugin compare ce `VERSION.txt` au champ `sounds` de `latest.json` : même version,
-  il télécharge `HarmoniaUpdate.exe` (quelques Mo) ; sinon, ou avant la 2.1, `HarmoniaSetup.exe` (1,4 Go).
+  il télécharge `HarmoniaUpdate.exe` (quelques Mo) ; sinon, ou avant la 2.1, `HarmoniaSetup.exe` (1,3 Go).
 - Ils viennent de la pré-version `sounds-<version>` de ce dépôt, épinglée dans `packaging/sounds.json`. C'est le
   paquet complet de Harmonia-AI en FLAC 16 bits, ce que le plugin joue de toute façon : `packaging/make_sounds.py` le
   fabrique et vérifie chaque fichier.

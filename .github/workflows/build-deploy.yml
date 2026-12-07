@@ -202,7 +202,7 @@ jobs:
           echo "VST3_SHA=$(sha256sum Harmonia.vst3.zip | cut -d' ' -f1)" >> $GITHUB_ENV
           echo "EXE_SHA=$(sha256sum Harmonia.exe.zip | cut -d' ' -f1)" >> $GITHUB_ENV
 
-      # Les installateurs (1,4 Go) sont dans une release GitHub, pas sur le VPS. Le site pointe sur
+      # Les installateurs (1,3 Go) sont dans une release GitHub, pas sur le VPS. Le site pointe sur
       # releases/latest/download/..., donc sur la dernière release publiée (les sons sont en pré-version).
       - name: Publish the installers on GitHub
         env:

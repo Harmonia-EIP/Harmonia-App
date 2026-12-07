@@ -3,7 +3,7 @@ All notable changes to the Harmonia plugin (JUCE / C++ interface) will be docume
 
 [2.1.0] - Sound library
 Added
-Sound library: the presets of the Harmonia V4 model can now use piano, strings, brass, woodwind, organ and mallet sounds. It comes with the installer, for the plugin and the standalone app. This update is larger than usual because of it (1.4 GB); the next ones will be small again.
+Sound library: the presets of the Harmonia V4 model can now use piano, strings, brass, woodwind, organ and mallet sounds. It comes with the installer, for the plugin and the standalone app. This update is larger than usual because of it (1.3 GB); the next ones will be small again.
 macOS version: one installer for the VST3 plugin and the standalone app, Intel and Apple Silicon (macOS 11 or later).
 Changed
 DX7 sounds can be edited: the filter, envelope, LFO, unison and effects now act on them. Only the oscillator waveforms, mix and tuning stay reserved to the analog engine.

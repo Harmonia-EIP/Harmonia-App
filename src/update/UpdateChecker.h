@@ -10,10 +10,10 @@
  * Le CI publie à chaque déploiement (les installateurs, eux, sont dans une release GitHub) :
  *   https://harmonia-eip.com/downloads/latest.json
  *   { "version": "1.4.7", "min_version": "1.2.0", "notes": "...",
- *     "windows": { "url": "https://github.com/.../HarmoniaSetup.exe", "sha256": "...", "size": 1390000000 },
+ *     "windows": { "url": "https://github.com/.../HarmoniaSetup.exe", "sha256": "...", "size": 1324000000 },
  *     "sounds": "1.0.0", "windows_update": { "url": "https://github.com/.../HarmoniaUpdate.exe", ... } }
  *
- * HarmoniaSetup.exe contient la bibliothèque de sons (1,4 Go). Qui a déjà cette version des sons reçoit
+ * HarmoniaSetup.exe contient la bibliothèque de sons (1,3 Go). Qui a déjà cette version des sons reçoit
  * HarmoniaUpdate.exe, le plugin et l'app seuls ; les versions avant la 2.1 ne lisent que "windows".
  *
  * Le plugin compare avec sa propre version (JucePlugin_VersionString) :

@@ -1,7 +1,7 @@
 HARMONIA - INSTALLATION                                        (version francaise plus bas)
 ===========================================================================================
 
-One download, on https://harmonia-eip.com (about 1.4 GB, the sound library is included):
+One download, on https://harmonia-eip.com (about 1.3 GB, the sound library is included):
 
   Windows  HarmoniaSetup.exe
   macOS    HarmoniaSetup.pkg      macOS 11 or later, Intel or Apple Silicon
@@ -32,7 +32,7 @@ share it. The first notes play without it, for a few seconds, while it loads.
 HARMONIA - INSTALLATION (FRANCAIS)
 ===========================================================================================
 
-Un seul telechargement, sur https://harmonia-eip.com (environ 1,4 Go, sons compris) :
+Un seul telechargement, sur https://harmonia-eip.com (environ 1,3 Go, sons compris) :
 
   Windows  HarmoniaSetup.exe
   macOS    HarmoniaSetup.pkg      macOS 11 ou plus recent, Intel ou Apple Silicon

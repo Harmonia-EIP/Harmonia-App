@@ -7,7 +7,7 @@
 ;   - VST3       : C:\Program Files\Common Files\VST3\Harmonia.vst3 (dossier standard que les DAW scannent)
 ;
 ; Deux installateurs avec ce script :
-;   - HarmoniaSetup.exe  (avec /DSoundsDir, dossier de packaging\fetch_sounds.py) : le téléchargement du site, 1,4 Go.
+;   - HarmoniaSetup.exe  (avec /DSoundsDir, dossier de packaging\fetch_sounds.py) : le téléchargement du site, 1,3 Go.
 ;     Pose aussi la bibliothèque de sons dans C:\ProgramData\Harmonia\Samples, commune au plugin et à l'app.
 ;   - HarmoniaUpdate.exe (sans) : mise à jour légère, pour qui a déjà ces sons (UpdateChecker.cpp choisit).
 ;
