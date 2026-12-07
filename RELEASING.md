@@ -43,7 +43,9 @@ propose jamais de mise à jour.
    techniques après une ligne vide.
 3. Merger `dev` dans `main`. `build-deploy.yml` fait le reste :
    - compile et lance les tests, avec le patch calculé ;
-   - construit l'installateur `HarmoniaSetup.exe` (Inno Setup, `installer/Harmonia.iss`) ;
+   - construit l'installateur Windows `HarmoniaSetup.exe` (Inno Setup, `installer/Harmonia.iss`) ;
+   - construit l'installateur macOS `HarmoniaSetup.pkg` (`packaging/make_pkg.sh`, Intel et Apple Silicon) ;
+   - envoie le zip des instruments `HarmoniaSamples-<version>.zip` s'il n'est pas déjà sur le site ;
    - écrit `latest.json` et envoie tout sur le VPS (`/var/www/harmonia-downloads`).
      `latest.json` est déplacé en dernier : un plugin ne voit la nouvelle version qu'une
      fois l'installateur en place.
@@ -110,6 +112,16 @@ la pastille revient à la version suivante.
 Le plugin ignore la mise à jour si l'installateur n'est pas en HTTPS ou s'il n'y a pas
 d'empreinte SHA-256 valide.
 
+## Les instruments enregistrés
+
+Le plugin ne les contient pas (2,9 Go) : l'utilisateur les télécharge une fois et met le dossier
+`Harmonia Samples` dans son dossier Musique, où le plugin et l'app standalone le cherchent.
+
+Le zip vient de la release `samples-<version>` de Harmonia-AI (trois archives de moins de 2 Go, la limite de
+GitHub). Pour une nouvelle version du paquet : publier la release côté Harmonia-AI, changer `SAMPLES` dans
+`build-deploy.yml` et le lien dans `DownloadButtons.tsx` de Harmonia-Web, puis supprimer l'ancien zip du VPS
+(`/var/www/harmonia-downloads`) quand le site pointe sur le nouveau.
+
 ## Tester en local
 
 Un build local ne vérifie rien, sauf si `HARMONIA_UPDATE_URL` pointe vers un `latest.json` :
@@ -128,8 +140,12 @@ $env:HARMONIA_UPDATE_URL = "http://127.0.0.1:8765/latest.json"; .\build\Harmonia
 
 ## Limites connues
 
-- **Windows seulement** : pas encore d'installateur macOS.
+- **Mises à jour automatiques : Windows seulement.** Sur macOS, il faut retélécharger l'installateur
+  (`latest.json` contient déjà sa version et son empreinte, le plugin ne les lit pas encore).
 - **Pas de signature de code** : Windows SmartScreen peut avertir au lancement de
   l'installateur. Un certificat de signature de code supprimerait l'avertissement.
+- **Pas de signature Apple** : macOS bloque l'installateur la première fois (Réglages Système >
+  Confidentialité et sécurité > Ouvrir quand même). Il faudrait un compte Apple Developer (payant) :
+  `make_pkg.sh` sait déjà signer avec `HARMONIA_SIGN_APP` et `HARMONIA_SIGN_PKG`.
 - Ceux qui ont installé depuis les zips gardent leur ancienne copie là où ils l'ont mise ;
   l'installateur pose la nouvelle aux emplacements standards.

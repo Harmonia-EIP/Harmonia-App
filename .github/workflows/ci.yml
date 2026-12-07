@@ -83,3 +83,49 @@ jobs:
       - name: Cache stats
         if: always()
         run: sccache --show-stats
+
+  # macOS : le même installeur que celui du site (Intel et Apple Silicon), tests compris
+  build-and-test-macos:
+    name: Build & tests (macOS)
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Ninja
+        run: which ninja || brew install ninja
+
+      - name: Configure
+        run: >
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          "-DHARMONIA_OSX_ARCHITECTURES=x86_64;arm64"
+          "-DCMAKE_IGNORE_PREFIX_PATH=/opt/homebrew;/usr/local"
+          -DCURL_BROTLI=OFF -DCURL_USE_LIBSSH2=OFF
+          -DHARMONIA_BUILD_TESTS=ON
+
+      - name: Build plugin (VST3 + Standalone)
+        # Ces deux cibles seulement : zlib (téléchargé par cpr, inutilisé ici) ne se compile pas pour deux architectures
+        run: cmake --build build --target Harmonia_VST3 Harmonia_Standalone
+
+      - name: Build tests
+        run: cmake --build build --target Harmonia_Tests HarmoniaEngine_Tests
+
+      - name: Run engine tests
+        run: build/tests/HarmoniaEngine_Tests
+
+      # Sans les tests d'interface : la machine du CI n'a pas d'écran de session
+      - name: Run plugin tests
+        run: build/tests/Harmonia_Tests "~[ui]"
+
+      - name: Build installer
+        run: |
+          version=$(jq -r .version build/release-info.json)
+          packaging/make_pkg.sh build/Harmonia_artefacts/Release "$version" build/installer/HarmoniaSetup.pkg
+
+      - name: Upload installer (to try a branch)
+        uses: actions/upload-artifact@v4
+        with:
+          name: HarmoniaSetup-macOS
+          path: build/installer/HarmoniaSetup.pkg

@@ -1,5 +1,25 @@
-CHANGELOG.md 📜 - 03/12/2026
+CHANGELOG.md 📜 - 07/12/2026
 All notable changes to the Harmonia plugin (JUCE / C++ interface) will be documented in this file.
+
+[2.1.0] - Real instruments
+Added
+Recorded instruments: the presets of the Harmonia V4 model play real pianos, strings, brass, woodwinds, organs and mallets. Download the instruments once on harmonia-eip.com and put the "Harmonia Samples" folder in your Music folder: the plugin and the standalone app both find it.
+macOS version: one installer for the VST3 plugin and the standalone app, Intel and Apple Silicon (macOS 11 or later).
+Changed
+DX7 sounds can be edited: the filter, envelope, LFO, unison and effects now act on them. Only the oscillator waveforms, mix and tuning stay reserved to the analog engine.
+Fixed
+Running out of memory while an instrument loads can no longer close your DAW.
+
+Details
+- Sample source of the analog engine (charter 3.1, #58): 125 instruments of Salamander Grand Piano, VSCO 2 CE and VCSL, decoded in the background. Four more charter parameters (instrument, level, tune, start), set by the AI, saved in presets and automatable, not shown.
+- One instrument library for the whole process: a grand piano holds 1.3 GB once decoded, and every Harmonia track used to load its own copy. The memory kept is a quarter of the machine's, 512 MB to 2.5 GB; an instrument being played is never unloaded. An instrument that does not fit is tried again when room is freed.
+- Sample folder, in this order: `HARMONIA_SAMPLES_DIR`, next to the plugin or the app, the user's Music folder, `Harmonia/Samples` in the application data.
+- DX7 voices play through the analog chain (#59): unison runs several msfa voices, the LFO and the pitch envelope retune them, the effects are no longer bypassed. A DX7 preset from the AI loads the shared controls neutral, so it sounds as before. The greyed panels and their overlays are gone; the DX7 badge says what acts.
+
+Infra / CI
+macOS: `packaging/make_pkg.sh` builds `HarmoniaSetup.pkg` (VST3 + app, universal); CI builds and tests it on every PR, `build-deploy.yml` publishes it with the Windows installer. Minimum version of macOS set to 11.0 (`CMAKE_OSX_DEPLOYMENT_TARGET`), architectures chosen with `HARMONIA_OSX_ARCHITECTURES`.
+`packaging/make_samples_zip.py` builds the instrument download (2.9 GB) from the `samples-1.0.0` release of Harmonia-AI; the deploy uploads it once per version. `packaging/README.txt` is the install guide, in English and French.
+Tests: chords beyond the number of voices on recorded instruments and on a 16-voice DX7 unison, preset, engine and folder changes during chords, one library for several instances, lack of memory. Also run with AddressSanitizer, UndefinedBehaviorSanitizer and ThreadSanitizer.
 
 [2.0.0] - Community
 Added
