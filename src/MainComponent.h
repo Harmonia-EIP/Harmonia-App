@@ -72,6 +72,7 @@
 #include "components/WaveformSelector.h"
 #include "components/OutputStrip.h"
 #include "components/TooltipVeil.h"
+#include "tools/Tooltips.h"
 
 #include "sections/HeaderComponent.h"
 
@@ -81,6 +82,8 @@
 #include "tools/PresetLoader.h"
 #include "tools/Alert.h"
 #include "tools/ParamRandomizer.h"
+#include "update/UpdateChecker.h"
+#include "update/UpdateDialog.h"
 
 namespace UiState
 {
@@ -89,6 +92,9 @@ namespace UiState
     inline const juce::Identifier customColour { "ui_custom_colour" };
     inline const juce::Identifier paletteSlot  { "ui_palette_slot" };
     inline const juce::Identifier presetName   { "ui_preset_name" };
+    inline const juce::Identifier modelId      { "ui_model_id" };     // modèle IA du son en cours
+    inline const juce::Identifier modelName    { "ui_model_name" };
+    inline const juce::Identifier savedPresets { "ui_saved_presets" };  // ancien stockage local, migré vers le serveur
     inline const juce::Identifier keyLayout    { "ui_key_layout" };   // "azerty" / "qwerty" (pas lié au compte)
 }
 
@@ -201,7 +207,14 @@ private:
 
     /** Gives focus to the piano on the next message loop, unless a text field
         outside this component (history search…) has just taken it. */
-    void focusKeyboardSoon();
+    /** evenFromOwnTextField : true reprend le focus même au prompt (requête lancée...). */
+    void focusKeyboardSoon (bool evenFromOwnTextField = true);
+
+    // Mise à jour (RELEASING.md) : latest.json lu en fond, pastille dans le header,
+    // fenêtre par-dessus l'interface (ouverte d'office si la mise à jour est obligatoire)
+    void checkForUpdatesAsync();
+    void showUpdateDialog();
+    void closeUpdateDialog();
 
     juce::Component::SafePointer<juce::Component> arrowTarget;
     void setArrowTarget (juce::Component* c);
@@ -241,10 +254,30 @@ private:
     void setPresetName (const juce::String& name);
     void restorePresetLabel();
 
+    //==========================================================================
+    // Presets enregistrés (capsule ⇄ en mode Enregistrés)
+
+    /** "+" puis ✓ du menu Enregistrés : enregistre l'état actuel dans « My presets ». */
+    void saveCurrentPreset (const juce::String& chosenName);
+    void loadSavedPreset (const SavedPreset& preset);
+    // Modèle IA qui a fait le son en cours (gardé dans le state, envoyé au Save) ; vide : inconnu
+    void setCurrentModel (const juce::String& id, const juce::String& name);
+    void pushSavedPresets();
+    void refreshPresetsAsync (bool throttle);
+    void removeSavedPresetAsync (const SavedPreset& preset);
+    void fetchAndLoadPresetAsync (int presetId);
+    std::vector<SavedPreset> readLegacySavedPresets() const;
+
+    std::vector<SavedPreset> savedPresets;         // « My presets » (GET /library)
+    std::vector<SavedPreset> sharedPresets;        // « Shared with me »
+    std::vector<SavedPreset> legacySavedPresets;   // anciens presets locaux, à envoyer au serveur
+    juce::uint32 lastPresetSyncMs = 0;
+
     void activatePalette();
 
 
-    juce::TooltipWindow tooltipWindow { this, 1000 };
+    /** Applique le niveau d'info-bulles (Tooltips::level) à tout le plugin, header compris. */
+    Tooltips::Window tooltipWindow { this, 1000 };
 
     /** Animated particle background layer. */
     ParticleField particles;
@@ -377,6 +410,18 @@ private:
 
     /** The settings of the analog oscillators (waveforms, mix, detune, interval): dimmed in DX7 mode. */
     std::vector<juce::Component*> oscillatorOnlyControls() const;
+
+    /** Les six sections de paramètres (Osc 1, Filter, LFO, Osc 2, Effects, Amp Envelope). */
+    std::vector<SectionPanel*> analogPanels() const;
+
+    /** Paramètres verrouillables contenus dans un panneau. */
+    std::vector<LockableControl*> lockablesIn (const SectionPanel& panel) const;
+
+    /** Met à jour le point de chaque section (aucun / une partie / tout gardé). */
+    void refreshSectionLocks();
+
+    /** Clic sur le point d'une section : tout garder, ou tout libérer si tout est déjà gardé. */
+    void toggleSectionLock (SectionPanel& panel);
     std::unique_ptr<juce::ParameterAttachment> engineWatch;
     std::unique_ptr<juce::ParameterAttachment> unisonWatch;
     void showEngine (bool dx7);
@@ -405,6 +450,9 @@ private:
 
     /** File chooser used for preset loading/saving. */
     std::unique_ptr<juce::FileChooser> chooser;
+
+    UpdateChecker::Info updateInfo;
+    std::unique_ptr<UpdateDialog> updateDialog;
 
     //==========================================================================
     // Internal helpers

@@ -28,7 +28,7 @@ public:
 
     HistoryPanel& getPanel() { return *panel; }
 
-    // gardé pour ne pas casser l'appel dans HistoryPicker : ne fait plus rien
+    // ne fait plus rien (ancien chevron)
     void setNotchColours (juce::Colour, juce::Colour) {}
 
     void dismiss()

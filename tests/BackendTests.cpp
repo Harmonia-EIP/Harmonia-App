@@ -4,7 +4,9 @@
 #include "backend/net/ApiError.h"
 #include "backend/storage/HistoryMapper.h"
 #include "tools/SignupRules.h"
+#include "tools/Tooltips.h"
 #include "backend/storage/PaletteMapper.h"
+#include "backend/storage/PresetMapper.h"
 #include "backend/storage/SessionMapper.h"
 
 using json = nlohmann::json;
@@ -93,6 +95,7 @@ TEST_CASE ("Session: aller-retour fichier", "[backend][session]")
     s.expiresAt      = juce::Time (1'800'000'000'000LL);
     s.paletteColours = { "#00D4FF", "#7B8CFF", "#9AA5B8" };
     s.paletteSlot    = 2;
+    s.tooltipMode    = "header";
 
     const auto back = SessionMapper::fromFileJson (SessionMapper::toFileJson (s));
 
@@ -103,6 +106,7 @@ TEST_CASE ("Session: aller-retour fichier", "[backend][session]")
     CHECK (back->expiresAt == s.expiresAt);
     CHECK (back->paletteColours == s.paletteColours);
     CHECK (back->paletteSlot == 2);
+    CHECK (back->tooltipMode == "header");
 }
 
 TEST_CASE ("Session: fichier invalide ou incomplet", "[backend][session]")
@@ -131,6 +135,49 @@ TEST_CASE ("Session: GET /profile/me met à jour sans toucher au token", "[backe
     CHECK (s.accessToken == "keep");
     CHECK (s.pseudo == "new");
     CHECK (s.avatarUrl.isEmpty());   // avatar supprimé ailleurs : il disparaît ici aussi
+}
+
+TEST_CASE ("Session: mode d'info-bulles du compte (tooltip_mode)", "[backend][session][tooltips]")
+{
+    // login : lu dans la réponse
+    const auto login = SessionMapper::fromAuthResponse (json::parse (
+        R"({ "token": "t", "user_id": 1, "tooltip_mode": "audio" })"));
+    REQUIRE (login.has_value());
+    CHECK (login->tooltipMode == "audio");
+
+    // ancien backend sans le champ : toutes les info-bulles
+    const auto old = SessionMapper::fromAuthResponse (json::parse (R"({ "token": "t" })"));
+    REQUIRE (old.has_value());
+    CHECK (old->tooltipMode == "all");
+
+    // resynchro du profil : changé sur le site ; valeur inconnue ou absente ignorée
+    UserSession s;
+    SessionMapper::applyProfileResponse (json::parse (R"({ "tooltip_mode": "none" })"), s);
+    CHECK (s.tooltipMode == "none");
+    SessionMapper::applyProfileResponse (json::parse (R"({ "tooltip_mode": "loud" })"), s);
+    CHECK (s.tooltipMode == "none");
+    SessionMapper::applyProfileResponse (json::parse (R"({ "username": "x" })"), s);
+    CHECK (s.tooltipMode == "none");
+
+    // ancien fichier de session : valeur par défaut
+    const auto file = SessionMapper::fromFileJson (json::parse (R"({ "accessToken": "t" })"));
+    REQUIRE (file.has_value());
+    CHECK (file->tooltipMode == "all");
+}
+
+TEST_CASE ("Tooltips: valeurs du backend <-> niveaux du plugin", "[tooltips]")
+{
+    using Tooltips::Level;
+
+    CHECK (Tooltips::fromApi ("all")    == Level::All);
+    CHECK (Tooltips::fromApi ("audio")  == Level::AudioOnly);
+    CHECK (Tooltips::fromApi ("header") == Level::HeaderOnly);
+    CHECK (Tooltips::fromApi ("none")   == Level::None);
+    CHECK (Tooltips::fromApi ("")       == Level::All);
+    CHECK (Tooltips::fromApi ("loud")   == Level::All);
+
+    for (auto l : { Level::All, Level::AudioOnly, Level::HeaderOnly, Level::None })
+        CHECK (Tooltips::fromApi (Tooltips::toApi (l)) == l);
 }
 
 // ============================================================
@@ -367,4 +414,45 @@ TEST_CASE ("Historique: le prompt est lu s'il est présent", "[backend][history]
     const auto without = HistoryMapper::readEntry (nlohmann::json::parse (
         R"({ "id": 4, "name": "Pad", "type": "generate", "prompt": null })"));
     CHECK (without.prompt.isEmpty());
+}
+
+// ============================================================
+// Presets : modèle IA (comme l'historique)
+// ============================================================
+
+TEST_CASE ("Preset: le modèle IA est envoyé au Save seulement s'il est connu", "[backend][presets]")
+{
+    const std::map<juce::String, float> params { { "amp_gain", 0.5f } };
+
+    const auto withModel = PresetMapper::toCreateBody ("Pad", params, " charter_v1 ", "Charter v1");
+    CHECK (withModel["model_id"] == "charter_v1");
+    CHECK (withModel["model_name"] == "Charter v1");
+    CHECK (withModel["parameters"]["amp_gain"] == 0.5f);
+
+    const auto manual = PresetMapper::toCreateBody ("Pad", params);
+    CHECK_FALSE (manual.contains ("model_id"));
+    CHECK_FALSE (manual.contains ("model_name"));
+
+    const auto blank = PresetMapper::toCreateBody ("Pad", params, "  ", "");
+    CHECK_FALSE (blank.contains ("model_id"));
+
+    // limites du serveur : 100 / 200 caractères
+    const auto longOne = PresetMapper::toCreateBody ("Pad", params,
+                                                     juce::String::repeatedString ("a", 150),
+                                                     juce::String::repeatedString ("b", 250));
+    CHECK (longOne["model_id"].get<std::string>().size() == 100);
+    CHECK (longOne["model_name"].get<std::string>().size() == 200);
+}
+
+TEST_CASE ("Preset: le modèle est lu, null ou absent donne vide", "[backend][presets]")
+{
+    const auto p = PresetMapper::readPreset (json::parse (
+        R"({ "id": 3, "name": "Pad", "model_id": "latest", "model_name": "Harmonia latest" })"));
+    CHECK (p.modelId == "latest");
+    CHECK (p.modelName == "Harmonia latest");
+
+    const auto none = PresetMapper::readPreset (json::parse (
+        R"({ "id": 4, "name": "Hand made", "model_id": null })"));
+    CHECK (none.modelId.isEmpty());
+    CHECK (none.modelName.isEmpty());
 }

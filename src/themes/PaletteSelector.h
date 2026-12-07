@@ -115,6 +115,7 @@ public:
     HarmoniaPalette::Theme getCurrentTheme() const { return HarmoniaPalette::Theme::Custom; }
 
     std::function<void()> onThemeUpdated;
+    std::function<void()> onEditorClosed;   // bulle de couleur fermée : le parent rend le clavier
 
     //==========================================================================
     // Contenu de la CallOutBox : sélecteur de couleur + champ hex (public pour les tests)
@@ -145,7 +146,15 @@ public:
             setSize (240, 240);
         }
 
-        ~Picker() override { selector.removeChangeListener (this); }
+        ~Picker() override
+        {
+            selector.removeChangeListener (this);
+
+            if (onClosed)   // la bulle se ferme
+                onClosed();
+        }
+
+        std::function<void()> onClosed;
 
         void resized() override
         {
@@ -226,6 +235,12 @@ private:
                 safe->slotColours[(size_t) safe->activeSlot] = c;   // modifie la pastille active
                 safe->applyActiveSlot();
             });
+
+        picker->onClosed = [safe = juce::Component::SafePointer<PaletteSelector> (this)]
+        {
+            if (safe != nullptr && safe->onEditorClosed)
+                safe->onEditorClosed();
+        };
 
         juce::CallOutBox::launchAsynchronously (std::move (picker),
                                                 getScreenBounds().withLeft (getScreenX() + (int) getDotsWidth()),

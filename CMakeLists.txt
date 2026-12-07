@@ -1,6 +1,23 @@
 cmake_minimum_required(VERSION 3.15)
 
-project(Harmonia VERSION 1.0.0)
+# =========================
+# VERSION (voir RELEASING.md)
+# =========================
+# MAJEUR.MINEUR : changés à la main, dans une PR, quand on le décide.
+# PATCH : calculé par le CI au déploiement (nombre de merges sur main depuis le dernier
+# changement de MAJEUR.MINEUR). En local il reste à 0.
+set(HARMONIA_VERSION_MAJOR 2)
+set(HARMONIA_VERSION_MINOR 0)
+set(HARMONIA_VERSION_PATCH 0 CACHE STRING "Patch (donné par le CI au déploiement)")
+
+# Plus vieille version encore compatible avec le backend. Une version plus ancienne
+# doit être mise à jour (fenêtre obligatoire). À monter lors d'un changement cassant.
+set(HARMONIA_MIN_SUPPORTED_VERSION "0.0.0")
+
+# ON seulement pour les builds publiés par le CI : un build local ne propose pas de mise à jour
+option(HARMONIA_OFFICIAL_BUILD "Build publié (vérifie les mises à jour)" OFF)
+
+project(Harmonia VERSION ${HARMONIA_VERSION_MAJOR}.${HARMONIA_VERSION_MINOR}.${HARMONIA_VERSION_PATCH})
 
 set(CMAKE_CXX_STANDARD 17)
 
@@ -8,7 +25,9 @@ set(CMAKE_CXX_STANDARD 17)
 # macOS: x86_64 pour FL Studio Rosetta
 # =========================
 if(APPLE)
-    set(CMAKE_OSX_ARCHITECTURES "x86_64" CACHE STRING "Build for x86_64 (Rosetta)" FORCE)
+    # Build publié : -DHARMONIA_OSX_ARCHITECTURES="x86_64;arm64" (Intel et Apple Silicon)
+    set(HARMONIA_OSX_ARCHITECTURES "x86_64" CACHE STRING "Architectures macOS (x86_64 : FL Studio sous Rosetta)")
+    set(CMAKE_OSX_ARCHITECTURES "${HARMONIA_OSX_ARCHITECTURES}" CACHE STRING "Build for x86_64 (Rosetta)" FORCE)
     # Pointer vers Homebrew x86_64
     set(CMAKE_PREFIX_PATH "/usr/local" CACHE STRING "" FORCE)
 endif()
@@ -50,7 +69,7 @@ add_subdirectory(external/json)
 # PLUGIN JUCE
 # =========================
 juce_add_plugin(Harmonia
-    VERSION 1.0.0
+    VERSION ${PROJECT_VERSION}
     COMPANY_NAME "Harmonia"
 
     ICON_BIG   "${CMAKE_CURRENT_SOURCE_DIR}/assets/harmonia_logo.png"
@@ -74,7 +93,11 @@ juce_add_binary_data(HarmoniaAssets SOURCES
 
 target_compile_definitions(Harmonia PUBLIC
     JUCE_VST3_CAN_REPLACE_VST2=0
+    HARMONIA_OFFICIAL_BUILD=$<BOOL:${HARMONIA_OFFICIAL_BUILD}>
 )
+
+# Lu par le CI pour l'installateur et latest.json (version + version minimale)
+configure_file(installer/release-info.json.in ${CMAKE_BINARY_DIR}/release-info.json @ONLY)
 
 juce_generate_juce_header(Harmonia)
 
@@ -110,6 +133,7 @@ target_link_libraries(Harmonia PRIVATE
     juce::juce_gui_basics
     juce::juce_gui_extra
     juce::juce_core
+    juce::juce_cryptography   # SHA-256 de l'installateur téléchargé
     juce::juce_dsp
 )
 

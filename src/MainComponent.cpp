@@ -1,4 +1,7 @@
 #include "MainComponent.h"
+#include "sections/header_components/HistoryOverlay.h"
+
+#include <algorithm>
 #include "backend/core/BackendStrings.h"
 
 MainComponent::MainComponent (HarmoniaAudioProcessor& p,
@@ -17,6 +20,20 @@ MainComponent::MainComponent (HarmoniaAudioProcessor& p,
 {
     setLookAndFeel (&lookAndFeel);
     tooltipWindow.setOpaque (false);
+
+    // Mode d'info-bulles du compte (réglé sur le site) ; un invité les a toutes
+    Tooltips::level = session.isGuest ? Tooltips::Level::All
+                                      : Tooltips::fromApi (session.tooltipMode);
+
+    // info-bulles "header" : le header et ses calques posés sur la fenêtre (panneau d'historique)
+    tooltipWindow.isHeader = [this] (juce::Component& c)
+    {
+        for (auto* p = &c; p != nullptr; p = p->getParentComponent())
+            if (p == headerComponent.get() || dynamic_cast<HistoryOverlay*> (p) != nullptr)
+                return true;
+
+        return false;
+    };
 
     oscMixPanel  = std::make_unique<SectionPanel> ("Osc 1 / Mix",  HarmoniaPalette::sectionOsc1);
     filterPanel  = std::make_unique<SectionPanel> ("Filter",       HarmoniaPalette::sectionFilter);
@@ -52,6 +69,7 @@ MainComponent::MainComponent (HarmoniaAudioProcessor& p,
         if (st.getProperty (UiState::identity).toString() != identity)
         {
             st.removeProperty (UiState::presetName,   nullptr);
+            st.removeProperty (UiState::savedPresets, nullptr);
             st.removeProperty (UiState::paletteSlot,  nullptr);
             st.removeProperty (UiState::themeId,      nullptr);
             st.removeProperty (UiState::customColour, nullptr);
@@ -67,6 +85,10 @@ MainComponent::MainComponent (HarmoniaAudioProcessor& p,
         }
 
         restorePresetLabel();
+
+        // presets enregistrés avant le branchement au serveur : envoyés à « My presets »
+        // à la prochaine synchro, puis effacés du state (voir refreshPresetsAsync)
+        legacySavedPresets = readLegacySavedPresets();
     }
 
     headerComponent->onThemeChanged = [this] (HarmoniaPalette::Theme theme)
@@ -98,6 +120,38 @@ MainComponent::MainComponent (HarmoniaAudioProcessor& p,
 
     buildControls();
     wireHeaderButtons();
+
+    // point en haut à droite de chaque section (mode Refine) : garde / libère toute la section
+    for (auto* panel : analogPanels())
+        panel->onSectionLockClicked = [this, panel] { toggleSectionLock (*panel); };
+
+    // --- My presets (disquette) / Shared with me : la même liste que sur le site ----
+    headerComponent->onSaveCurrent   = [this] (const juce::String& name) { saveCurrentPreset (name); };
+    headerComponent->onSavedSelected = [this] (const SavedPreset& p) { loadSavedPreset (p); };
+    headerComponent->onSavedDeleted  = [this] (const SavedPreset& p) { removeSavedPresetAsync (p); };
+
+    // Partagés : le résumé n'a pas les paramètres, on les demande au moment de charger
+    headerComponent->onSharedSelected = [this] (const SavedPreset& p)
+    {
+        if (! p.parameters.empty())
+            loadSavedPreset (p);
+        else
+            fetchAndLoadPresetAsync (p.id);
+    };
+
+    // À chaque ouverture de la liste : on resynchronise (un preset a pu être ajouté,
+    // renommé ou supprimé sur le site entre-temps)
+    headerComponent->onPresetListOpened = [this] { refreshPresetsAsync (true); };
+
+    // Historique, menu des modèles ou bulle de couleur fermés sans rien charger : le
+    // piano reprend le clavier, sauf si on a fermé en cliquant dans un champ texte
+    headerComponent->onPopupClosed = [this] { focusKeyboardSoon (false); };
+
+    // arrivée sur la page principale (après la connexion) : le piano joue tout de suite
+    focusKeyboardSoon();
+
+    headerComponent->onUpdateClicked = [this] { showUpdateDialog(); };
+    checkForUpdatesAsync();
 
     headerComponent->onModeChanged = [this] (HeaderComponent::Mode m)
     {
@@ -313,11 +367,12 @@ bool MainComponent::nudgeArrowTarget (int dir, bool fine)
     return true;   // touche utilisée même en butée : elle ne part pas ailleurs
 }
 
-void MainComponent::focusKeyboardSoon()
+void MainComponent::focusKeyboardSoon (bool evenFromOwnTextField)
 {
     // Asynchrone : on passe APRÈS ce que le clic a lui-même déclenché (ouverture
     // de l'historique qui donne le focus à sa recherche, menu, etc.).
-    juce::MessageManager::callAsync ([safe = juce::Component::SafePointer<MainComponent> (this)]
+    juce::MessageManager::callAsync ([safe = juce::Component::SafePointer<MainComponent> (this),
+                                      evenFromOwnTextField]
     {
         if (safe == nullptr || ! safe->isShowing())
             return;
@@ -330,10 +385,81 @@ void MainComponent::focusKeyboardSoon()
         // Un champ texte hors de ce composant (recherche de l'historique, attachée
         // à la fenêtre) vient de prendre le focus : on ne le lui vole pas.
         auto* focused = juce::Component::getCurrentlyFocusedComponent();
-        if (dynamic_cast<juce::TextEditor*> (focused) != nullptr && ! safe->isParentOf (focused))
+        // evenFromOwnTextField = false : même chose pour nos champs (le prompt cliqué
+        // pour fermer une fenêtre flottante garde son focus).
+        if (dynamic_cast<juce::TextEditor*> (focused) != nullptr
+            && (! evenFromOwnTextField || ! safe->isParentOf (focused)))
             return;
 
         safe->synthComponent.focusKeyboard();
+    });
+}
+
+//------------------------------------------------------------------------------
+// Mise à jour du plugin
+//------------------------------------------------------------------------------
+
+void MainComponent::checkForUpdatesAsync()
+{
+    if (UpdateChecker::updateUrl().isEmpty())   // build local : rien à vérifier
+        return;
+
+    juce::Thread::launch ([safe = juce::Component::SafePointer<MainComponent> (this)]
+    {
+        const auto info = UpdateChecker::fetchOnce();
+
+        juce::MessageManager::callAsync ([safe, info]
+        {
+            if (safe == nullptr || ! info.available)
+                return;
+
+            // « Skip this version » : plus de pastille pour celle-ci (sauf si elle devient obligatoire)
+            if (! info.mandatory && UpdateChecker::getSkippedVersion() == info.latestVersion)
+                return;
+
+            safe->updateInfo = info;
+            safe->headerComponent->setUpdateAvailable (info.latestVersion, info.currentVersion, info.mandatory);
+
+            // Pop-up au milieu de l'écran : une fois par lancement (pas à chaque piste
+            // d'un DAW). Obligatoire : à chaque fois. Après « Later », la pastille la rouvre.
+            static std::atomic<bool> alreadyShown { false };
+
+            if (info.mandatory || ! alreadyShown.exchange (true))
+                safe->showUpdateDialog();
+        });
+    });
+}
+
+void MainComponent::showUpdateDialog()
+{
+    if (updateDialog != nullptr || ! updateInfo.available)
+        return;
+
+    updateDialog = std::make_unique<UpdateDialog> (updateInfo);
+
+    updateDialog->onClose = [this] { closeUpdateDialog(); };
+    updateDialog->onSkip  = [this]
+    {
+        UpdateChecker::setSkippedVersion (updateInfo.latestVersion);
+        headerComponent->clearUpdate();
+        closeUpdateDialog();
+    };
+
+    addAndMakeVisible (*updateDialog);
+    updateDialog->setBounds (getLocalBounds());
+    updateDialog->toFront (false);
+}
+
+void MainComponent::closeUpdateDialog()
+{
+    // appelé depuis un bouton de la fenêtre : on la détruit après ce clic
+    juce::MessageManager::callAsync ([safe = juce::Component::SafePointer<MainComponent> (this)]
+    {
+        if (safe == nullptr)
+            return;
+
+        safe->updateDialog.reset();
+        safe->focusKeyboardSoon();
     });
 }
 
@@ -347,6 +473,48 @@ void MainComponent::setRefineUi (bool refine)
 {
     for (auto* l : lockables)
         l->setLockUiVisible (refine);
+
+    for (auto* panel : analogPanels())
+        panel->setSectionLockVisible (refine && ! lockablesIn (*panel).empty());
+
+    refreshSectionLocks();
+}
+
+std::vector<LockableControl*> MainComponent::lockablesIn (const SectionPanel& panel) const
+{
+    std::vector<LockableControl*> inPanel;
+
+    for (auto* l : lockables)
+        if (auto* c = dynamic_cast<juce::Component*> (l); c != nullptr && panel.isParentOf (c))
+            inPanel.push_back (l);
+
+    return inPanel;
+}
+
+void MainComponent::refreshSectionLocks()
+{
+    for (auto* panel : analogPanels())
+    {
+        const auto inPanel = lockablesIn (*panel);
+        const auto numLocked = std::count_if (inPanel.begin(), inPanel.end(),
+                                              [] (auto* l) { return l->isLocked(); });
+
+        panel->setSectionLockState (numLocked == 0 ? SectionPanel::LockState::None
+                                  : numLocked == (long) inPanel.size() ? SectionPanel::LockState::All
+                                                                        : SectionPanel::LockState::Some);
+    }
+}
+
+void MainComponent::toggleSectionLock (SectionPanel& panel)
+{
+    const auto inPanel = lockablesIn (panel);
+    const bool allLocked = ! inPanel.empty()
+                           && std::all_of (inPanel.begin(), inPanel.end(), [] (auto* l) { return l->isLocked(); });
+
+    for (auto* l : inPanel)
+        l->setLocked (! allLocked);   // chaque changement rappelle refreshSectionLocks()
+
+    refreshSectionLocks();
 }
 
 juce::StringArray MainComponent::getLockedParamIds() const
@@ -521,8 +689,17 @@ void MainComponent::buildControls()
     {
         registerJuiceFor (c);
         if (auto* l = dynamic_cast<LockableControl*> (c))
+        {
             lockables.push_back (l);
+            l->onLockChanged = [this] { refreshSectionLocks(); };
+        }
     }
+}
+
+std::vector<SectionPanel*> MainComponent::analogPanels() const
+{
+    return { oscMixPanel.get(), filterPanel.get(), lfoPanel.get(),
+             osc2Panel.get(), fxPanel.get(), ampPanel.get() };
 }
 
 std::vector<juce::Component*> MainComponent::oscillatorOnlyControls() const
@@ -583,9 +760,14 @@ void MainComponent::wireHeaderButtons()
             auto& st = processor.getAPVTS().state;
             st.removeProperty (UiState::identity,     nullptr);
             st.removeProperty (UiState::presetName,   nullptr);
+            st.removeProperty (UiState::savedPresets, nullptr);
             st.removeProperty (UiState::paletteSlot,  nullptr);
             st.removeProperty (UiState::themeId,      nullptr);
             st.removeProperty (UiState::customColour, nullptr);
+
+            savedPresets.clear();
+            sharedPresets.clear();
+            legacySavedPresets.clear();
 
             if (onLogout)
                 onLogout();
@@ -612,6 +794,10 @@ void MainComponent::doLoadPreset()
             if (safe == nullptr)
                 return;
 
+            // la fenêtre de choix de fichier a pris le focus : on rend la main au clavier
+            // (aussi si on annule)
+            safe->focusKeyboardSoon();
+
             auto file = fc.getResult();
             if (! file.existsAsFile()) return;
 
@@ -626,6 +812,7 @@ void MainComponent::doLoadPreset()
             if (result.success)
             {
                 safe->setPresetName (result.presetName);
+                safe->setCurrentModel ({}, {});   // fichier : on ne sait pas quel modèle l'a fait
             }
             else
             {
@@ -660,6 +847,7 @@ void MainComponent::loadHistoryEntry (const HeaderComponent::HistoryList::value_
     }
 
     setPresetName (r.presetName);
+    setCurrentModel (entry.modelId, entry.modelName);
     touchHistoryAsync (entry.id);
 
     // le prompt de cette génération revient dans la barre (pour le retoucher / le relancer)
@@ -687,20 +875,26 @@ void MainComponent::setPresetName (const juce::String& name)
     const auto up = name.toUpperCase();
 
     // 1. affichage
-    headerComponent->getPresetLabel().setText (up, juce::dontSendNotification);
+    headerComponent->setPresetName (up);
 
     // 2. sauvegarde dans le state du processor
     processor.getAPVTS().state.setProperty (UiState::presetName, up, nullptr);
+}
+
+void MainComponent::setCurrentModel (const juce::String& id, const juce::String& name)
+{
+    auto& st = processor.getAPVTS().state;
+    st.setProperty (UiState::modelId,   id,   nullptr);
+    st.setProperty (UiState::modelName, name, nullptr);
 }
 
 void MainComponent::restorePresetLabel()
 {
     auto& st = processor.getAPVTS().state;
 
-    headerComponent->getPresetLabel().setText (
+    headerComponent->setPresetName (
         st.hasProperty (UiState::presetName) ? st[UiState::presetName].toString()
-                                             : Strings::Labels::UnsetPreset.toUpperCase(),
-        juce::dontSendNotification);
+                                             : Strings::Labels::UnsetPreset.toUpperCase());
 }
 
 void MainComponent::doSavePreset()
@@ -715,6 +909,8 @@ void MainComponent::doSavePreset()
         juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles,
         [this] (const juce::FileChooser& fc)
         {
+            focusKeyboardSoon();   // idem à l'import : le clavier revient au plugin
+
             auto file = fc.getResult();
             if (file == juce::File()) return;
             if (file.getFileExtension().isEmpty())
@@ -857,14 +1053,19 @@ void MainComponent::refreshProfileAsync()
                     safe->session.email = snap.session.email;
                 safe->headerComponent->setUsername (safe->session.pseudo);
 
+                // Mode d'info-bulles changé sur le site : appliqué tout de suite
+                safe->session.tooltipMode = snap.session.tooltipMode;
+                Tooltips::level = Tooltips::fromApi (snap.session.tooltipMode);
+
                 // <<< C'est ici que ça part au header >>>
                 safe->headerComponent->setPaletteFromServer (snap.session.paletteColours,
                                                              snap.session.paletteSlot);
-                safe->headerComponent->setAvatarUrl (snap.session.avatarUrl);
                 safe->headerComponent->setHistory (snap.history);
             });
         },
         profileFailedHandler());
+
+    refreshPresetsAsync (false);
 }
 
 std::function<void (bool)> MainComponent::profileFailedHandler()
@@ -990,6 +1191,10 @@ void MainComponent::runAiRequest (std::function<AiResult()> request,
 
     headerComponent->setPresetName (Strings::Labels::GeneratingPreset);
 
+    // modèle choisi au moment du clic (le menu peut changer pendant la requête)
+    const auto askedModelId   = headerComponent->getSelectedBackendName();
+    const auto askedModelName = headerComponent->getSelectedModelName();
+
     // Requête lancée (clic sur Generate OU Entrée dans le prompt) : le clavier d'ordinateur
     // rejoue des notes tout de suite. Prompt refusé (vide, trop court...) : on n'arrive pas
     // ici, le focus reste dans le prompt pour le corriger.
@@ -997,11 +1202,11 @@ void MainComponent::runAiRequest (std::function<AiResult()> request,
 
     juce::Thread::launch ([safe = juce::Component::SafePointer<MainComponent> (this),
                            request = std::move (request),
-                           keep = std::move (keep), prompt]
+                           keep = std::move (keep), prompt, askedModelId, askedModelName]
     {
         const auto result = request();
 
-        juce::MessageManager::callAsync ([safe, result, keep, prompt]
+        juce::MessageManager::callAsync ([safe, result, keep, prompt, askedModelId, askedModelName]
         {
             if (safe == nullptr)
                 return;
@@ -1017,6 +1222,7 @@ void MainComponent::runAiRequest (std::function<AiResult()> request,
                 locked.add (id);
 
             safe->processor.getPatchUndo().checkpoint();   // Ctrl+Z revient au patch d'avant la génération
+
             auto r = PresetLoader::loadFromJsonString (result.json,
                                                     safe->processor.getAPVTS(),
                                                     locked,
@@ -1042,6 +1248,12 @@ void MainComponent::runAiRequest (std::function<AiResult()> request,
                     prm->setValueNotifyingHost (value);
 
             safe->setPresetName (r.presetName);
+
+            // modèle : celui de l'entrée d'historique créée, sinon celui demandé
+            if (result.historyEntry.has_value() && result.historyEntry->modelId.isNotEmpty())
+                safe->setCurrentModel (result.historyEntry->modelId, result.historyEntry->modelName);
+            else
+                safe->setCurrentModel (askedModelId, askedModelName);
 
             // Le serveur a renvoye l'entree creee : pas besoin de GET /profile/me.
             if (result.historyEntry.has_value())
@@ -1126,6 +1338,9 @@ void MainComponent::paint (juce::Graphics& g)
 
 void MainComponent::resized()
 {
+    if (updateDialog != nullptr)
+        updateDialog->setBounds (getLocalBounds());
+
     // Disposition : l'oscilloscope pile au centre (colonnes gauche et droite de même largeur).
     //
     //   [ Osc 1 / Mix ] [ Display ] [ Osc 2   ]
@@ -1134,7 +1349,7 @@ void MainComponent::resized()
     //   [             ] [         ] [ Output  ]
     //   [ Amp Envelope : Attack Decay | courbe | Sustain Release ]
     //   [ Keyboard : titre + chips | touches                     ]
-    constexpr int headerH = 76, keyboardH = 170, ampH = 124;   // clavier : grandes touches (fenêtre 750 px)
+    constexpr int headerH = 72, keyboardH = 148, ampH = 116;   // fenêtre 860 x 700
     // cadres des panneaux à 16 px du bord, comme le contenu du header (HeaderComponent : reduced (16, ...)) ;
     // les panneaux dessinent leur cadre 6 px à l'intérieur (place de l'ombre)
     constexpr int headerContentMargin = 16;
@@ -1142,7 +1357,7 @@ void MainComponent::resized()
     constexpr float centerShare    = 0.35f;   // colonne de l'écran et de Filter
     constexpr float filterShare    = 0.56f;   // Filter (2 rangées de knobs) : l'écran au-dessus garde le reste
     constexpr float lfoShare       = 0.46f;   // LFO (graphe plus haut) : Osc 1 un peu réduit
-    constexpr int   osc2H          = 174;     // Osc 2 : formes d'onde + 2 knobs (en dessous, plus de place pour les knobs)
+    constexpr int   osc2H          = 168;     // Osc 2 : formes d'onde + 2 knobs (en dessous, plus de place pour les knobs)
 
     auto bounds = getLocalBounds();
     particles.setBounds (bounds);
@@ -1302,4 +1517,248 @@ void MainComponent::layoutFx()
     // Drive | Delay | Reverb, Size
     layoutRow (fxPanel->getContentBounds(),
                { distortionKnob.get(), delayMixKnob.get(), reverbKnob.get(), reverbSizeKnob.get() }, 2, 2);
+}
+
+//==============================================================================
+// Presets enregistrés
+//==============================================================================
+
+// "+" puis ✓ du menu Enregistrés : enregistre l'état actuel du synthé dans « My presets »
+// (POST /presets : le serveur crée un preset Private et l'ajoute à la liste commune).
+void MainComponent::saveCurrentPreset (const juce::String& chosenName)
+{
+    if (session.isGuest)
+        return;
+
+    auto& apvts = processor.getAPVTS();
+
+    // nom tapé dans le menu (prérempli avec celui du preset) ; vide : "Untitled preset"
+    auto name = chosenName.trim();
+    if (name.isEmpty())
+        name = "Untitled preset";
+
+    std::map<juce::String, float> parameters;
+
+    for (const auto& spec : HarmoniaCharter::params)
+    {
+        const auto id = HarmoniaParams::toJuce (spec.id);
+
+        if (auto* prm = apvts.getParameter (id))
+            parameters[id] = prm->getValue();
+    }
+
+    const auto modelId   = apvts.state[UiState::modelId].toString();
+    const auto modelName = apvts.state[UiState::modelName].toString();
+
+    juce::Thread::launch ([safe = juce::Component::SafePointer<MainComponent> (this),
+                           be = backend.shared_from_this(), name, parameters, modelId, modelName]
+    {
+        auto result = be->savePreset (name, parameters, modelId, modelName);
+
+        juce::MessageManager::callAsync ([safe, result = std::move (result), parameters]() mutable
+        {
+            if (safe == nullptr)
+                return;
+
+            if (! result.success)
+            {
+                const auto message = result.errorCode == "LIBRARY_FULL"
+                    ? juce::String ("Your preset list is full. Remove a preset here or on the website, then try again.")
+                    : result.networkError
+                        ? juce::String ("The Harmonia server can't be reached. Check your connection and try again.")
+                        : (result.errorMessage.isNotEmpty() ? result.errorMessage
+                                                            : juce::String ("Please try again."));
+
+                HarmoniaAlert::warning (safe.getComponent(), "Preset not saved", message,
+                                        HarmoniaAlert::Position::TopCenter);
+                return;
+            }
+
+            auto preset = result.preset;
+            preset.isOwner = true;
+            if (preset.parameters.empty())
+                preset.parameters = parameters;
+
+            // en tête de liste tout de suite, comme sur le site (tri par date d'ajout)
+            safe->savedPresets.insert (safe->savedPresets.begin(), preset);
+            safe->pushSavedPresets();
+        });
+    });
+}
+
+void MainComponent::loadSavedPreset (const SavedPreset& preset)
+{
+    const auto locked = headerComponent->getMode() == HeaderComponent::Mode::Refine
+                            ? getLockedParamIds()
+                            : juce::StringArray();
+
+    processor.getPatchUndo().checkpoint();
+
+    auto r = PresetLoader::loadFromParameters (preset.parameters, preset.name,
+                                               processor.getAPVTS(), locked);
+
+    if (! r.success)
+    {
+        HarmoniaAlert::error (this, Strings::Errors::ErrorTitle,
+                              r.errorMessage.isNotEmpty() ? r.errorMessage
+                                                          : Strings::Errors::UnreadableAIResponse,
+                              HarmoniaAlert::Position::Center);
+        return;
+    }
+
+    setPresetName (r.presetName);
+    setCurrentModel (preset.modelId, preset.modelName);
+
+    if (preset.prompt.isNotEmpty())
+        headerComponent->setPromptText (preset.prompt);
+
+    focusKeyboardSoon();
+}
+
+void MainComponent::pushSavedPresets()
+{
+    headerComponent->setSavedPresets (savedPresets);
+    headerComponent->setSharedPresets (sharedPresets);
+}
+
+// « My presets » (GET /library) et « Shared with me » (GET /presets/shared-with-me), en
+// arrière-plan. Les presets enregistrés avant le branchement au serveur sont envoyés d'abord.
+// throttle : à l'ouverture de la liste, pas plus d'une synchro toutes les 3 s.
+void MainComponent::refreshPresetsAsync (bool throttle)
+{
+    if (session.isGuest)
+        return;
+
+    const auto now = juce::Time::getMillisecondCounter();
+    if (throttle && now - lastPresetSyncMs < 3000)
+        return;
+
+    lastPresetSyncMs = now;
+
+    auto legacy = std::move (legacySavedPresets);
+    legacySavedPresets.clear();
+
+    juce::Thread::launch ([safe = juce::Component::SafePointer<MainComponent> (this),
+                           be = backend.shared_from_this(), legacy = std::move (legacy)]
+    {
+        // presets locaux d'avant : envoyés un par un ; ceux qui échouent sont gardés
+        std::vector<SavedPreset> notSent;
+
+        for (const auto& p : legacy)
+            if (! be->savePreset (p.name, p.parameters).success)
+                notSent.push_back (p);
+
+        auto library = be->fetchLibrary();
+        auto shared  = be->fetchSharedWithMe();
+
+        juce::MessageManager::callAsync ([safe, library = std::move (library), shared = std::move (shared),
+                                          notSent = std::move (notSent), hadLegacy = ! legacy.empty()]() mutable
+        {
+            if (safe == nullptr)
+                return;
+
+            if (hadLegacy)
+            {
+                safe->legacySavedPresets = std::move (notSent);
+
+                if (safe->legacySavedPresets.empty())
+                    safe->processor.getAPVTS().state.removeProperty (UiState::savedPresets, nullptr);
+            }
+
+            if (library.success)
+                safe->savedPresets = std::move (library.presets);
+
+            if (shared.success)
+                safe->sharedPresets = std::move (shared.presets);
+
+            if (library.success || shared.success)
+                safe->pushSavedPresets();
+        });
+    });
+}
+
+// Corbeille d'une tuile : mon preset est supprimé partout (le header a demandé une
+// confirmation), celui d'un autre est seulement retiré de ma liste.
+void MainComponent::removeSavedPresetAsync (const SavedPreset& preset)
+{
+    savedPresets.erase (std::remove_if (savedPresets.begin(), savedPresets.end(),
+                                        [&] (const SavedPreset& x) { return x.id == preset.id; }),
+                        savedPresets.end());
+
+    juce::Thread::launch ([safe = juce::Component::SafePointer<MainComponent> (this),
+                           be = backend.shared_from_this(), preset]
+    {
+        if (be->removePreset (preset))
+            return;
+
+        juce::MessageManager::callAsync ([safe]
+        {
+            if (safe == nullptr)
+                return;
+
+            HarmoniaAlert::warning (safe.getComponent(), "Could not delete preset",
+                                    "The preset was restored. Please try again.",
+                                    HarmoniaAlert::Position::TopCenter);
+            safe->refreshPresetsAsync (false);
+        });
+    });
+}
+
+// Preset partagé avec moi : GET /presets/{id} pour avoir ses paramètres, puis chargement.
+void MainComponent::fetchAndLoadPresetAsync (int presetId)
+{
+    juce::Thread::launch ([safe = juce::Component::SafePointer<MainComponent> (this),
+                           be = backend.shared_from_this(), presetId]
+    {
+        auto result = be->fetchPreset (presetId);
+
+        juce::MessageManager::callAsync ([safe, result = std::move (result)]
+        {
+            if (safe == nullptr)
+                return;
+
+            if (result.success && ! result.preset.parameters.empty())
+            {
+                safe->loadSavedPreset (result.preset);
+                return;
+            }
+
+            HarmoniaAlert::warning (safe.getComponent(), "Preset unavailable",
+                                    result.networkError
+                                        ? juce::String ("The Harmonia server can't be reached.")
+                                        : juce::String ("This preset is no longer shared with you."),
+                                    HarmoniaAlert::Position::TopCenter);
+            safe->refreshPresetsAsync (false);
+        });
+    });
+}
+
+// Presets enregistrés localement avant le branchement au serveur (state du plugin)
+std::vector<SavedPreset> MainComponent::readLegacySavedPresets() const
+{
+    std::vector<SavedPreset> out;
+
+    const auto parsed = juce::JSON::parse (processor.getAPVTS().state
+                                               .getProperty (UiState::savedPresets).toString());
+
+    if (auto* arr = parsed.getArray())
+    {
+        for (const auto& v : *arr)
+        {
+            SavedPreset p;
+            p.name = v.getProperty ("name", "").toString().trim();
+
+            if (auto* params = v.getProperty ("parameters", {}).getDynamicObject())
+                for (const auto& nv : params->getProperties())
+                    p.parameters[nv.name.toString()] = (float) (double) nv.value;
+
+            if (p.name.isEmpty())
+                p.name = "Untitled preset";
+
+            if (! p.parameters.empty())
+                out.push_back (std::move (p));
+        }
+    }
+
+    return out;
 }

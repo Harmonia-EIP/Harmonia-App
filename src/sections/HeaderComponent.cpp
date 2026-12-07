@@ -23,6 +23,7 @@ HeaderComponent::HeaderComponent (const UserSession& s, AIModelList initialModel
     presetLabel.setJustificationType (juce::Justification::centred);
     addAndMakeVisible (presetLabel);
 
+
     // Home
     homeButton.setTooltip (session.isGuest ? Strings::Buttons::Back
                                            : Strings::Buttons::Logout);
@@ -38,8 +39,30 @@ HeaderComponent::HeaderComponent (const UserSession& s, AIModelList initialModel
     rebuildModelPicker ({});
     addAndMakeVisible (modelPicker);
 
-    // Historique : vide au départ, rempli par setHistory() quand le profil arrive
-    historyPicker.setInteractive (false);
+    // Mise à jour : cachée tant que MainComponent n'en a pas trouvé une
+    addChildComponent (updateBadge);
+    updateBadge.onClick = [this] { if (onUpdateClicked) onUpdateClicked(); };
+
+    // Historique : vide au départ, rempli par setHistory() quand le profil arrive.
+    // Toujours cliquable pour un compte (les onglets du menu basculent vers les presets enregistrés).
+    historyPicker.setInteractive (! session.isGuest);
+    historyPicker.onListModeChanged = [this] (HistoryPicker::ListMode) { updateHistoryTooltip(); };
+    historyPicker.onMenuOpened = [this]
+    {
+        if (onPresetListOpened)
+            onPresetListOpened();
+    };
+
+    // fenêtres flottantes fermées : le clavier revient au plugin
+    historyPicker.onMenuClosed     = [this] { if (onPopupClosed) onPopupClosed(); };
+    modelPicker.onMenuClosed       = [this] { if (onPopupClosed) onPopupClosed(); };
+    paletteSelector.onEditorClosed = [this] { if (onPopupClosed) onPopupClosed(); };
+
+    historyPicker.onSaveCurrent = [this] (const juce::String& name)
+    {
+        if (onSaveCurrent)
+            onSaveCurrent (name);
+    };
     updateHistoryTooltip();
 
     // Serveur injoignable : un clic explique pourquoi l'historique est vide
@@ -53,12 +76,54 @@ HeaderComponent::HeaderComponent (const UserSession& s, AIModelList initialModel
     // Le picker ne renvoie que des index : on les traduit ici en entrées complètes
     historyPicker.onSelect = [this] (int index)
     {
+        if (historyPicker.getListMode() == HistoryPicker::ListMode::Shared)
+        {
+            if (juce::isPositiveAndBelow (index, (int) sharedPresets.size()) && onSharedSelected)
+                onSharedSelected (sharedPresets[(size_t) index]);
+            return;
+        }
+
+        if (historyPicker.getListMode() == HistoryPicker::ListMode::Saved)
+        {
+            if (juce::isPositiveAndBelow (index, (int) savedPresets.size()) && onSavedSelected)
+                onSavedSelected (savedPresets[(size_t) index]);
+            return;
+        }
+
         if (juce::isPositiveAndBelow (index, (int) historyEntries.size()) && onHistorySelected)
             onHistorySelected (historyEntries[(size_t) index]);
     };
 
     historyPicker.onDelete = [this] (int index)
     {
+        if (historyPicker.getListMode() == HistoryPicker::ListMode::Shared)
+        {
+            if (! juce::isPositiveAndBelow (index, (int) sharedPresets.size()))
+                return;
+
+            const auto preset = sharedPresets[(size_t) index];
+            sharedPresets.erase (sharedPresets.begin() + index);
+            updateHistoryTooltip();
+
+            if (onSharedRemoved)
+                onSharedRemoved (preset);
+            return;
+        }
+
+        if (historyPicker.getListMode() == HistoryPicker::ListMode::Saved)
+        {
+            if (! juce::isPositiveAndBelow (index, (int) savedPresets.size()))
+                return;
+
+            const auto preset = savedPresets[(size_t) index];
+            savedPresets.erase (savedPresets.begin() + index);
+            updateHistoryTooltip();
+
+            if (onSavedDeleted)
+                onSavedDeleted (preset);
+            return;
+        }
+
         if (! juce::isPositiveAndBelow (index, (int) historyEntries.size()))
             return;
 
@@ -152,17 +217,13 @@ HeaderComponent::HeaderComponent (const UserSession& s, AIModelList initialModel
     logoButton.setTooltip ("Refine mode (coming soon)");
     addAndMakeVisible (actionButton);
 
-    // Logo chargé directement ici (plus besoin de setLogo depuis le parent)
+    // Toujours le logo Harmonia dans la barre (l'avatar du compte n'est affiché que sur le site)
     {
         auto img = juce::ImageCache::getFromMemory (BinaryData::harmonia_logo_png,
                                                     BinaryData::harmonia_logo_pngSize);
         jassert (img.isValid());
-        defaultLogo = img;
         logoButton.setLogo (img);
     }
-
-    // Avatar du compte : invité ou pas d'avatar -> le logo Harmonia reste
-    setAvatarUrl (session.avatarUrl);
 
     // Clic ailleurs que sur la barre => le curseur disparaît et le placeholder revient
     juce::Desktop::getInstance().addGlobalMouseListener (this);
@@ -184,44 +245,6 @@ HeaderComponent::HeaderComponent (const UserSession& s, AIModelList initialModel
 HeaderComponent::~HeaderComponent()
 {
     juce::Desktop::getInstance().removeGlobalMouseListener (this);
-}
-
-void HeaderComponent::setAvatarUrl (const juce::String& rawUrl)
-{
-    const auto url = session.isGuest ? juce::String() : rawUrl.trim();
-
-    if (url == currentAvatarUrl)
-        return;
-
-    currentAvatarUrl = url;
-    const int requestId = ++avatarRequestId;
-
-    // Pas d'avatar (ou supprimé depuis le site) : logo Harmonia
-    if (! AvatarLoader::isUsableUrl (url))
-    {
-        logoButton.setLogo (defaultLogo);
-        return;
-    }
-
-    // Déjà en cache : affiché tout de suite, sans flash du logo
-    const auto cached = AvatarLoader::loadFromCache (url);
-
-    if (cached.isValid())
-    {
-        logoButton.setLogo (cached);
-        return;
-    }
-
-    logoButton.setLogo (defaultLogo);   // le temps du téléchargement
-
-    AvatarLoader::fetchAsync (url,
-        [safe = juce::Component::SafePointer<HeaderComponent> (this), requestId] (juce::Image img)
-        {
-            if (safe == nullptr || ! img.isValid() || safe->avatarRequestId != requestId)
-                return;
-
-            safe->logoButton.setLogo (img);
-        });
 }
 
 //==============================================================================
@@ -258,7 +281,60 @@ void HeaderComponent::setHistory (const HistoryList& entries)
     }
 
     historyPicker.setItems (items);
-    historyPicker.setInteractive (! session.isGuest && ! items.empty());
+    historyPicker.setInteractive (! session.isGuest);
+    updateHistoryTooltip();
+}
+
+void HeaderComponent::setSavedPresets (const SavedList& presets)
+{
+    savedPresets = presets;
+
+    HistoryItems items;
+    items.reserve (savedPresets.size());
+
+    for (const auto& p : savedPresets)
+    {
+        HistoryItem it;
+        it.title = p.name;
+        it.type  = {};   // pas de badge GEN / REF sur un preset enregistré
+        it.date  = HistoryUtils::formatDate (p.createdAt);
+
+        // mon preset : son statut (comme sur le site) ; celui d'un autre : son auteur
+        if (p.isOwner)
+            it.model = p.status == "published" ? "Published"
+                     : p.status == "shared"    ? "Shared with friends"
+                                               : "Private";
+        else
+            it.model = p.author.isNotEmpty() ? "By " + p.author : juce::String ("Added from the gallery");
+
+        it.confirmDelete = p.isOwner;   // supprimé partout : 2 clics
+        items.push_back (std::move (it));
+    }
+
+    historyPicker.setSavedItems (items);
+    updateHistoryTooltip();
+}
+
+void HeaderComponent::setSharedPresets (const SavedList& presets)
+{
+    sharedPresets = presets;
+
+    HistoryItems items;
+    items.reserve (sharedPresets.size());
+
+    for (const auto& p : sharedPresets)
+    {
+        HistoryItem it;
+        it.title  = p.name;
+        it.type   = {};   // pas de badge GEN / REF
+        it.date   = HistoryUtils::formatDate (p.createdAt);
+        it.model  = p.author.isNotEmpty() ? "Shared by " + p.author : juce::String ("Shared with you");
+        it.shared = true;
+        it.canDelete = false;   // seul l'auteur peut arrêter le partage (sur le site)
+        items.push_back (std::move (it));
+    }
+
+    historyPicker.setSharedItems (items);
     updateHistoryTooltip();
 }
 
@@ -277,6 +353,10 @@ void HeaderComponent::updateHistoryTooltip()
 
     if (session.isGuest)
         historyPicker.setTooltip (H::GuestTip);
+    else if (historyPicker.getListMode() == HistoryPicker::ListMode::Saved)
+        historyPicker.setTooltip (savedPresets.empty() ? H::SavedEmptyTip : H::SavedTip);
+    else if (historyPicker.getListMode() == HistoryPicker::ListMode::Shared)
+        historyPicker.setTooltip (sharedPresets.empty() ? H::SharedEmptyTip : H::SharedTip);
     else if (historyPicker.isUnavailable())
         historyPicker.setTooltip (H::OfflineTip);
     else if (historyEntries.empty())
@@ -752,6 +832,22 @@ void HeaderComponent::paint (juce::Graphics& g)
 void HeaderComponent::setPresetName (const juce::String& name)
 {
     presetLabel.setText (name.toUpperCase(), juce::dontSendNotification);
+
+    // nom proposé à l'enregistrement : rien tant qu'aucun preset n'est chargé
+    const bool unset = name.trim().isEmpty()
+                    || name.trim().equalsIgnoreCase (Strings::Labels::UnsetPreset);
+    historyPicker.setDefaultSaveName (unset ? juce::String() : name.trim());
+}
+
+void HeaderComponent::setUpdateAvailable (const juce::String& version, const juce::String& current, bool mandatory)
+{
+    updateBadge.show (version, current, mandatory);
+    resized();   // largeur selon le texte
+}
+
+void HeaderComponent::clearUpdate()
+{
+    updateBadge.hide();
 }
 
 void HeaderComponent::resized()
@@ -764,7 +860,7 @@ void HeaderComponent::resized()
     const int topY       = 6;
     const int titleNudge = 1;
     const int homeGap    = 4;     // pseudo collé à la maison
-    const int leftZoneW  = 124;   // largeur FIXE de la zone gauche, quel que soit le pseudo
+    const int leftZoneW  = 120;   // largeur FIXE de la zone gauche, quel que soit le pseudo
 
     homeButton.setBounds (row.getX(), topY, homeSize, homeSize);
 
@@ -779,73 +875,73 @@ void HeaderComponent::resized()
     // Ne dépend plus du pseudo : le reste du layout ne bouge plus
     const int leftEdge = row.getX() + leftZoneW;
 
-    // ---------- DROITE : modèle + load/export (même axe que la barre) ----------
-    const int rowH      = 34;
-    const int barCy     = cy - 6;      // <- descends/monte la barre ET les boutons ici
-    const int pickerW   = 140;
-    const int pickerGap = 10;
+    // ---------- Même axe pour la barre et les boutons ----------
+    const int rowH  = 34;
+    const int barCy = cy - 6;      // <- descends/monte la barre ET les boutons ici
 
-    // Historique : capsule "cartes empilées + nombre" (~64 px)
-    const int historyW = 78;
-
-    // Icône aléatoire : petite et discrète, carrée
-    const int randomW     = 26;
-    const int randomGap   = 8;         // écart icône <-> barre (avant : barGap = 20)
-    const int btnGap      = 6;
-    const int historyMinW = 56;
-
-    // Un seul écart pour les deux côtés de la barre
-    const int barGap = 20;
-
-    fileGroupBounds = { row.getRight() - 68, barCy - rowH / 2, 68, rowH };
-    loadButton.setBounds (fileGroupBounds.withWidth (34));
-    saveButton.setBounds (fileGroupBounds.withTrimmedLeft (34));
-
-    const int modelX = fileGroupBounds.getX() - pickerGap - pickerW;
-
-    // ---------- CENTRE : barre de prompt + preset dessous ----------
+    // Barre de prompt : 392 px max, toujours centrée dans la fenêtre
     const int barH = 42, labelH = 14, gap = 4;
+    const int barMaxHalf = 196;
     const int top = barCy - barH / 2;
     const int cx  = getWidth() / 2;
 
-    // Demi-largeur max : formule d'ORIGINE, le bouton aléatoire ne réduit pas la barre
-    const int halfLeft  = cx - (leftEdge + pickerGap + historyW + barGap);
-    const int halfRight = modelX - barGap - cx;
-    const int half      = juce::jmin (halfLeft, halfRight, 310);   // 310 = 620 / 2
+    // Droite : [barre] aléatoire, modèle, import | export (serrés)
+    const int fileW = 56, fileGap = 8;
+    const int randomW = 24, randomGap = 6;
+    const int pickerGap = 8, pickerMinW = 104, pickerMaxW = 140;
+
+    // Gauche : capsule historique / enregistrés, avec un peu d'air avant la barre
+    const int historyMinW = 64, historyMaxW = 68, historyGap = 16, leftGap = 4;
+
+    fileGroupBounds = { row.getRight() - fileW, barCy - rowH / 2, fileW, rowH };
+    loadButton.setBounds (fileGroupBounds.withWidth (fileW / 2));
+    saveButton.setBounds (fileGroupBounds.withTrimmedLeft (fileW / 2));
+
+    const int halfLeft  = cx - (leftEdge + leftGap + historyMinW + historyGap);
+    const int halfRight = fileGroupBounds.getX() - fileGap - pickerMinW - pickerGap
+                          - randomW - randomGap - cx;
+    const int half      = juce::jmin (halfLeft, halfRight, barMaxHalf);
 
     if (half >= 170)   // barre >= 340 px
     {
-        // Barre parfaitement centrée, écart identique des deux côtés
+        // Barre parfaitement centrée ; la place qui reste va aux capsules autour
         promptBounds = { cx - half, top, half * 2, barH };
 
-        // dé collé à la barre, historique décalé à sa gauche
-        // icône collée à la barre, historique décalé à sa gauche. La barre garde
-        // sa taille : si la place manque, c'est l'historique qui se rétrécit.
-        randomButton.setBounds (promptBounds.getX() - randomGap - randomW,
-                        barCy - randomW / 2, randomW, randomW);
-
-        const int histRight = randomButton.getX() - btnGap;
-        const int histW     = juce::jlimit (historyMinW, historyW,
-                                            histRight - (leftEdge + pickerGap));
+        const int histRight = promptBounds.getX() - historyGap;
+        const int histW     = juce::jlimit (historyMinW, historyMaxW,
+                                            histRight - (leftEdge + leftGap));
 
         historyPicker.setBounds (histRight - histW, barCy - rowH / 2, histW, rowH);
 
-        modelPicker.setBounds (promptBounds.getRight() + barGap,
-                               barCy - rowH / 2, pickerW, rowH);
+        randomButton.setBounds (promptBounds.getRight() + randomGap,
+                                barCy - randomW / 2, randomW, randomW);
+
+        const int modelX = randomButton.getRight() + pickerGap;
+        const int modelW = juce::jlimit (pickerMinW, pickerMaxW,
+                                         fileGroupBounds.getX() - fileGap - modelX);
+
+        modelPicker.setBounds (modelX, barCy - rowH / 2, modelW, rowH);
     }
     else
     {
-        // Fenêtre étroite : on revient à un placement entre les deux
-        modelPicker.setBounds (modelX, barCy - rowH / 2, pickerW, rowH);
+        // Fenêtre étroite : capsules à leur place, la barre prend ce qui reste entre les deux
+        modelPicker.setBounds (fileGroupBounds.getX() - fileGap - pickerMaxW,
+                               barCy - rowH / 2, pickerMaxW, rowH);
 
-        historyPicker.setBounds (leftEdge + pickerGap, barCy - rowH / 2, historyW, rowH);
+        historyPicker.setBounds (leftEdge + leftGap, barCy - rowH / 2, historyMaxW, rowH);
 
-        randomButton.setBounds (historyPicker.getRight() + btnGap,
+        randomButton.setBounds (modelPicker.getX() - pickerGap - randomW,
                                 barCy - randomW / 2, randomW, randomW);
 
-        const int barX = randomButton.getRight() + randomGap;
+        const int barX = historyPicker.getRight() + historyGap;
         promptBounds = { barX, top,
-                         juce::jmax (0, modelPicker.getX() - barGap - barX), barH };
+                         juce::jmax (0, randomButton.getX() - randomGap - barX), barH };
+    }
+
+    // pastille de mise à jour : sous import / export, calée à droite
+    {
+        const int w = updateBadge.getIdealWidth();
+        updateBadge.setBounds (fileGroupBounds.getRight() - w, fileGroupBounds.getBottom() + 6, w, 22);
     }
 
     // nom du preset : du bord gauche du logo au bord droit du bouton GENERATE

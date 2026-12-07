@@ -550,3 +550,126 @@ TEST_CASE ("Historique : un invité ne passe jamais en état hors ligne", "[ui][
     CHECK_FALSE (header.getHistoryPicker().isUnavailable());
     CHECK (header.getHistoryPicker().getTooltip() == Strings::History::GuestTip);
 }
+
+// ============================================================
+// Mode Refine : point lumineux par paramètre + point de section (tout garder d'un coup)
+// ============================================================
+
+namespace
+{
+    SectionPanel* panelOf (juce::Component* c)
+    {
+        for (auto* p = c != nullptr ? c->getParentComponent() : nullptr; p != nullptr; p = p->getParentComponent())
+            if (auto* panel = dynamic_cast<SectionPanel*> (p))
+                return panel;
+        return nullptr;
+    }
+
+    std::vector<LockableControl*> lockablesUnder (juce::Component& root)
+    {
+        std::vector<LockableControl*> out;
+        std::function<void (juce::Component&)> walk = [&] (juce::Component& c)
+        {
+            for (auto* child : c.getChildren())
+            {
+                if (auto* l = dynamic_cast<LockableControl*> (child))
+                    out.push_back (l);
+                walk (*child);
+            }
+        };
+        walk (root);
+        return out;
+    }
+}
+
+TEST_CASE ("Section : le point n'apparaît qu'en mode Refine", "[ui][refine]")
+{
+    OnScreen f;
+    auto* header = findFirst<HeaderComponent> (f.ui);
+    auto* panel  = panelOf (findByParam<KnobControl> (f.ui, HarmoniaParams::IDs::filterCutoff));
+    REQUIRE (header != nullptr);
+    REQUIRE (panel != nullptr);
+
+    CHECK_FALSE (panel->isSectionLockVisible());
+
+    header->setMode (HeaderComponent::Mode::Refine);
+    CHECK (panel->isSectionLockVisible());
+    CHECK (panel->getLocalBounds().toFloat().contains (panel->getSectionLockBounds()));   // en haut à droite, dans le panneau
+    CHECK (panel->getSectionLockBounds().getCentreX() > panel->getWidth() * 0.5f);
+
+    header->setMode (HeaderComponent::Mode::Generate);
+    CHECK_FALSE (panel->isSectionLockVisible());
+}
+
+TEST_CASE ("Section : un clic garde toute la section, un second la libère", "[ui][refine]")
+{
+    OnScreen f;
+    findFirst<HeaderComponent> (f.ui)->setMode (HeaderComponent::Mode::Refine);
+
+    auto* cutoff = findByParam<KnobControl> (f.ui, HarmoniaParams::IDs::filterCutoff);
+    auto* panel  = panelOf (cutoff);
+    REQUIRE (panel != nullptr);
+    REQUIRE (panel->onSectionLockClicked);
+
+    const auto inFilter = lockablesUnder (*panel);
+    REQUIRE (inFilter.size() >= 2);
+
+    // un contrôle d'une autre section ne doit pas être touché
+    auto* mix = findByParam<KnobControl> (f.ui, HarmoniaParams::IDs::oscMix);
+    REQUIRE (mix != nullptr);
+    REQUIRE (panelOf (mix) != panel);
+
+    CHECK (panel->getSectionLockState() == SectionPanel::LockState::None);
+
+    panel->onSectionLockClicked();
+    for (auto* l : inFilter)
+        CHECK (l->isLocked());
+    CHECK_FALSE (mix->isLocked());
+    CHECK (panel->getSectionLockState() == SectionPanel::LockState::All);
+
+    panel->onSectionLockClicked();
+    for (auto* l : inFilter)
+        CHECK_FALSE (l->isLocked());
+    CHECK (panel->getSectionLockState() == SectionPanel::LockState::None);
+}
+
+TEST_CASE ("Section : état partiel, puis le clic garde tout", "[ui][refine]")
+{
+    OnScreen f;
+    findFirst<HeaderComponent> (f.ui)->setMode (HeaderComponent::Mode::Refine);
+
+    auto* cutoff = findByParam<KnobControl> (f.ui, HarmoniaParams::IDs::filterCutoff);
+    auto* panel  = panelOf (cutoff);
+    REQUIRE (panel != nullptr);
+
+    cutoff->setLocked (true);   // un seul paramètre gardé
+    CHECK (panel->getSectionLockState() == SectionPanel::LockState::Some);
+
+    panel->onSectionLockClicked();   // partiel -> tout gardé (pas tout libéré)
+    for (auto* l : lockablesUnder (*panel))
+        CHECK (l->isLocked());
+    CHECK (panel->getSectionLockState() == SectionPanel::LockState::All);
+
+    // libérer un seul paramètre à la main repasse la section en partiel
+    cutoff->setLocked (false);
+    CHECK (panel->getSectionLockState() == SectionPanel::LockState::Some);
+}
+
+TEST_CASE ("Section : garder une section ne touche pas aux autres", "[ui][refine]")
+{
+    OnScreen f;
+    auto* header = findFirst<HeaderComponent> (f.ui);
+    header->setMode (HeaderComponent::Mode::Refine);
+
+    auto* panel = panelOf (findByParam<KnobControl> (f.ui, HarmoniaParams::IDs::filterCutoff));
+    REQUIRE (panel != nullptr);
+    panel->onSectionLockClicked();
+
+    // les points de toutes les sections restent cohérents avec les contrôles
+    for (auto* l : lockablesUnder (f.ui))
+    {
+        auto* c = dynamic_cast<juce::Component*> (l);
+        INFO (l->getParamId());
+        CHECK (l->isLocked() == (panelOf (c) == panel));
+    }
+}

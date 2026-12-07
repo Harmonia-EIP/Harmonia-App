@@ -47,9 +47,19 @@ public:
     }
 
     std::function<void()> onChange;
+    std::function<void()> onMenuClosed;   // menu fermé (choix ou non) : le parent rend le clavier
 
     void paint (juce::Graphics&) override;
     void mouseDown (const juce::MouseEvent&) override { if (interactive) showMenu(); }
+
+    /** Toujours le nom complet du modèle (la capsule peut le tasser) ; sinon le texte fixé (invité...). */
+    juce::String getTooltip() override
+    {
+        if (interactive && ! items.empty())
+            return "AI model: " + getSelectedName() + " (click to change)";
+
+        return SettableTooltipClient::getTooltip();
+    }
 
 private:
     struct Item { juce::String name; int id; };

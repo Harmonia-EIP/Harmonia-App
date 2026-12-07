@@ -1,0 +1,4 @@
+{
+  "version": "@PROJECT_VERSION@",
+  "min_version": "@HARMONIA_MIN_SUPPORTED_VERSION@"
+}

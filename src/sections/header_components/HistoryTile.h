@@ -41,6 +41,12 @@ private:
     int index;                       // index dans la liste complète (pas dans le filtre)
     juce::String title, date, model;
     bool refined;
+    bool saved;                      // preset enregistré : pas de badge GEN / REF
+    bool shared;                     // preset partagé avec moi : icône personne
+    bool canDelete;                  // croix affichée
+    bool confirmDelete;              // 1er clic arme, 2e clic supprime
+    bool deleteArmed = false;
+    juce::String titleTooltip;       // info-bulle normale (titre complet si coupé)
     juce::StringArray lines;         // titre déjà découpé
     bool hover = false, crossHover = false;
 

@@ -32,6 +32,7 @@
 
 class AuthService;
 class ProfileService;
+class PresetService;
 
 /**
  * Toujours créé par std::make_shared (voir HarmoniaAudioProcessor) : un thread de fond
@@ -110,6 +111,18 @@ public:
     void resetPaletteSyncState (const juce::StringArray& colours, int slot);
 
     bool deleteHistoryEntry (int entryId);
+
+    // =========================================================
+    // PRESETS (« My presets », liste commune avec le site) — bloquant, thread de fond
+    // =========================================================
+
+    PresetListResult fetchLibrary();
+    PresetListResult fetchSharedWithMe();
+    PresetResult     fetchPreset (int presetId);
+    PresetResult     savePreset (const juce::String& name, const std::map<juce::String, float>& parameters,
+                                 const juce::String& modelId = {}, const juce::String& modelName = {});
+    bool             removePreset (const SavedPreset& preset);
+
     bool clearHistory();
     bool touchHistoryEntry (int entryId);
 
@@ -134,4 +147,5 @@ private:
     std::unique_ptr<AuthService>    authService;
     std::unique_ptr<ProfileService> profileService;
     std::unique_ptr<AiService>      aiService;
+    std::unique_ptr<PresetService>  presetService;
 };
