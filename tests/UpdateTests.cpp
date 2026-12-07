@@ -96,3 +96,19 @@ TEST_CASE ("Mise à jour : serveur de test local accepté en http", "[update]")
     CHECK (info.available);
     CHECK (info.installerUrl.toString (false) == "http://127.0.0.1:8765/HarmoniaSetup.exe");
 }
+
+TEST_CASE ("Mise à jour : légère seulement si ces sons sont déjà installés", "[update]")
+{
+    const juce::String json = "{ \"version\": \"2.1.4\", \"min_version\": \"0.0.0\", \"sounds\": \"1.0.0\","
+        " \"windows\": { \"url\": \"HarmoniaSetup.exe\", \"sha256\": \"" + sha + "\", \"size\": 2950000000 },"
+        " \"windows_update\": { \"url\": \"HarmoniaUpdate.exe\", \"sha256\": \"" + sha + "\", \"size\": 4600000 } }";
+    auto file = [&] (const juce::String& sounds) { return UpdateChecker::parse (json, base, "2.1.0", sounds).installerUrl.getFileName(); };
+
+    CHECK (file ("1.0.0") == "HarmoniaUpdate.exe");
+    CHECK (file ({}) == "HarmoniaSetup.exe");          // pas de sons : l'installateur complet
+    CHECK (file ("0.9.0") == "HarmoniaSetup.exe");     // une nouvelle version des sons est sortie
+    CHECK (UpdateChecker::parse (json, base, "2.0.2").size == 2950000000);   // 3 Go : plus qu'un int 32 bits
+
+    // un latest.json d'avant la 2.1, sans fichier léger
+    CHECK (UpdateChecker::parse (latestJson ("2.1.4", "0.0.0"), base, "2.1.0", "1.0.0").installerUrl.getFileName() == "HarmoniaSetup.exe");
+}

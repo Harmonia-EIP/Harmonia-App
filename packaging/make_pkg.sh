@@ -1,14 +1,16 @@
 #!/bin/bash
-# macOS installer: the VST3 plugin and the standalone app of one build, in their standard folders (#59).
+# macOS installer: the VST3 plugin and the standalone app of one build, in their standard folders, and the sound
+# library where both find it, /Library/Application Support/Harmonia/Samples (#59).
 #
-#   packaging/make_pkg.sh <build>/Harmonia_artefacts/Release <version> <out.pkg>
+#   packaging/make_pkg.sh <build>/Harmonia_artefacts/Release <version> <out.pkg> <sounds folder (fetch_sounds.py)>
 #
 # Neither the code nor the installer is signed by Apple: macOS asks for "Open Anyway" once, for the installer only
 # (what it installs carries no quarantine flag, unlike a .vst3 taken out of a downloaded zip). With an Apple
 # Developer account, set HARMONIA_SIGN_APP ("Developer ID Application: ...") and HARMONIA_SIGN_PKG ("Developer ID
 # Installer: ..."), then notarise the result.
 set -euo pipefail
-release="$1"; version="$2"
+release="$1"; version="$2"; sounds="$4"
+test -f "$sounds/catalog.json" && test -f "$sounds/VERSION.txt" || { echo "$sounds is not a sound library" >&2; exit 1; }
 mkdir -p "$(dirname "$3")"; out="$(cd "$(dirname "$3")" && pwd)/$(basename "$3")"
 here="$(cd "$(dirname "$0")" && pwd)"
 work="$(mktemp -d)"
@@ -43,6 +45,14 @@ done
 pkgbuild --root "$work/root" --component-plist "$work/components.plist" --identifier com.harmonia-eip.harmonia \
          --version "$version" --install-location / "$work/Harmonia.pkg" > /dev/null
 
+# The sounds are a package of their own: installed whole, next to the plugin's
+shared="$work/sounds/Library/Application Support/Harmonia/Samples"
+mkdir -p "$shared"
+ditto "$sounds" "$shared"
+chmod -R a+rX "$work/sounds"
+pkgbuild --root "$work/sounds" --identifier com.harmonia-eip.harmonia.sounds --version "$(tr -d '[:space:]' < "$sounds/VERSION.txt")" \
+         --install-location / "$work/HarmoniaSounds.pkg" > /dev/null
+
 cp "$here/README.txt" "$work/resources/README.txt"
 cat > "$work/distribution.xml" <<XML
 <?xml version="1.0" encoding="utf-8"?>
@@ -53,8 +63,12 @@ cat > "$work/distribution.xml" <<XML
   <volume-check><allowed-os-versions><os-version min="11.0"/></allowed-os-versions></volume-check>
   <domains enable_localSystem="true"/>
   <choices-outline><line choice="harmonia"/></choices-outline>
-  <choice id="harmonia" title="Harmonia"><pkg-ref id="com.harmonia-eip.harmonia"/></choice>
+  <choice id="harmonia" title="Harmonia">
+    <pkg-ref id="com.harmonia-eip.harmonia"/>
+    <pkg-ref id="com.harmonia-eip.harmonia.sounds"/>
+  </choice>
   <pkg-ref id="com.harmonia-eip.harmonia" version="$version">Harmonia.pkg</pkg-ref>
+  <pkg-ref id="com.harmonia-eip.harmonia.sounds">HarmoniaSounds.pkg</pkg-ref>
 </installer-gui-script>
 XML
 productbuild --distribution "$work/distribution.xml" --resources "$work/resources" --package-path "$work" \

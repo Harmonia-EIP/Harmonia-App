@@ -1,10 +1,15 @@
 ; Installateur Windows de Harmonia (Inno Setup 6), construit par le CI (build-deploy.yml).
 ;
-;   iscc /DAppVersion=1.4.3 /DBuildDir=<build>\Harmonia_artefacts\Release /O<dossier> installer\Harmonia.iss
+;   iscc /DAppVersion=1.4.3 /DBuildDir=<build>\Harmonia_artefacts\Release /O<dossier> [/DSoundsDir=<sons>] installer\Harmonia.iss
 ;
 ; Installe les deux formats :
 ;   - Standalone : C:\Program Files\Harmonia\Harmonia.exe
 ;   - VST3       : C:\Program Files\Common Files\VST3\Harmonia.vst3 (dossier standard que les DAW scannent)
+;
+; Deux installateurs avec ce script :
+;   - HarmoniaSetup.exe  (avec /DSoundsDir, dossier de packaging\fetch_sounds.py) : le téléchargement du site, 3 Go.
+;     Pose aussi la bibliothèque de sons dans C:\ProgramData\Harmonia\Samples, commune au plugin et à l'app.
+;   - HarmoniaUpdate.exe (sans) : mise à jour légère, pour qui a déjà ces sons (UpdateChecker.cpp choisit).
 ;
 ; Lancé par le plugin pour une mise à jour :
 ;   - depuis l'app standalone : /SILENT /relaunch=1  -> pas d'assistant, l'app est relancée à la fin
@@ -15,6 +20,12 @@
 #endif
 #ifndef BuildDir
   #define BuildDir "..\build\Harmonia_artefacts\Release"
+#endif
+
+#ifdef SoundsDir
+  #define OutputName "HarmoniaSetup"
+#else
+  #define OutputName "HarmoniaUpdate"
 #endif
 
 [Setup]
@@ -29,7 +40,7 @@ AppPublisherURL=https://harmonia-eip.com
 DefaultDirName={autopf}\Harmonia
 DisableDirPage=yes
 DisableProgramGroupPage=yes
-OutputBaseFilename=HarmoniaSetup
+OutputBaseFilename={#OutputName}
 Compression=lzma2
 SolidCompression=yes
 ArchitecturesAllowed=x64compatible
@@ -48,10 +59,17 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "{#BuildDir}\Standalone\Harmonia.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#BuildDir}\VST3\Harmonia.vst3\*"; DestDir: "{commoncf64}\VST3\Harmonia.vst3"; Flags: ignoreversion recursesubdirs createallsubdirs
+#ifdef SoundsDir
+; nocompression : du FLAC, déjà compressé
+Source: "{#SoundsDir}\*"; DestDir: "{commonappdata}\Harmonia\Samples"; Flags: ignoreversion recursesubdirs createallsubdirs nocompression
+#endif
 
 [InstallDelete]
 ; une ancienne version du bundle ne doit pas laisser de fichiers orphelins
 Type: filesandordirs; Name: "{commoncf64}\VST3\Harmonia.vst3"
+#ifdef SoundsDir
+Type: filesandordirs; Name: "{commonappdata}\Harmonia\Samples"
+#endif
 
 [Icons]
 Name: "{autoprograms}\Harmonia"; Filename: "{app}\Harmonia.exe"

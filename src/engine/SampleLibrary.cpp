@@ -77,6 +77,8 @@ juce::File SampleLibrary::defaultFolder()
     const auto fromEnvironment = juce::SystemStats::getEnvironmentVariable ("HARMONIA_SAMPLES_DIR", {});
     if (fromEnvironment.isNotEmpty())
         return juce::File (fromEnvironment);
+    if (sharedFolder().getChildFile ("catalog.json").existsAsFile())
+        return sharedFolder();
     const auto executable = juce::File::getSpecialLocation (juce::File::currentExecutableFile);
     const auto music = juce::File::getSpecialLocation (juce::File::userMusicDirectory);
     // folderNextTo: the bundle's own folder; the executable's: Harmonia.exe, which is in no bundle
@@ -88,7 +90,22 @@ juce::File SampleLibrary::defaultFolder()
     base = base.getChildFile ("Application Support");
    #endif
     const auto inAppData = base.getChildFile ("Harmonia").getChildFile ("Samples");
-    return inAppData.getChildFile ("catalog.json").existsAsFile() ? inAppData : music.getChildFile (folderName);
+    return inAppData.getChildFile ("catalog.json").existsAsFile() ? inAppData : sharedFolder();
+}
+
+juce::File SampleLibrary::sharedFolder()
+{
+    auto base = juce::File::getSpecialLocation (juce::File::commonApplicationDataDirectory);
+   #if JUCE_MAC
+    base = base.getChildFile ("Application Support");
+   #endif
+    return base.getChildFile ("Harmonia").getChildFile ("Samples");
+}
+
+juce::String SampleLibrary::versionOf (const juce::File& pack)
+{
+    const auto file = pack.getChildFile ("VERSION.txt");
+    return file.existsAsFile() ? file.loadFileAsString().trim() : juce::String();
 }
 
 juce::File SampleLibrary::packIn (const juce::File& place)

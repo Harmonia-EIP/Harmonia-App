@@ -43,9 +43,9 @@ propose jamais de mise à jour.
    techniques après une ligne vide.
 3. Merger `dev` dans `main`. `build-deploy.yml` fait le reste :
    - compile et lance les tests, avec le patch calculé ;
-   - construit l'installateur Windows `HarmoniaSetup.exe` (Inno Setup, `installer/Harmonia.iss`) ;
-   - construit l'installateur macOS `HarmoniaSetup.pkg` (`packaging/make_pkg.sh`, Intel et Apple Silicon) ;
-   - envoie le zip de la bibliothèque de sons `HarmoniaSamples-<version>.zip` s'il n'est pas déjà sur le site ;
+   - construit les installateurs Windows (Inno Setup, `installer/Harmonia.iss`) : `HarmoniaSetup.exe`, avec la
+     bibliothèque de sons (3 Go), et `HarmoniaUpdate.exe`, sans, pour les mises à jour ;
+   - construit l'installateur macOS `HarmoniaSetup.pkg`, avec les sons (`packaging/make_pkg.sh`) ;
    - écrit `latest.json` et envoie tout sur le VPS (`/var/www/harmonia-downloads`).
      `latest.json` est déplacé en dernier : un plugin ne voit la nouvelle version qu'une
      fois l'installateur en place.
@@ -114,13 +114,16 @@ d'empreinte SHA-256 valide.
 
 ## La bibliothèque de sons
 
-Le plugin ne les contient pas (2,9 Go) : l'utilisateur les télécharge une fois et met le dossier
-`Harmonia Samples` dans son dossier Musique, où le plugin et l'app standalone le cherchent.
+Elle est dans les installateurs : l'utilisateur l'a toujours. Ils la posent dans un dossier commun au plugin et à
+l'app, `C:\ProgramData\Harmonia\Samples` ou `/Library/Application Support/Harmonia/Samples`, avec un `VERSION.txt`.
 
-Le zip vient de la release `samples-<version>` de Harmonia-AI (trois archives de moins de 2 Go, la limite de
-GitHub). Pour une nouvelle version du paquet : publier la release côté Harmonia-AI, changer `SAMPLES` dans
-`build-deploy.yml` et le lien dans `DownloadButtons.tsx` de Harmonia-Web, puis supprimer l'ancien zip du VPS
-(`/var/www/harmonia-downloads`) quand le site pointe sur le nouveau.
+- Pour une mise à jour Windows, le plugin compare ce `VERSION.txt` au champ `sounds` de `latest.json` : même version,
+  il télécharge `HarmoniaUpdate.exe` (quelques Mo) ; sinon, ou avant la 2.1, `HarmoniaSetup.exe` (3 Go).
+- Les sons viennent de la release `samples-<version>` de Harmonia-AI, épinglée dans `packaging/sounds.json`. Pour une
+  nouvelle version : publier la release, puis changer `version`, `url` et les `sha256`. Tout le monde recevra alors
+  l'installateur complet à la mise à jour suivante.
+- Chaque déploiement envoie 6 Go au VPS et garde l'ancienne version pendant l'envoi : il refuse de commencer avec
+  moins de 16 Go libres.
 
 ## Tester en local
 

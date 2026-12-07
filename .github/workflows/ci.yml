@@ -72,6 +72,11 @@ jobs:
       - name: Run engine tests
         run: build/tests/HarmoniaEngine_Tests.exe
 
+      # Installe, met à jour et désinstalle pour de vrai, avec une mini-bibliothèque de sons
+      - name: Install, update, uninstall
+        shell: pwsh
+        run: installer/test_installer.ps1 build/Harmonia_artefacts/Release
+
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4
@@ -119,13 +124,22 @@ jobs:
       - name: Run plugin tests
         run: build/tests/Harmonia_Tests "~[ui]"
 
-      - name: Build installer
+      # Avec une mini-bibliothèque de sons : la vraie (3 Go) n'est ajoutée qu'au déploiement
+      - name: Build the installer and install it
         run: |
           version=$(jq -r .version build/release-info.json)
-          packaging/make_pkg.sh build/Harmonia_artefacts/Release "$version" build/installer/HarmoniaSetup.pkg
-
-      - name: Upload installer (to try a branch)
-        uses: actions/upload-artifact@v4
-        with:
-          name: HarmoniaSetup-macOS
-          path: build/installer/HarmoniaSetup.pkg
+          mkdir -p "build/sounds/vcsl/Free Aerophones"
+          echo '{"version": 1, "instruments": []}' > build/sounds/catalog.json
+          echo "1.0.0" > build/sounds/VERSION.txt
+          echo test | tee build/sounds/CREDITS.md > "build/sounds/vcsl/Free Aerophones/a_C4.flac"
+          packaging/make_pkg.sh build/Harmonia_artefacts/Release "$version" build/installer/HarmoniaSetup.pkg build/sounds
+          sudo installer -pkg build/installer/HarmoniaSetup.pkg -target /
+          for bundle in /Applications/Harmonia.app /Library/Audio/Plug-Ins/VST3/Harmonia.vst3; do
+            codesign --verify --deep --strict "$bundle"
+            test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$bundle/Contents/Info.plist")" = "$version"
+          done
+          diff -r build/sounds "/Library/Application Support/Harmonia/Samples"
+          /Applications/Harmonia.app/Contents/MacOS/Harmonia & app=$!
+          sleep 8
+          kill -0 "$app" || { echo "::error::l'app standalone s'est fermée"; exit 1; }
+          kill "$app"

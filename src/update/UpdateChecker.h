@@ -10,7 +10,11 @@
  * Le CI publie à chaque déploiement, à côté des zips :
  *   https://harmonia-eip.com/downloads/latest.json
  *   { "version": "1.4.7", "min_version": "1.2.0", "notes": "...",
- *     "windows": { "url": "HarmoniaSetup.exe", "sha256": "...", "size": 12345678 } }
+ *     "windows": { "url": "HarmoniaSetup.exe", "sha256": "...", "size": 2950000000 },
+ *     "sounds": "1.0.0", "windows_update": { "url": "HarmoniaUpdate.exe", ... } }
+ *
+ * HarmoniaSetup.exe contient la bibliothèque de sons (3 Go). Qui a déjà cette version des sons reçoit
+ * HarmoniaUpdate.exe, le plugin et l'app seuls ; les versions avant la 2.1 ne lisent que "windows".
  *
  * Le plugin compare avec sa propre version (JucePlugin_VersionString) :
  *   - plus récente            -> mise à jour proposée (pastille « Update »)
@@ -50,8 +54,10 @@ namespace UpdateChecker
     /** Adresse de latest.json, vide si ce build ne vérifie pas (build local sans HARMONIA_UPDATE_URL). */
     juce::String updateUrl();
 
-    /** Lit un latest.json (sans réseau, testable). base = adresse du fichier, pour les liens relatifs. */
-    Info parse (const juce::String& json, const juce::URL& base, const juce::String& current);
+    /** Lit un latest.json (sans réseau, testable). base = adresse du fichier, pour les liens relatifs ;
+        installedSounds = version des sons déjà installés par un installateur (vide : aucun). */
+    Info parse (const juce::String& json, const juce::URL& base, const juce::String& current,
+                const juce::String& installedSounds = {});
 
     /** Télécharge latest.json. Une seule requête par process : les autres instances du plugin
         (plusieurs pistes dans un DAW) réutilisent la réponse. */

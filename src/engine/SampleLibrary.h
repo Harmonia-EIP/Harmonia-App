@@ -2,12 +2,13 @@
  * @file SampleLibrary.h
  * @brief The recorded instruments installed on this machine, decoded in the background for the sample source.
  *
- * The sample packs (Harmonia-AI samples/README.md) are not in the plugin: they are downloaded once from the
- * website and unpacked into one folder named "Harmonia Samples" (catalog.json, CREDITS.md, one sub-folder per
- * library). The plugin and the standalone app both look for it, in this order (defaultFolder):
+ * The sample packs (Harmonia-AI samples/README.md) are not in the plugin but in one folder (catalog.json,
+ * CREDITS.md, one sub-folder per library) that the installers put where the plugin and the standalone app both
+ * look. In this order (defaultFolder):
  * - the folder in the HARMONIA_SAMPLES_DIR environment variable,
- * - next to the plugin or the app,
- * - in the user's Music folder: the place the website asks for, the same on macOS and Windows,
+ * - the one of the installers (sharedFolder): /Library/Application Support/Harmonia/Samples on macOS,
+ *   C:\\ProgramData\\Harmonia\\Samples on Windows,
+ * - "Harmonia Samples" next to the plugin or the app, or in the user's Music folder,
  * - in the user's application data (Harmonia/Samples).
  *
  * One library serves every instance of the process (juce::SharedResourcePointer in the processor): a grand piano
@@ -71,8 +72,12 @@ public:
         instrument someone plays is kept even beyond it. */
     static std::size_t defaultBudget();
 
-    /** The first of the folders above that holds a pack, else the one in the user's Music folder. */
+    /** The first of the folders above that holds a pack, else the one of the installers. */
     static juce::File defaultFolder();
+    /** Where the installers put the sounds, for every user of the machine. */
+    static juce::File sharedFolder();
+    /** VERSION.txt of a pack ("1.0.0"); empty when there is none. */
+    static juce::String versionOf (const juce::File& pack);
     /** The "Harmonia Samples" folder next to the outermost .vst3 / .app holding `executable` (the folder the
         download asks to drop both into), or an empty File when `executable` is in no such bundle. */
     static juce::File folderNextTo (const juce::File& executable);

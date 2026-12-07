@@ -191,3 +191,18 @@ TEST_CASE ("Samples: a pack unpacked by Windows into a folder of its own is foun
     CHECK (SampleLibrary::packIn (music) == music.getChildFile ("Harmonia Samples"));
     music.deleteRecursively();
 }
+
+TEST_CASE ("Samples: the installers' folder is the same for the plugin and the app, and says its version", "[samples]")
+{
+   #if JUCE_WINDOWS
+    CHECK (SampleLibrary::sharedFolder().getFullPathName().endsWithIgnoreCase ("\\ProgramData\\Harmonia\\Samples"));
+   #elif JUCE_MAC
+    CHECK (SampleLibrary::sharedFolder().getFullPathName() == "/Library/Application Support/Harmonia/Samples");
+   #endif
+    const auto pack = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("harmonia-version-test");
+    pack.createDirectory();
+    CHECK (SampleLibrary::versionOf (pack).isEmpty());
+    pack.getChildFile ("VERSION.txt").replaceWithText ("1.0.0\n");
+    CHECK (SampleLibrary::versionOf (pack) == "1.0.0");
+    pack.deleteRecursively();
+}

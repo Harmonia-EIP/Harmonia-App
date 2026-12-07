@@ -64,15 +64,23 @@ jobs:
           name: Harmonia-Standalone
           path: build/Harmonia_artefacts/Release/Standalone/
 
-      # Installateur (Inno Setup) : c'est lui que le plugin télécharge pour se mettre à jour
-      - name: Build installer
+      # Bibliothèque de sons : release samples-<version> de Harmonia-AI, vérifiée (packaging/sounds.json)
+      - name: Sound library
+        run: python packaging/fetch_sounds.py build/sounds
+
+      # Deux installateurs (Inno Setup) : HarmoniaSetup.exe avec les sons, pour le site et les versions qui ne les
+      # ont pas ; HarmoniaUpdate.exe sans, pour les mises à jour de ceux qui les ont déjà
+      - name: Build installers
         shell: pwsh
         run: |
           $version = (Get-Content build/release-info.json -Raw | ConvertFrom-Json).version
           Write-Host "Version : $version"
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
-          & $iscc "/DAppVersion=$version" "/DBuildDir=$PWD\build\Harmonia_artefacts\Release" "/O$PWD\build\installer" installer\Harmonia.iss
+          $common = "/DAppVersion=$version", "/DBuildDir=$PWD\build\Harmonia_artefacts\Release", "/O$PWD\build\installer"
+          & $iscc $common "/DSoundsDir=$PWD\build\sounds" /Q installer\Harmonia.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $iscc $common /Q installer\Harmonia.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item build/release-info.json build/installer/
 
@@ -81,6 +89,8 @@ jobs:
         with:
           name: Harmonia-Installer
           path: build/installer/
+          compression-level: 0   # 3 Go de FLAC : rien à gagner
+          retention-days: 3
 
   # Installateur macOS : le plugin et l'app, Intel et Apple Silicon (packaging/make_pkg.sh)
   build-macos:
@@ -114,96 +124,26 @@ jobs:
       - name: Build
         run: cmake --build build --target Harmonia_VST3 Harmonia_Standalone   # voir ci.yml
 
+      - name: Sound library
+        run: python3 packaging/fetch_sounds.py build/sounds
+
       - name: Build installer
         run: |
           version=$(jq -r .version build/release-info.json)
-          packaging/make_pkg.sh build/Harmonia_artefacts/Release "$version" build/installer/HarmoniaSetup.pkg
+          packaging/make_pkg.sh build/Harmonia_artefacts/Release "$version" build/installer/HarmoniaSetup.pkg build/sounds
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
           name: Harmonia-Installer-macOS
           path: build/installer/HarmoniaSetup.pkg
-
-  # Instruments enregistrés (2,9 Go) : envoyés une seule fois par version du paquet, pas à chaque déploiement
-  samples:
-    needs: ci
-    runs-on: ubuntu-latest
-    environment: production
-    timeout-minutes: 120
-    env:
-      SAMPLES: "1.0.0"   # release samples-<version> de Harmonia-AI ; à changer aussi sur le site (DownloadButtons)
-    steps:
-      - name: Already on the site?
-        id: site
-        run: |
-          size=$(curl -sfIL "https://harmonia-eip.com/downloads/HarmoniaSamples-$SAMPLES.zip" | tr -d '\r' | awk 'tolower($1) == "content-length:" {s = $2} END {print s + 0}')
-          echo "Taille sur le site : $size"
-          if [ "$size" -gt 1000000000 ]; then echo "present=true" >> "$GITHUB_OUTPUT"; fi
-
-      - uses: actions/checkout@v4
-        if: steps.site.outputs.present != 'true'
-
-      - name: Build the zip
-        if: steps.site.outputs.present != 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release download "samples-$SAMPLES" --repo Harmonia-EIP/Harmonia-AI --pattern 'harmonia-samples-full-*.tar' --dir archives
-          gh api -H 'Accept: application/vnd.github.raw' 'repos/Harmonia-EIP/Harmonia-AI/contents/HARMONIA/samples/release.json?ref=main' > release.json
-          test "$(jq -r .tag release.json)" = "samples-$SAMPLES"
-          python3 packaging/make_samples_zip.py archives "HarmoniaSamples-$SAMPLES.zip" --release release.json
-          rm -rf archives
-          echo "ZIP_SHA=$(sha256sum "HarmoniaSamples-$SAMPLES.zip" | cut -d' ' -f1)" >> "$GITHUB_ENV"
-
-      - name: Room on the VPS?
-        if: steps.site.outputs.present != 'true'
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USERNAME }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          script_stop: true
-          script: |
-            df -h /var/www/harmonia-downloads
-            free=$(df --output=avail -BG /var/www/harmonia-downloads | tail -1 | tr -dc 0-9)
-            if [ "$free" -lt 12 ]; then echo "moins de 12 Go libres sur le VPS, instruments non envoyes"; exit 1; fi
-
-      - name: Upload the zip (temp)
-        if: steps.site.outputs.present != 'true'
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USERNAME }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          source: "HarmoniaSamples-${{ env.SAMPLES }}.zip"
-          target: "/var/www/harmonia-downloads/tmp/"
-          overwrite: true
-          timeout: 120s
-          command_timeout: 90m
-
-      - name: Put it in place
-        if: steps.site.outputs.present != 'true'
-        uses: appleboy/ssh-action@v1.0.3
-        env:
-          ZIP_SHA: ${{ env.ZIP_SHA }}
-          SAMPLES: ${{ env.SAMPLES }}
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USERNAME }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          envs: ZIP_SHA,SAMPLES
-          script_stop: true
-          command_timeout: 20m
-          script: |
-            cd /var/www/harmonia-downloads
-            echo "$ZIP_SHA  tmp/HarmoniaSamples-$SAMPLES.zip" | sha256sum -c -
-            mv -f "tmp/HarmoniaSamples-$SAMPLES.zip" "HarmoniaSamples-$SAMPLES.zip"
-            ls -l --time-style=full-iso
+          compression-level: 0
+          retention-days: 3
 
   deploy:
-    needs: [build, build-macos, samples]
+    needs: [build, build-macos]
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     environment: production
     steps:
       - name: Download VST3 artifact
@@ -237,6 +177,7 @@ jobs:
           sparse-checkout: |
             CHANGELOG.md
             packaging/README.txt
+            packaging/sounds.json
           sparse-checkout-cone-mode: false
 
       - name: Check files
@@ -246,6 +187,7 @@ jobs:
           test -d release/vst3/Harmonia.vst3 || (echo "VST3 bundle manquant!" && exit 1)
           test -f release/standalone/Harmonia.exe || (echo "Standalone exe manquant!" && exit 1)
           test -f release/installer/HarmoniaSetup.exe || (echo "Installateur manquant!" && exit 1)
+          test -f release/installer/HarmoniaUpdate.exe || (echo "Installateur léger manquant!" && exit 1)
           test -f release/macos/HarmoniaSetup.pkg || (echo "Installateur macOS manquant!" && exit 1)
 
       - name: Create ZIPs
@@ -261,35 +203,80 @@ jobs:
       # latest.json : ce que le plugin lit pour savoir s'il y a une mise à jour
       - name: Create latest.json
         run: |
-          cp release/installer/HarmoniaSetup.exe release/macos/HarmoniaSetup.pkg .
+          mv release/installer/HarmoniaSetup.exe release/installer/HarmoniaUpdate.exe release/macos/HarmoniaSetup.pkg .
           cp repo/packaging/README.txt HarmoniaReadme.txt
           sha=$(sha256sum HarmoniaSetup.exe | cut -d' ' -f1)
           size=$(stat -c%s HarmoniaSetup.exe)
+          update_sha=$(sha256sum HarmoniaUpdate.exe | cut -d' ' -f1)
+          update_size=$(stat -c%s HarmoniaUpdate.exe)
           mac_sha=$(sha256sum HarmoniaSetup.pkg | cut -d' ' -f1)
           mac_size=$(stat -c%s HarmoniaSetup.pkg)
           # notes = début de la première section du CHANGELOG : de « [x.y.z] - Titre »
           # jusqu'à la première ligne vide (la partie technique qui suit n'est pas affichée)
           notes=$(awk '/^\[/{n++} n==1{if ($0 == "") exit; print} n==2{exit}' repo/CHANGELOG.md | head -n 30)
           jq --arg notes "$notes" --arg sha "$sha" --argjson size "$size" \
+             --arg update_sha "$update_sha" --argjson update_size "$update_size" \
              --arg mac_sha "$mac_sha" --argjson mac_size "$mac_size" \
+             --arg sounds "$(jq -r .version repo/packaging/sounds.json)" \
              --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
              '. + {notes: $notes, published_at: $date,
+                   sounds: $sounds,
                    windows: {url: "HarmoniaSetup.exe", sha256: $sha, size: $size},
+                   windows_update: {url: "HarmoniaUpdate.exe", sha256: $update_sha, size: $update_size},
                    macos: {url: "HarmoniaSetup.pkg", sha256: $mac_sha, size: $mac_size}}' \
              release/installer/release-info.json > latest.json
           cat latest.json
           echo "SETUP_SHA=$sha" >> $GITHUB_ENV
+          echo "UPDATE_SHA=$update_sha" >> $GITHUB_ENV
           echo "MAC_SHA=$mac_sha" >> $GITHUB_ENV
 
-      - name: Upload ZIPs (temp)
+      # Les deux installateurs complets font 3 Go chacun, et l'ancienne version reste en place pendant l'envoi
+      - name: Room on the VPS?
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script_stop: true
+          script: |
+            mkdir -p /var/www/harmonia-downloads/tmp
+            df -h /var/www/harmonia-downloads
+            free=$(df --output=avail -BG /var/www/harmonia-downloads | tail -1 | tr -dc 0-9)
+            if [ "$free" -lt 16 ]; then echo "moins de 16 Go libres sur le VPS : rien n'est envoye"; exit 1; fi
+
+      - name: Upload files (temp)
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          source: "Harmonia.vst3.zip,Harmonia.exe.zip,HarmoniaSetup.exe,HarmoniaSetup.pkg,HarmoniaReadme.txt,latest.json"
+          source: "Harmonia.vst3.zip,Harmonia.exe.zip,HarmoniaUpdate.exe,HarmoniaReadme.txt,latest.json"
           target: "/var/www/harmonia-downloads/tmp/"
           overwrite: true
+
+      - name: Upload Windows installer (temp)
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "HarmoniaSetup.exe"
+          target: "/var/www/harmonia-downloads/tmp/"
+          overwrite: true
+          timeout: 120s
+          command_timeout: 45m
+
+      - name: Upload macOS installer (temp)
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "HarmoniaSetup.pkg"
+          target: "/var/www/harmonia-downloads/tmp/"
+          overwrite: true
+          timeout: 120s
+          command_timeout: 45m
 
       - name: Replace ZIPs atomically
         uses: appleboy/ssh-action@v1.0.3
@@ -297,22 +284,29 @@ jobs:
           VST3_SHA: ${{ env.VST3_SHA }}
           EXE_SHA: ${{ env.EXE_SHA }}
           SETUP_SHA: ${{ env.SETUP_SHA }}
+          UPDATE_SHA: ${{ env.UPDATE_SHA }}
           MAC_SHA: ${{ env.MAC_SHA }}
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          envs: VST3_SHA,EXE_SHA,SETUP_SHA,MAC_SHA
+          envs: VST3_SHA,EXE_SHA,SETUP_SHA,UPDATE_SHA,MAC_SHA
           script_stop: true
+          command_timeout: 20m
           script: |
             cd /var/www/harmonia-downloads
 
             echo "--- tmp avant remplacement ---"
             ls -l --time-style=full-iso tmp/
 
+            # avant de remplacer quoi que ce soit : 3 Go peuvent arriver abîmés
+            echo "$SETUP_SHA  tmp/HarmoniaSetup.exe" | sha256sum -c -
+            echo "$UPDATE_SHA  tmp/HarmoniaUpdate.exe" | sha256sum -c -
+            echo "$MAC_SHA  tmp/HarmoniaSetup.pkg" | sha256sum -c -
             mv -f tmp/Harmonia.vst3.zip Harmonia.vst3.zip
             mv -f tmp/Harmonia.exe.zip Harmonia.exe.zip
             mv -f tmp/HarmoniaSetup.exe HarmoniaSetup.exe
+            mv -f tmp/HarmoniaUpdate.exe HarmoniaUpdate.exe
             mv -f tmp/HarmoniaSetup.pkg HarmoniaSetup.pkg
             mv -f tmp/HarmoniaReadme.txt HarmoniaReadme.txt
             # en DERNIER : un plugin ne voit la nouvelle version qu'une fois l'installateur en place
@@ -323,5 +317,3 @@ jobs:
 
             echo "$VST3_SHA  Harmonia.vst3.zip" | sha256sum -c -
             echo "$EXE_SHA  Harmonia.exe.zip" | sha256sum -c -
-            echo "$SETUP_SHA  HarmoniaSetup.exe" | sha256sum -c -
-            echo "$MAC_SHA  HarmoniaSetup.pkg" | sha256sum -c -
