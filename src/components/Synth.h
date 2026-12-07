@@ -18,7 +18,9 @@
 #include "../JuceHeader.h"
 #include "../engine/HarmoniaEngineV3.h"
 #include "../engine/HarmoniaDx7.h"
+#include "../engine/SampleLibrary.h"
 
+#include <array>
 #include <vector>
 
 /**
@@ -51,7 +53,8 @@ struct HarmoniaPatches
 class HarmoniaVoice : public juce::SynthesiserVoice
 {
 public:
-    HarmoniaVoice (const HarmoniaPatches& patches, std::uint64_t seed);
+    /** samples: the recorded instruments of the sample source (nullptr: none, e.g. in some tests). */
+    HarmoniaVoice (const HarmoniaPatches& patches, std::uint64_t seed, SampleLibrary* samples = nullptr);
 
     bool canPlaySound (juce::SynthesiserSound* sound) override;
 
@@ -75,10 +78,20 @@ public:
 
 private:
     const HarmoniaPatches& patches;
+    SampleLibrary* samples;
     harmonia::AnalogVoice analog;
-    harmonia::Dx7Voice dx7;
+    /** DX7 mode: one msfa voice per unison voice, panned, then played through `analog` (startExternal) so
+        that the shown controls (filter, envelopes, LFO, drive, unison, width) act on the DX7 too. */
+    std::array<harmonia::Dx7Voice, harmonia::AnalogVoice::maxUnison> dx7;
+    std::array<double, harmonia::AnalogVoice::maxUnison> dx7Cents {}, dx7GainL {}, dx7GainR {};
+    int dx7Count = 0;
     bool playingDx7 = false;
     std::vector<float> left, right;   ///< scratch, sized in prepare()
+    std::vector<float> sourceL, sourceR, mono;  ///< DX7 mode: the panned DX7 mix, one sample ahead
+    float lastL = 0.0f, lastR = 0.0f;           ///< DX7 mode: the sample read ahead at the end of a chunk
+
+    bool dx7Playing() const noexcept;
+    void renderDx7 (float* outLeft, float* outRight, int numSamples) noexcept;
     std::uint64_t seed;
     std::uint64_t notesPlayed = 0;    ///< each note draws its own unison phases, drift and noise
 };

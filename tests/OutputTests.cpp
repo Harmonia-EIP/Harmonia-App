@@ -90,7 +90,7 @@ TEST_CASE ("Sortie: paramètre de volume, défaut 0 dB, texte lisible", "[output
     auto* prm = p.getAPVTS().getParameter (Out::volumeId);
 
     REQUIRE (prm != nullptr);
-    CHECK (getDb (p) == Catch::Approx (Out::defaultDb));
+    CHECK (getDb (p) == Catch::Approx (Out::defaultDb).margin (1e-4));   // arrondi : 4e-7 dB sur Apple Silicon
     CHECK (prm->getText (prm->convertTo0to1 (-6.0f), 0) == "-6.0 dB");
     CHECK (prm->getText (prm->convertTo0to1 (3.0f), 0) == "+3.0 dB");
 }

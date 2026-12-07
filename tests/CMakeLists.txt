@@ -12,6 +12,8 @@ add_executable(Harmonia_Tests EXCLUDE_FROM_ALL
     ParametersTests.cpp
     PresetsTests.cpp
     UiTests.cpp
+    SamplesTests.cpp
+    PolyphonyTests.cpp
     HistoryTests.cpp
     ContrastTests.cpp
     BackendTests.cpp

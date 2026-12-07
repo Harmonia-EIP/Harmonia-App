@@ -1,12 +1,12 @@
 /**
  * @file HarmoniaParameters.h
- * @brief Point d'entree unique des parametres Harmonia (46 analogiques + 145 DX7 + engine).
+ * @brief Point d'entree unique des parametres Harmonia (50 analogiques dont 4 de la source echantillon + 145 DX7 + engine).
  *
  * Tout est lu dans HarmoniaCharter.h (genere) : IDs, plages, skews, defauts, groupes.
  * Ce fichier ne contient que la glue JUCE :
  *   - IDs::        noms CamelCase des parametres analogiques (+ engine)
  *   - orderedIds() les 20 IDs historiques, dans l'ordre v1
- *   - orderedAnalogIds() les 46 IDs analogiques, dans l'ordre du charter
+ *   - orderedAnalogIds() les 50 IDs analogiques, dans l'ordre du charter
  *   - createLayout() layout APVTS complet, groupes par module / operateur DX7
  *   - AtomicRefs   pointeurs atomiques pour le DSP (refs.filterCutoff->load())
  *
@@ -83,7 +83,12 @@
     X(delayFeedback,    delay_feedback)    \
     X(delayMix,         delay_mix)         \
     X(reverbSize,       reverb_size)       \
-    X(stereoWidth,      stereo_width)
+    X(stereoWidth,      stereo_width)      \
+    /* --- charte 3.1 : la source echantillon (instruments enregistres) --- */ \
+    X(sampleInstrument, sample_instrument) \
+    X(sampleLevel,      sample_level)      \
+    X(sampleTune,       sample_tune)       \
+    X(sampleStart,      sample_start)
 
 // Garde-fous de compilation : l'ID du charter doit correspondre au nom attendu.
 #define HARMONIA_CHECK_ID(name, key)                                                              \
@@ -133,7 +138,7 @@ namespace HarmoniaParams
         return list;
     }
 
-    /** Les 46 IDs analogiques, dans l'ordre du charter (= ordre d'un patch analogique). */
+    /** Les 50 IDs analogiques, dans l'ordre du charter (= ordre d'un patch analogique). */
     inline const std::array<juce::String, HarmoniaCharter::analog::count>& orderedAnalogIds()
     {
         static const std::array<juce::String, HarmoniaCharter::analog::count> list = []

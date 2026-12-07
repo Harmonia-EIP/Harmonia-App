@@ -59,6 +59,12 @@ namespace harmonia
 
         /** Adds numSamples (mono, to both channels) to left / right. */
         void render (float* left, float* right, int numSamples) noexcept;
+        /** Adds numSamples to out once (the voices of a DX7 unison are panned by the caller). */
+        void renderMono (float* out, int numSamples) noexcept;
+
+        /** Offset of the whole voice in cents (unison detune, LFO and pitch envelope of the shared controls),
+            read by msfa at its next 64-sample block. */
+        void setTuneCents (double cents) noexcept;
 
     private:
         void computeBlock() noexcept;

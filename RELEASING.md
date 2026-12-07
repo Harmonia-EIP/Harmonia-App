@@ -43,10 +43,13 @@ propose jamais de mise à jour.
    techniques après une ligne vide.
 3. Merger `dev` dans `main`. `build-deploy.yml` fait le reste :
    - compile et lance les tests, avec le patch calculé ;
-   - construit l'installateur `HarmoniaSetup.exe` (Inno Setup, `installer/Harmonia.iss`) ;
-   - écrit `latest.json` et envoie tout sur le VPS (`/var/www/harmonia-downloads`).
-     `latest.json` est déplacé en dernier : un plugin ne voit la nouvelle version qu'une
-     fois l'installateur en place.
+   - construit les installateurs Windows (Inno Setup, `installer/Harmonia.iss`) : `HarmoniaSetup.exe`, avec la
+     bibliothèque de sons (1,3 Go), et `HarmoniaUpdate.exe`, sans, pour les mises à jour ;
+   - construit l'installateur macOS `HarmoniaSetup.pkg`, avec les sons (`packaging/make_pkg.sh`) ;
+   - les publie dans une release GitHub `v<version>`, et vérifie qu'ils se téléchargent intacts. Le site pointe sur
+     `releases/latest/download/…`, donc toujours sur la dernière ;
+   - écrit `latest.json`, qui donne leurs adresses, et l'envoie sur le VPS (`/var/www/harmonia-downloads`) en dernier :
+     un plugin ne voit la nouvelle version qu'une fois l'installateur en place.
 
 Un simple correctif n'a besoin de rien : le merge sur `main` donne `1.5.2`, `1.5.3`, etc.,
 et les plugins le proposent.
@@ -110,6 +113,21 @@ la pastille revient à la version suivante.
 Le plugin ignore la mise à jour si l'installateur n'est pas en HTTPS ou s'il n'y a pas
 d'empreinte SHA-256 valide.
 
+## La bibliothèque de sons
+
+Elle est dans les installateurs : l'utilisateur l'a toujours. Ils la posent dans un dossier commun au plugin et à
+l'app, `C:\ProgramData\Harmonia\Samples` ou `/Library/Application Support/Harmonia/Samples`, avec un `VERSION.txt`.
+
+- Pour une mise à jour Windows, le plugin compare ce `VERSION.txt` au champ `sounds` de `latest.json` : même version,
+  il télécharge `HarmoniaUpdate.exe` (quelques Mo) ; sinon, ou avant la 2.1, `HarmoniaSetup.exe` (1,3 Go).
+- Ils viennent de la pré-version `sounds-<version>` de ce dépôt, épinglée dans `packaging/sounds.json`. C'est le
+  paquet complet de Harmonia-AI en FLAC 16 bits, ce que le plugin joue de toute façon : `packaging/make_sounds.py` le
+  fabrique et vérifie chaque fichier.
+- Pour une nouvelle version : lancer `make_sounds.py`, publier l'archive (`gh release create sounds-<version>
+  --prerelease`, pour qu'elle ne devienne pas la « latest » du site), changer `packaging/sounds.json`. Tout le monde
+  recevra alors l'installateur complet à la mise à jour suivante.
+- Chaque fichier d'une release GitHub doit faire moins de 2 Go.
+
 ## Tester en local
 
 Un build local ne vérifie rien, sauf si `HARMONIA_UPDATE_URL` pointe vers un `latest.json` :
@@ -128,8 +146,12 @@ $env:HARMONIA_UPDATE_URL = "http://127.0.0.1:8765/latest.json"; .\build\Harmonia
 
 ## Limites connues
 
-- **Windows seulement** : pas encore d'installateur macOS.
+- **Mises à jour automatiques : Windows seulement.** Sur macOS, il faut retélécharger l'installateur
+  (`latest.json` contient déjà sa version et son empreinte, le plugin ne les lit pas encore).
 - **Pas de signature de code** : Windows SmartScreen peut avertir au lancement de
   l'installateur. Un certificat de signature de code supprimerait l'avertissement.
+- **Pas de signature Apple** : macOS bloque l'installateur la première fois (Réglages Système >
+  Confidentialité et sécurité > Ouvrir quand même). Il faudrait un compte Apple Developer (payant) :
+  `make_pkg.sh` sait déjà signer avec `HARMONIA_SIGN_APP` et `HARMONIA_SIGN_PKG`.
 - Ceux qui ont installé depuis les zips gardent leur ancienne copie là où ils l'ont mise ;
   l'installateur pose la nouvelle aux emplacements standards.

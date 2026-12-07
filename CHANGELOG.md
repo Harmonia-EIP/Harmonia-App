@@ -1,5 +1,28 @@
-CHANGELOG.md 📜 - 03/12/2026
+CHANGELOG.md 📜 - 07/12/2026
 All notable changes to the Harmonia plugin (JUCE / C++ interface) will be documented in this file.
+
+[2.1.0] - Sound library
+Added
+Sound library: the presets of the Harmonia V4 model can now use piano, strings, brass, woodwind, organ and mallet sounds. It comes with the installer, for the plugin and the standalone app. This update is larger than usual because of it (1.3 GB); the next ones will be small again.
+macOS version: one installer for the VST3 plugin and the standalone app, Intel and Apple Silicon (macOS 11 or later).
+Changed
+DX7 sounds can be edited: the filter, envelope, LFO, unison and effects now act on them. Only the oscillator waveforms, mix and tuning stay reserved to the analog engine.
+Fixed
+Running out of memory while a sound loads can no longer close your DAW.
+
+Details
+- Sample source of the analog engine (charter 3.1, #58): 125 instruments of Salamander Grand Piano, VSCO 2 CE and VCSL, decoded in the background. Four more charter parameters (instrument, level, tune, start), set by the AI, saved in presets and automatable, not shown.
+- One instrument library for the whole process: a grand piano holds 1.3 GB once decoded, and every Harmonia track used to load its own copy. The memory kept is a quarter of the machine's, 512 MB to 2.5 GB; an instrument being played is never unloaded. An instrument that does not fit is tried again when room is freed.
+- Sample folder: the installers put it in `C:\ProgramData\Harmonia\Samples` or `/Library/Application Support/Harmonia/Samples`, for the plugin and the app. Also looked for: `HARMONIA_SAMPLES_DIR` (first), `Harmonia Samples` next to the plugin or in the Music folder, `Harmonia/Samples` in the application data.
+- Updates: an installation that already has the published sounds gets `HarmoniaUpdate.exe` (plugin and app only); the others, and every version before 2.1, get the full `HarmoniaSetup.exe`.
+- DX7 voices play through the analog chain (#59): unison runs several msfa voices, the LFO and the pitch envelope retune them, the effects are no longer bypassed. A DX7 preset from the AI loads the shared controls neutral, so it sounds as before. The greyed panels and their overlays are gone; the DX7 badge says what acts.
+
+Infra / CI
+macOS: `packaging/make_pkg.sh` builds `HarmoniaSetup.pkg` (VST3, app and sounds, universal). Minimum version of macOS set to 11.0 (`CMAKE_OSX_DEPLOYMENT_TARGET`), architectures chosen with `HARMONIA_OSX_ARCHITECTURES`.
+The sounds are the `samples-1.0.0` release of Harmonia-AI in 16-bit FLAC, what the plugin plays (the same samples, 1.3 GB instead of 2.9): `packaging/make_sounds.py` makes the archive, published once as the `sounds-1.0.0` pre-release and pinned in `packaging/sounds.json`.
+The installers are published as GitHub releases (`v<version>`), no longer on the VPS, which keeps the small files: `latest.json` points to them and gains `sounds`, `windows_update` and `macos`. `packaging/README.txt` is the install guide, in English and French.
+Every PR installs Harmonia for real: on Windows, full installer, light update and uninstall (`packaging/test_windows_installer.ps1`); on macOS, the package and the launch of the app.
+Tests: chords beyond the number of voices on recorded instruments and on a 16-voice DX7 unison, preset, engine and folder changes during chords, one library for several instances, lack of memory. Also run with AddressSanitizer, UndefinedBehaviorSanitizer and ThreadSanitizer.
 
 [2.0.0] - Community
 Added

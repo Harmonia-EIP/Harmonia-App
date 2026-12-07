@@ -404,12 +404,14 @@ private:
     std::unique_ptr<KnobControl> reverbSizeKnob;     ///< Effects: reverb size
 
     //==========================================================================
-    // DX7 mode: the analog panels are dimmed (they do not act on a DX7 voice) and a badge says so
+    // DX7 mode: a badge says so; the shown controls act on the DX7 too, except the oscillators' own settings
 
     EngineBadge engineBadge;
 
-    /** Calques sur les panneaux grisés en mode DX7 : leur info-bulle explique pourquoi. */
-    std::vector<std::unique_ptr<TooltipVeil>> dx7Veils;
+    /** The settings of the analog oscillators (waveforms, mix, detune, interval): dimmed in DX7 mode. */
+    std::vector<juce::Component*> oscillatorOnlyControls() const;
+
+    /** Les six sections de paramètres (Osc 1, Filter, LFO, Osc 2, Effects, Amp Envelope). */
     std::vector<SectionPanel*> analogPanels() const;
 
     /** Paramètres verrouillables contenus dans un panneau. */
@@ -420,7 +422,6 @@ private:
 
     /** Clic sur le point d'une section : tout garder, ou tout libérer si tout est déjà gardé. */
     void toggleSectionLock (SectionPanel& panel);
-    void layoutDx7Veils();
     std::unique_ptr<juce::ParameterAttachment> engineWatch;
     std::unique_ptr<juce::ParameterAttachment> unisonWatch;
     void showEngine (bool dx7);

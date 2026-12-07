@@ -1,4 +1,5 @@
 #include "UpdateChecker.h"
+#include "../engine/SampleLibrary.h"
 
 #include "SemVer.h"
 #include "../backend/core/AppPaths.h"
@@ -54,7 +55,8 @@ juce::String updateUrl()
     return HARMONIA_OFFICIAL_BUILD ? juce::String (officialUrl) : juce::String();
 }
 
-Info parse (const juce::String& json, const juce::URL& base, const juce::String& current)
+Info parse (const juce::String& json, const juce::URL& base, const juce::String& current,
+            const juce::String& installedSounds)
 {
     Info info;
     info.currentVersion = current;
@@ -77,9 +79,15 @@ Info parse (const juce::String& json, const juce::URL& base, const juce::String&
         info.minVersion = minVersion.toString();
 
     // fichier pour Windows : lien relatif à latest.json ou adresse complète
-    if (body->contains ("windows") && (*body)["windows"].is_object())
+    // sons déjà installés, dans la version publiée : l'installateur sans eux suffit
+    const bool light = installedSounds.isNotEmpty()
+                       && JsonUtil::toJuce (JsonUtil::getString (*body, "sounds")).trim() == installedSounds
+                       && body->contains ("windows_update") && (*body)["windows_update"].is_object();
+    const char* file = light ? "windows_update" : "windows";
+
+    if (body->contains (file) && (*body)[file].is_object())
     {
-        const auto& win = (*body)["windows"];
+        const auto& win = (*body)[file];
         const auto link = JsonUtil::toJuce (JsonUtil::getString (win, "url")).trim();
 
         if (link.isNotEmpty())
@@ -129,7 +137,8 @@ Info fetchOnce()
                                                  .withNumRedirectsToFollow (3));
 
         if (stream != nullptr && status >= 200 && status < 300)
-            result = parse (stream->readEntireStreamAsString(), url, result.currentVersion);
+            result = parse (stream->readEntireStreamAsString(), url, result.currentVersion,
+                            SampleLibrary::versionOf (SampleLibrary::sharedFolder()));
     }
 
    #if ! JUCE_WINDOWS
