@@ -2,10 +2,15 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
+#include <new>
 
 namespace
 {
-    enum State : int { idle = 0, decoding = 1, decoded = 2, broken = 3 };
+    // starved: there was not enough memory; tried again once another instrument is let go
+    enum State : int { idle = 0, decoding = 1, decoded = 2, broken = 3, starved = 4 };
+
+    constexpr int readFrames = 65536;  // files are decoded by pieces: a long recording needs no big buffer
 
     std::int16_t toInt16 (float x) noexcept
     {
@@ -49,19 +54,50 @@ SampleLibrary::~SampleLibrary()
     stopThread (5000);
 }
 
+SampleLibrary::Client::Client (SampleLibrary& l) : library (l)
+{
+    const juce::ScopedLock sl (library.lock);
+    library.clients.push_back (this);
+}
+
+SampleLibrary::Client::~Client()
+{
+    const juce::ScopedLock sl (library.lock);
+    library.clients.erase (std::remove (library.clients.begin(), library.clients.end(), this), library.clients.end());
+}
+
+std::size_t SampleLibrary::defaultBudget()
+{
+    const auto megabytes = juce::jlimit (512, 2560, juce::SystemStats::getMemorySizeInMegabytes() / 4);
+    return (std::size_t) megabytes * 1024 * 1024;
+}
+
 juce::File SampleLibrary::defaultFolder()
 {
     const auto fromEnvironment = juce::SystemStats::getEnvironmentVariable ("HARMONIA_SAMPLES_DIR", {});
     if (fromEnvironment.isNotEmpty())
         return juce::File (fromEnvironment);
-    const auto nextToPlugin = folderNextTo (juce::File::getSpecialLocation (juce::File::currentExecutableFile));
-    if (nextToPlugin.getChildFile ("catalog.json").existsAsFile())
-        return nextToPlugin;
+    const auto executable = juce::File::getSpecialLocation (juce::File::currentExecutableFile);
+    const auto music = juce::File::getSpecialLocation (juce::File::userMusicDirectory);
+    // folderNextTo: the bundle's own folder; the executable's: Harmonia.exe, which is in no bundle
+    for (const auto& place : { folderNextTo (executable).getParentDirectory(), executable.getParentDirectory(), music })
+        if (const auto pack = packIn (place); pack != juce::File())
+            return pack;
     auto base = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory);
    #if JUCE_MAC
     base = base.getChildFile ("Application Support");
    #endif
-    return base.getChildFile ("Harmonia").getChildFile ("Samples");
+    const auto inAppData = base.getChildFile ("Harmonia").getChildFile ("Samples");
+    return inAppData.getChildFile ("catalog.json").existsAsFile() ? inAppData : music.getChildFile (folderName);
+}
+
+juce::File SampleLibrary::packIn (const juce::File& place)
+{
+    const auto folder = place.getChildFile (folderName);
+    for (const auto& f : { folder, folder.getChildFile (folderName) })
+        if (f.getChildFile ("catalog.json").existsAsFile())
+            return f;
+    return {};
 }
 
 juce::File SampleLibrary::folderNextTo (const juce::File& executable)
@@ -125,7 +161,8 @@ SampleLibrary::Status SampleLibrary::status (int choice) const noexcept
     switch (states[(std::size_t) choice].load())
     {
         case decoded: return Status::ready;
-        case broken:  return Status::failed;
+        case broken:
+        case starved: return Status::failed;
         default:      return Status::loading;
     }
 }
@@ -191,6 +228,7 @@ std::shared_ptr<harmonia::SampledInstrument> SampleLibrary::decode (int choice, 
     auto* regions = entry.getProperty ("regions", {}).getArray();
     if (regions == nullptr)
         return nullptr;
+    juce::AudioBuffer<float> piece (2, readFrames);
     for (const auto& r : *regions)
     {
         if (! isAttack (r))
@@ -201,18 +239,21 @@ std::shared_ptr<harmonia::SampledInstrument> SampleLibrary::decode (int choice, 
         std::unique_ptr<juce::AudioFormatReader> reader (formats.createReaderFor (root.getChildFile (path)));
         if (reader == nullptr || reader->lengthInSamples <= 1)
             return nullptr;
-        const int frames = (int) reader->lengthInSamples;
+        const int frames = (int) juce::jmin<juce::int64> (reader->lengthInSamples, std::numeric_limits<int>::max());
         const int channels = juce::jmin (2, (int) reader->numChannels);
-        juce::AudioBuffer<float> audio (channels, frames);
-        reader->read (&audio, 0, frames, 0, true, channels > 1);
         harmonia::Recording rec;
         rec.sampleRate = reader->sampleRate;
         rec.left.resize ((std::size_t) frames);
-        std::transform (audio.getReadPointer (0), audio.getReadPointer (0) + frames, rec.left.begin(), toInt16);
         if (channels > 1)
-        {
             rec.right.resize ((std::size_t) frames);
-            std::transform (audio.getReadPointer (1), audio.getReadPointer (1) + frames, rec.right.begin(), toInt16);
+        for (int start = 0; start < frames; start += readFrames)
+        {
+            const int n = juce::jmin (readFrames, frames - start);
+            if (! reader->read (&piece, 0, n, start, true, channels > 1))
+                return nullptr;
+            std::transform (piece.getReadPointer (0), piece.getReadPointer (0) + n, rec.left.begin() + start, toInt16);
+            if (channels > 1)
+                std::transform (piece.getReadPointer (1), piece.getReadPointer (1) + n, rec.right.begin() + start, toInt16);
         }
         harmonia::SampleRegion region;
         region.key = (int) r.getProperty ("key", 60);
@@ -239,64 +280,108 @@ void SampleLibrary::letGo (int choice)
     states[(std::size_t) choice].store (idle);
     recent.erase (std::remove (recent.begin(), recent.end(), choice), recent.end());
     if (previous != nullptr)
+    {
         graveyard.push_back (std::move (previous));  // freed here once no voice holds it
+        for (auto& s : states)  // there may be room now for what did not fit before
+        {
+            int expected = starved;
+            s.compare_exchange_strong (expected, idle);
+        }
+    }
 }
 
-void SampleLibrary::makeRoom (std::size_t needed, int keep)
+void SampleLibrary::makeRoom (std::size_t needed, const std::vector<int>& keep)
 {
     while (! recent.empty() && loadedBytes() + needed > budget)
     {
-        const auto oldest = std::find_if (recent.begin(), recent.end(), [keep] (int c) { return c != keep; });
+        const auto oldest = std::find_if (recent.begin(), recent.end(), [&keep] (int c)
+                                          { return std::find (keep.begin(), keep.end(), c) == keep.end(); });
         if (oldest == recent.end())
             break;
         letGo (*oldest);
     }
 }
 
+std::vector<int> SampleLibrary::wantedChoices() const
+{
+    std::vector<int> all { wanted.load() };
+    {
+        const juce::ScopedLock sl (lock);
+        for (const auto* client : clients)
+            all.push_back (client->wanted.load());
+    }
+    std::sort (all.begin(), all.end());
+    all.erase (std::unique (all.begin(), all.end()), all.end());
+    all.erase (std::remove_if (all.begin(), all.end(), [] (int c) { return c <= 0 || c >= choices; }), all.end());
+    return all;
+}
+
+void SampleLibrary::load (int choice, const std::vector<int>& keep)
+{
+    auto& state = states[(std::size_t) choice];
+    juce::var entry;
+    {
+        const juce::ScopedLock sl (lock);
+        entry = catalogue.getProperty (idOf (choice), {});
+    }
+    if (entry.isObject() && state.load() == idle)
+    {
+        state.store (decoding);
+        int outcome = broken;
+        try
+        {
+            makeRoom (estimatedBytes (entry), keep);
+            if (beforeDecoding)
+                beforeDecoding (choice);
+            if (auto instrument = decode (choice, entry))
+            {
+                std::atomic_store (&slots[(std::size_t) choice],
+                                   std::shared_ptr<const harmonia::SampledInstrument> (std::move (instrument)));
+                outcome = decoded;
+            }
+            else if (rescan.load() || threadShouldExit())
+            {
+                outcome = idle;
+            }
+        }
+        catch (const std::bad_alloc&)
+        {
+            outcome = starved;  // the patch plays without its instrument: never take the host down for a sample
+        }
+        state.store (outcome);
+    }
+    recent.erase (std::remove (recent.begin(), recent.end(), choice), recent.end());
+    if (state.load() == decoded)
+        recent.push_back (choice);
+}
+
 void SampleLibrary::run()
 {
     while (! threadShouldExit())
     {
-        if (rescan.load())
+        try
         {
-            const int asked = generation.load();
-            scanFolder();
-            if (generation.load() == asked)
-                rescan.store (false);  // only now does status() report on the new folder
-        }
+            if (rescan.load())
+            {
+                const int asked = generation.load();
+                scanFolder();
+                if (generation.load() == asked)
+                    rescan.store (false);  // only now does status() report on the new folder
+            }
 
-        const int choice = wanted.load();
-        if (choice > 0 && choice < choices)
+            const auto all = wantedChoices();
+            for (const int choice : all)
+                if (! threadShouldExit() && ! rescan.load())
+                    load (choice, all);
+
+            graveyard.erase (std::remove_if (graveyard.begin(), graveyard.end(),
+                                             [] (const auto& p) { return p.use_count() <= 1; }),
+                             graveyard.end());
+        }
+        catch (const std::exception&)
         {
-            recent.erase (std::remove (recent.begin(), recent.end(), choice), recent.end());
-            juce::var entry;
-            {
-                const juce::ScopedLock sl (lock);
-                entry = catalogue.getProperty (idOf (choice), {});
-            }
-            auto& state = states[(std::size_t) choice];
-            if (entry.isObject() && state.load() == idle)
-            {
-                state.store (decoding);
-                makeRoom (estimatedBytes (entry), choice);
-                if (auto instrument = decode (choice, entry))
-                {
-                    std::atomic_store (&slots[(std::size_t) choice],
-                                       std::shared_ptr<const harmonia::SampledInstrument> (std::move (instrument)));
-                    state.store (decoded);
-                }
-                else
-                {
-                    state.store (rescan.load() || threadShouldExit() ? idle : broken);
-                }
-            }
-            if (state.load() == decoded)
-                recent.push_back (choice);
+            // an exception leaving this thread would end the host; the next round tries again
         }
-
-        graveyard.erase (std::remove_if (graveyard.begin(), graveyard.end(),
-                                         [] (const auto& p) { return p.use_count() <= 1; }),
-                         graveyard.end());
         wait (25);
     }
 }

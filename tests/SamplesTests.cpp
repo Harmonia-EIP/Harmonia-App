@@ -176,3 +176,18 @@ TEST_CASE ("Samples: the folder next to the plugin is the one the download asks 
     CHECK (SampleLibrary::folderNextTo (app) == root.getChildFile ("Harmonia Samples"));
     CHECK (SampleLibrary::folderNextTo (root.getChildFile ("bin/harmonia-tests")) == juce::File());
 }
+
+TEST_CASE ("Samples: a pack unpacked by Windows into a folder of its own is found too", "[samples]")
+{
+    const auto music = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("harmonia-music-folder");
+    music.deleteRecursively();
+    CHECK (SampleLibrary::packIn (music) == juce::File());
+    const auto nested = music.getChildFile ("Harmonia Samples/Harmonia Samples");
+    nested.createDirectory();
+    CHECK (SampleLibrary::packIn (music) == juce::File());   // an empty folder is not a pack
+    nested.getChildFile ("catalog.json").replaceWithText ("{}");
+    CHECK (SampleLibrary::packIn (music) == nested);
+    music.getChildFile ("Harmonia Samples/catalog.json").replaceWithText ("{}");
+    CHECK (SampleLibrary::packIn (music) == music.getChildFile ("Harmonia Samples"));
+    music.deleteRecursively();
+}

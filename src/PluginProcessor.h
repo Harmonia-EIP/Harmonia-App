@@ -267,7 +267,7 @@ public:
     /** @brief The recorded instruments of the sample source (folder, status, credits). */
     SampleLibrary& getSampleLibrary()
     {
-        return samples;
+        return *samples;
     }
 
     /**
@@ -305,9 +305,10 @@ private:
     /** What the voices play in the current block (analog patch, DX7 voice, engine), shared with the effects. */
     HarmoniaPatches patches;
 
-    /** Recorded instruments of the sample source, decoded in the background. Declared before the synthesiser:
-        it outlives the voices that play its instruments. */
-    SampleLibrary samples;
+    /** Recorded instruments of the sample source, decoded in the background, shared by every instance of the
+        process. Declared before the synthesiser: it outlives the voices that play its instruments. */
+    juce::SharedResourcePointer<SampleLibrary> samples;
+    SampleLibrary::Client sampleClient { *samples };
 
     /**
      * Polyphonic synthesizer engine.

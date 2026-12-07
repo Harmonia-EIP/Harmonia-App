@@ -3,10 +3,16 @@
  * @brief The recorded instruments installed on this machine, decoded in the background for the sample source.
  *
  * The sample packs (Harmonia-AI samples/README.md) are not in the plugin: they are downloaded once from the
- * website and unpacked into one folder (catalog.json, CREDITS.md, one sub-folder per library). By default:
- * - macOS: ~/Library/Application Support/Harmonia/Samples
- * - Windows: %APPDATA%\\Harmonia\\Samples
- * - or the folder in the HARMONIA_SAMPLES_DIR environment variable.
+ * website and unpacked into one folder named "Harmonia Samples" (catalog.json, CREDITS.md, one sub-folder per
+ * library). The plugin and the standalone app both look for it, in this order (defaultFolder):
+ * - the folder in the HARMONIA_SAMPLES_DIR environment variable,
+ * - next to the plugin or the app,
+ * - in the user's Music folder: the place the website asks for, the same on macOS and Windows,
+ * - in the user's application data (Harmonia/Samples).
+ *
+ * One library serves every instance of the process (juce::SharedResourcePointer in the processor): a grand piano
+ * holds 1.3 GB, four tracks playing it must not hold it four times. Each instance says what it plays through its
+ * own Client.
  *
  * The audio thread says which instrument the patch plays (want) and takes it once decoded (get): nothing is
  * read from disk or allocated on the audio thread. Instruments stay in memory (16-bit) up to a budget; the
@@ -21,6 +27,7 @@
 
 #include <array>
 #include <atomic>
+#include <functional>
 #include <memory>
 #include <vector>
 
@@ -40,25 +47,46 @@ public:
 
     static constexpr int choices = (int) HarmoniaCharter::sampleInstrumentIds.size() + 1;  // 0 = none
 
-    explicit SampleLibrary (juce::File folder = defaultFolder(), std::size_t memoryBudget = defaultBudget);
+    explicit SampleLibrary (juce::File folder = defaultFolder(), std::size_t memoryBudget = defaultBudget());
     ~SampleLibrary() override;
 
-    static constexpr std::size_t defaultBudget = (std::size_t) 2560 * 1024 * 1024;
+    /** One user of the library (a plugin instance): the instrument it plays stays loaded as long as it wants it. */
+    class Client
+    {
+    public:
+        explicit Client (SampleLibrary& library);
+        ~Client();
+        /** Audio thread, each block: the instrument the patch plays (0 = none). Decoded in the background if needed. */
+        void want (int choice) noexcept { wanted.store (choice); }
 
-    /** $HARMONIA_SAMPLES_DIR, else a "Harmonia Samples" folder next to the plugin (or the app), else the
-        per-user application data folder. */
+    private:
+        friend class SampleLibrary;
+        SampleLibrary& library;
+        std::atomic<int> wanted { 0 };
+
+        JUCE_DECLARE_NON_COPYABLE (Client)
+    };
+
+    /** Decoded audio kept for the whole process: a quarter of the machine's memory, 512 MB to 2.5 GB. An
+        instrument someone plays is kept even beyond it. */
+    static std::size_t defaultBudget();
+
+    /** The first of the folders above that holds a pack, else the one in the user's Music folder. */
     static juce::File defaultFolder();
     /** The "Harmonia Samples" folder next to the outermost .vst3 / .app holding `executable` (the folder the
         download asks to drop both into), or an empty File when `executable` is in no such bundle. */
     static juce::File folderNextTo (const juce::File& executable);
     static constexpr const char* folderName = "Harmonia Samples";
+    /** The folder that holds a pack in `place`/Harmonia Samples: itself, or the same name once more inside it
+        (Windows unpacks an archive into a folder of its own). An empty File when there is none. */
+    static juce::File packIn (const juce::File& place);
 
     juce::File getFolder() const;
     /** Message thread: use another folder (the instruments of the previous one are let go). */
     void setFolder (const juce::File& folder);
     bool isInstalled() const;
 
-    /** Audio thread, each block: the instrument the patch plays (0 = none). Decoded in the background if needed. */
+    /** As Client::want, for a library used on its own (tests). */
     void want (int choice) noexcept;
     /** Audio thread: the decoded instrument, or nullptr while it is not ready. */
     std::shared_ptr<const harmonia::SampledInstrument> get (int choice) const noexcept;
@@ -71,14 +99,22 @@ public:
     /** Tests and offline renders: wait until `choice` is ready (or failed / absent). */
     bool waitUntilReady (int choice, int timeoutMs);
 
+    /** Tests: called on the library's thread before an instrument is decoded; may throw std::bad_alloc, as a
+        machine out of memory does. Set it before anything is wanted. */
+    std::function<void (int choice)> beforeDecoding;
+
 private:
     void run() override;
     void scanFolder();
     std::shared_ptr<harmonia::SampledInstrument> decode (int choice, const juce::var& entry);
     void letGo (int choice);
-    void makeRoom (std::size_t needed, int keep);
+    void makeRoom (std::size_t needed, const std::vector<int>& keep);
+    /** What every client plays, without repeats. */
+    std::vector<int> wantedChoices() const;
+    void load (int choice, const std::vector<int>& keep);
 
-    mutable juce::CriticalSection lock;  // folder, catalogue, recent, graveyard (never taken by the audio thread)
+    mutable juce::CriticalSection lock;  // folder, catalogue, clients (never taken by the audio thread)
+    std::vector<Client*> clients;
     juce::File folder;
     juce::var catalogue;                 // id -> catalogue entry
     bool installed = false;
