@@ -264,6 +264,12 @@ public:
         return *backend;
     }
 
+    /** @brief The recorded instruments of the sample source (folder, status, credits). */
+    SampleLibrary& getSampleLibrary()
+    {
+        return *samples;
+    }
+
     /**
      * @brief Attaches an oscilloscope component.
      *
@@ -299,6 +305,11 @@ private:
     /** What the voices play in the current block (analog patch, DX7 voice, engine), shared with the effects. */
     HarmoniaPatches patches;
 
+    /** Recorded instruments of the sample source, decoded in the background, shared by every instance of the
+        process. Declared before the synthesiser: it outlives the voices that play its instruments. */
+    juce::SharedResourcePointer<SampleLibrary> samples;
+    SampleLibrary::Client sampleClient { *samples };
+
     /**
      * Polyphonic synthesizer engine.
      */
@@ -312,7 +323,7 @@ private:
      */
     juce::MidiKeyboardState keyboardState;
 
-    /** Chorus, delay and reverb on the mix of the analog voices (a DX7 voice plays dry, as on the instrument). */
+    /** Chorus, delay and reverb on the mix of the voices, analog or DX7. */
     harmonia::Effects effects;
 
     /** Stereo scratch for the effects when the output is mono. */

@@ -45,7 +45,7 @@ void HarmoniaAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlo
     synth.clearSounds();
 
     for (int i = 0; i < 8; ++i)
-        synth.addVoice (new HarmoniaVoice (patches, (std::uint64_t) i + 1));
+        synth.addVoice (new HarmoniaVoice (patches, (std::uint64_t) i + 1, &samples.get()));
 
     synth.addSound (new HarmoniaSound());
     synth.setCurrentPlaybackSampleRate (sampleRate);
@@ -99,6 +99,12 @@ void HarmoniaAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer,
     }
     patches.dx7Mode = dx7Now;
 
+    {
+        // the instrument of the sample source is decoded in the background as soon as the patch plays one
+        using namespace HarmoniaCharter::analog;
+        const bool sampled = ! patches.dx7Mode && patches.analog[(size_t) sample_level] > 0.0;
+        sampleClient.want (sampled ? (int) std::lround (patches.analog[(size_t) sample_instrument]) : 0);
+    }
     if (patches.dx7Mode)
     {
         std::array<float, harmonia::dx7ParameterCount> dx7Values {};
@@ -112,11 +118,8 @@ void HarmoniaAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer,
     keyboardState.processNextMidiBuffer (midiMessages, 0, numSamples, true);
     synth.renderNextBlock (buffer, midiMessages, 0, numSamples);
 
-    if (patches.dx7Mode)
-    {
-        // DX7 voices play dry, as the DX7 and the AI's reference renders do
-    }
-    else if (buffer.getNumChannels() >= 2)
+    // the effects of the shown controls act on both engines (a DX7 preset loads them neutral: it plays dry)
+    if (buffer.getNumChannels() >= 2)
     {
         effects.process (patches.analog, buffer.getWritePointer (0), buffer.getWritePointer (1), numSamples);
     }

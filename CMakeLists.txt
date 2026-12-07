@@ -7,7 +7,7 @@ cmake_minimum_required(VERSION 3.15)
 # PATCH : calculé par le CI au déploiement (nombre de merges sur main depuis le dernier
 # changement de MAJEUR.MINEUR). En local il reste à 0.
 set(HARMONIA_VERSION_MAJOR 2)
-set(HARMONIA_VERSION_MINOR 0)
+set(HARMONIA_VERSION_MINOR 1)
 set(HARMONIA_VERSION_PATCH 0 CACHE STRING "Patch (donné par le CI au déploiement)")
 
 # Plus vieille version encore compatible avec le backend. Une version plus ancienne
@@ -17,6 +17,10 @@ set(HARMONIA_MIN_SUPPORTED_VERSION "0.0.0")
 # ON seulement pour les builds publiés par le CI : un build local ne propose pas de mise à jour
 option(HARMONIA_OFFICIAL_BUILD "Build publié (vérifie les mises à jour)" OFF)
 
+# Sans cette ligne, un build macOS n'accepte que la version de macOS de la machine qui l'a fait
+# 11.0 : std::filesystem (cpr) et Apple Silicon. À définir avant project().
+set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Plus ancienne version de macOS acceptée")
+
 project(Harmonia VERSION ${HARMONIA_VERSION_MAJOR}.${HARMONIA_VERSION_MINOR}.${HARMONIA_VERSION_PATCH})
 
 set(CMAKE_CXX_STANDARD 17)
@@ -25,7 +29,9 @@ set(CMAKE_CXX_STANDARD 17)
 # macOS: x86_64 pour FL Studio Rosetta
 # =========================
 if(APPLE)
-    set(CMAKE_OSX_ARCHITECTURES "x86_64" CACHE STRING "Build for x86_64 (Rosetta)" FORCE)
+    # Build publié : -DHARMONIA_OSX_ARCHITECTURES="x86_64;arm64" (Intel et Apple Silicon)
+    set(HARMONIA_OSX_ARCHITECTURES "x86_64" CACHE STRING "Architectures macOS (x86_64 : FL Studio sous Rosetta)")
+    set(CMAKE_OSX_ARCHITECTURES "${HARMONIA_OSX_ARCHITECTURES}" CACHE STRING "Build for x86_64 (Rosetta)" FORCE)
     # Pointer vers Homebrew x86_64
     set(CMAKE_PREFIX_PATH "/usr/local" CACHE STRING "" FORCE)
 endif()
