@@ -1,14 +1,14 @@
 CHANGELOG.md 📜 - 07/12/2026
 All notable changes to the Harmonia plugin (JUCE / C++ interface) will be documented in this file.
 
-[2.1.0] - Real instruments
+[2.1.0] - Sound library
 Added
-Recorded instruments: the presets of the Harmonia V4 model play real pianos, strings, brass, woodwinds, organs and mallets. Download the instruments once on harmonia-eip.com and put the "Harmonia Samples" folder in your Music folder: the plugin and the standalone app both find it.
+Sound library: the presets of the Harmonia V4 model can now use piano, strings, brass, woodwind, organ and mallet sounds. Download it once on harmonia-eip.com and put the "Harmonia Samples" folder in your Music folder: the plugin and the standalone app both find it.
 macOS version: one installer for the VST3 plugin and the standalone app, Intel and Apple Silicon (macOS 11 or later).
 Changed
 DX7 sounds can be edited: the filter, envelope, LFO, unison and effects now act on them. Only the oscillator waveforms, mix and tuning stay reserved to the analog engine.
 Fixed
-Running out of memory while an instrument loads can no longer close your DAW.
+Running out of memory while a sound loads can no longer close your DAW.
 
 Details
 - Sample source of the analog engine (charter 3.1, #58): 125 instruments of Salamander Grand Piano, VSCO 2 CE and VCSL, decoded in the background. Four more charter parameters (instrument, level, tune, start), set by the AI, saved in presets and automatable, not shown.

@@ -5,7 +5,7 @@ Two downloads, on https://harmonia-eip.com :
 
   1. Harmonia       the installer: the VST3 plugin AND the standalone app, same version
                     Windows: HarmoniaSetup.exe      macOS: HarmoniaSetup.pkg
-  2. Instruments    "Harmonia Samples.zip" (2.9 GB): the recorded piano, strings, brass...
+  2. Sound library  "Harmonia Samples.zip" (2.9 GB): piano, strings, brass, woodwind sounds...
                     Download it once. It works for the plugin and the app, Windows and macOS.
 
 STEP 1 - Install Harmonia
@@ -15,15 +15,15 @@ STEP 1 - Install Harmonia
            System Settings > Privacy & Security > scroll down > Open Anyway, then open it again.
            Needs macOS 11 or later, Intel or Apple Silicon.
 
-STEP 2 - Add the instruments
+STEP 2 - Add the sound library
 
   Extract "Harmonia Samples.zip" and put the "Harmonia Samples" folder in your Music folder:
 
   Windows  C:\Users\<you>\Music\Harmonia Samples
   macOS    /Users/<you>/Music/Harmonia Samples
 
-  Restart Harmonia (or your DAW). Without this folder Harmonia works, but the presets of the
-  Harmonia V4 model that use a recorded instrument play without it.
+  Restart Harmonia (or your DAW). Without this folder Harmonia works, but some presets
+  of the Harmonia V4 model will not sound complete.
 
 STEP 3 - Find it in your DAW
 
@@ -33,7 +33,7 @@ STEP 3 - Find it in your DAW
   An older Harmonia in your VST3 folder (HarmoniaPlugin.vst3) has the same identifier:
   delete it, or your DAW may keep opening the old one.
 
-A recorded grand piano takes 1.3 GB of memory while it is loaded. All the Harmonia tracks of a
+The grand piano takes 1.3 GB of memory while it is loaded. All the Harmonia tracks of a
 project share it. The first notes play without it, for a few seconds, while it loads.
 
 
@@ -44,7 +44,7 @@ Deux telechargements, sur https://harmonia-eip.com :
 
   1. Harmonia       l'installeur : le plugin VST3 ET l'app standalone, dans la meme version
                     Windows : HarmoniaSetup.exe     macOS : HarmoniaSetup.pkg
-  2. Instruments    "Harmonia Samples.zip" (2,9 Go) : les vrais pianos, cordes, cuivres...
+  2. Sons           "Harmonia Samples.zip" (2,9 Go) : sons de piano, cordes, cuivres, bois...
                     A telecharger une seule fois. Il sert au plugin et a l'app, Windows et macOS.
 
 ETAPE 1 - Installer Harmonia
@@ -55,15 +55,15 @@ ETAPE 1 - Installer Harmonia
            Reglages Systeme > Confidentialite et securite > en bas, Ouvrir quand meme, puis rouvre-le.
            Il faut macOS 11 ou plus recent, Intel ou Apple Silicon.
 
-ETAPE 2 - Ajouter les instruments
+ETAPE 2 - Ajouter la bibliotheque de sons
 
   Decompresse "Harmonia Samples.zip" et mets le dossier "Harmonia Samples" dans ton dossier Musique :
 
   Windows  C:\Users\<toi>\Music\Harmonia Samples
   macOS    /Users/<toi>/Music/Harmonia Samples
 
-  Relance Harmonia (ou ton DAW). Sans ce dossier, Harmonia marche, mais les presets du modele
-  Harmonia V4 qui utilisent un instrument enregistre se jouent sans lui.
+  Relance Harmonia (ou ton DAW). Sans ce dossier, Harmonia marche, mais certains presets du
+  modele Harmonia V4 ne sonneront pas completement.
 
 ETAPE 3 - Le retrouver dans ton DAW
 
@@ -73,11 +73,11 @@ ETAPE 3 - Le retrouver dans ton DAW
   Un ancien Harmonia dans ton dossier VST3 (HarmoniaPlugin.vst3) a le meme identifiant :
   supprime-le, sinon ton DAW peut continuer d'ouvrir l'ancien.
 
-Un piano a queue enregistre prend 1,3 Go de memoire tant qu'il est charge. Toutes les pistes Harmonia
+Le piano a queue prend 1,3 Go de memoire tant qu'il est charge. Toutes les pistes Harmonia
 d'un projet le partagent. Les premieres notes se jouent sans lui, quelques secondes, le temps du chargement.
 
 
-LICENCES OF THE INSTRUMENTS / LICENCES DES INSTRUMENTS
+LICENCES OF THE SOUND LIBRARY / LICENCES DE LA BIBLIOTHEQUE DE SONS
 ===========================================================================================
 Salamander Grand Piano by Alexander Holm (CC BY 3.0), VSCO 2 Community Edition (CC0),
 Versilian Community Sample Library (CC0). Full credits: Harmonia Samples/CREDITS.md

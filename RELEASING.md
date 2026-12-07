@@ -45,7 +45,7 @@ propose jamais de mise à jour.
    - compile et lance les tests, avec le patch calculé ;
    - construit l'installateur Windows `HarmoniaSetup.exe` (Inno Setup, `installer/Harmonia.iss`) ;
    - construit l'installateur macOS `HarmoniaSetup.pkg` (`packaging/make_pkg.sh`, Intel et Apple Silicon) ;
-   - envoie le zip des instruments `HarmoniaSamples-<version>.zip` s'il n'est pas déjà sur le site ;
+   - envoie le zip de la bibliothèque de sons `HarmoniaSamples-<version>.zip` s'il n'est pas déjà sur le site ;
    - écrit `latest.json` et envoie tout sur le VPS (`/var/www/harmonia-downloads`).
      `latest.json` est déplacé en dernier : un plugin ne voit la nouvelle version qu'une
      fois l'installateur en place.
@@ -112,7 +112,7 @@ la pastille revient à la version suivante.
 Le plugin ignore la mise à jour si l'installateur n'est pas en HTTPS ou s'il n'y a pas
 d'empreinte SHA-256 valide.
 
-## Les instruments enregistrés
+## La bibliothèque de sons
 
 Le plugin ne les contient pas (2,9 Go) : l'utilisateur les télécharge une fois et met le dossier
 `Harmonia Samples` dans son dossier Musique, où le plugin et l'app standalone le cherchent.
