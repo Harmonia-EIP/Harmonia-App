@@ -14,5 +14,6 @@ var searchData=
   ['lfo_5fwaveform_11',['lfo_waveform',['../namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667facfb29cefebde45540571bdbc7f59b791',1,'HarmoniaCharter::analog']]],
   ['light_12',['Light',['../classAppLookAndFeel.html#a7e966ad29d8634970a167de96d1a6b87a9914a0ce04a7b7b6a8e39bec55064b82',1,'AppLookAndFeel']]],
   ['link_13',['Link',['../classUpdateDialog_1_1PillButton.html#a8bdef537507671e063b3c6ae4ae75dd0a97e7c9a7d06eac006a28bf05467fcc8b',1,'UpdateDialog::PillButton']]],
-  ['lowpass_14',['Lowpass',['../namespaceIconRenderer.html#a14d6d88133735f5ae17e33d01948ca8ba97ed1c13cd79855adc19c2b8a96dfa41',1,'IconRenderer']]]
+  ['loading_14',['loading',['../classSampleLibrary.html#ad883851afc882234454bb9d45e6e89aeaa14fa2166ed698f3d04061f57e5ab9b9',1,'SampleLibrary']]],
+  ['lowpass_15',['Lowpass',['../namespaceIconRenderer.html#a14d6d88133735f5ae17e33d01948ca8ba97ed1c13cd79855adc19c2b8a96dfa41',1,'IconRenderer']]]
 ];

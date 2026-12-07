@@ -93,70 +93,92 @@ $(function(){initNavTree('Synth_8cpp.html','',''); });
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="Synth_8h_source.html">Synth.h</a>&quot;</code><br />
 <code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for Synth.cpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="Synth_8cpp__incl.png" border="0" usemap="#asrc_2components_2Synth_8cpp" loading="lazy" alt=""/></div>
 <map name="asrc_2components_2Synth_8cpp" id="asrc_2components_2Synth_8cpp">
-<area shape="rect" title=" " alt="" coords="1687,5,1879,33"/>
-<area shape="rect" href="Synth_8h.html" title="Synthesizer voice and sound definitions for Harmonia." alt="" coords="523,81,593,109"/>
-<area shape="poly" title=" " alt="" coords="1686,29,609,93,608,88,1687,24"/>
-<area shape="rect" title=" " alt="" coords="1774,325,1859,353"/>
-<area shape="poly" title=" " alt="" coords="1880,23,2206,46,2408,66,2608,93,2787,127,2862,146,2923,168,2969,191,2997,218,3004,232,3004,247,2999,263,2986,279,2969,287,2936,294,2828,306,2502,323,2140,334,1875,339,1875,334,2140,329,2501,318,2827,300,2935,288,2968,282,2983,275,2994,260,2999,247,2999,233,2993,221,2966,196,2921,173,2860,151,2786,132,2608,98,2407,72,2206,51,1880,28"/>
-<area shape="rect" href="JuceHeader_8h.html" title=" " alt="" coords="1664,157,1782,184"/>
-<area shape="poly" title=" " alt="" coords="594,96,1650,162,1648,167,593,101"/>
-<area shape="rect" href="HarmoniaEngineV3_8h.html" title="Harmonia v3 analog engine, plain C++17 (no JUCE): the sound the v3 AI models are trained on." alt="" coords="275,157,494,184"/>
-<area shape="poly" title=" " alt="" coords="525,110,430,153,428,148,529,108"/>
-<area shape="rect" title=" " alt="" coords="527,241,589,268"/>
-<area shape="poly" title=" " alt="" coords="560,107,560,226,556,224,556,111"/>
-<area shape="rect" href="HarmoniaDx7_8h.html" title="Harmonia&#39;s DX7 mode: one DX7 voice played by Dexed&#39;s msfa FM core (Apache 2.0, see dx7/README...." alt="" coords="68,157,251,184"/>
-<area shape="poly" title=" " alt="" coords="521,105,247,156,246,151,524,100"/>
-<area shape="rect" title=" " alt="" coords="2811,241,2972,268"/>
-<area shape="poly" title=" " alt="" coords="1782,169,1956,171,2208,179,2501,197,2652,211,2800,230,2829,237,2823,237,2799,235,2652,217,2501,203,2208,184,1956,176,1783,174"/>
-<area shape="rect" title=" " alt="" coords="613,241,807,268"/>
-<area shape="poly" title=" " alt="" coords="1661,173,1305,191,1064,209,818,235,785,240,785,235,818,230,1063,204,1305,186,1666,173"/>
-<area shape="rect" title=" " alt="" coords="830,232,1003,277"/>
-<area shape="poly" title=" " alt="" coords="1661,175,1389,195,1207,211,1019,235,1018,229,1206,206,1389,189,1666,174"/>
-<area shape="rect" title=" " alt="" coords="1027,232,1169,277"/>
-<area shape="poly" title=" " alt="" coords="1661,176,1455,197,1322,213,1184,235,1183,229,1321,208,1455,192,1666,176"/>
-<area shape="rect" title=" " alt="" coords="1193,232,1347,277"/>
-<area shape="poly" title=" " alt="" coords="1666,180,1530,204,1363,234,1362,229,1530,199,1661,181"/>
-<area shape="rect" title=" " alt="" coords="1371,232,1518,277"/>
-<area shape="poly" title=" " alt="" coords="1681,184,1534,230,1533,225,1676,185"/>
-<area shape="rect" title=" " alt="" coords="1542,232,1712,277"/>
-<area shape="poly" title=" " alt="" coords="1710,184,1666,224,1663,219,1705,186"/>
-<area shape="rect" title=" " alt="" coords="1737,232,1901,277"/>
-<area shape="poly" title=" " alt="" coords="1740,182,1785,223,1780,221,1738,187"/>
-<area shape="rect" title=" " alt="" coords="1926,232,2091,277"/>
-<area shape="poly" title=" " alt="" coords="1769,182,1921,228,1916,227,1769,188"/>
-<area shape="rect" title=" " alt="" coords="2115,232,2299,277"/>
-<area shape="poly" title=" " alt="" coords="1783,178,2103,232,2097,232,1783,183"/>
-<area shape="rect" title=" " alt="" coords="2323,232,2481,277"/>
-<area shape="poly" title=" " alt="" coords="1783,173,2010,191,2157,208,2311,232,2305,232,2156,213,2009,197,1783,178"/>
-<area shape="rect" title=" " alt="" coords="2505,241,2656,268"/>
-<area shape="poly" title=" " alt="" coords="1783,171,2088,186,2290,204,2493,230,2520,237,2514,237,2492,235,2289,209,2088,192,1783,176"/>
-<area shape="rect" title=" " alt="" coords="2681,241,2787,268"/>
-<area shape="poly" title=" " alt="" coords="1783,171,2229,190,2484,208,2589,218,2669,230,2687,236,2682,236,2668,235,2589,223,2483,213,2229,196,1783,176"/>
-<area shape="rect" title=" " alt="" coords="182,325,238,353"/>
-<area shape="poly" title=" " alt="" coords="335,186,296,206,257,234,243,252,233,272,218,312,214,308,228,269,239,249,253,230,293,201,340,184"/>
-<area shape="rect" title=" " alt="" coords="127,241,192,268"/>
-<area shape="poly" title=" " alt="" coords="343,186,212,235,206,237,204,232,210,230,347,184"/>
-<area shape="poly" title=" " alt="" coords="413,182,515,230,520,234,514,234,513,235,413,188"/>
-<area shape="rect" href="HarmoniaCharter_8h.html" title=" " alt="" coords="267,241,502,268"/>
-<area shape="poly" title=" " alt="" coords="386,183,387,227,382,224,383,187"/>
-<area shape="poly" title=" " alt="" coords="359,269,252,321,251,316,354,270"/>
-<area shape="poly" title=" " alt="" coords="457,266,516,274,886,304,1248,322,1555,331,1762,337,1756,337,1555,337,1248,328,886,310,515,280,457,272"/>
-<area shape="rect" title=" " alt="" coords="476,325,538,353"/>
-<area shape="poly" title=" " alt="" coords="405,267,478,317,473,316,404,272"/>
-<area shape="rect" title=" " alt="" coords="262,325,331,353"/>
-<area shape="poly" title=" " alt="" coords="373,268,323,317,320,312,368,270"/>
-<area shape="rect" title=" " alt="" coords="355,325,451,353"/>
-<area shape="poly" title=" " alt="" coords="389,267,399,311,395,309,386,271"/>
-<area shape="poly" title=" " alt="" coords="83,187,47,205,30,218,16,234,8,255,16,276,30,291,47,304,87,322,129,332,169,338,164,338,128,337,85,327,45,308,27,295,12,278,3,255,12,231,26,214,44,201,86,183"/>
-<area shape="poly" title=" " alt="" coords="161,183,162,226,157,225,158,187"/>
-<area shape="poly" title=" " alt="" coords="196,182,337,234,332,236,195,188"/>
-<area shape="rect" title=" " alt="" coords="26,241,103,268"/>
-<area shape="poly" title=" " alt="" coords="143,187,93,233,89,229,146,183"/>
+<area shape="rect" title=" " alt="" coords="3194,5,3386,33"/>
+<area shape="rect" href="Synth_8h.html" title="Synthesizer voice and sound definitions for Harmonia." alt="" coords="2656,81,2726,109"/>
+<area shape="poly" title=" " alt="" coords="3196,32,2742,90,2741,85,3190,33"/>
+<area shape="rect" title=" " alt="" coords="3200,316,3284,344"/>
+<area shape="poly" title=" " alt="" coords="3291,32,3286,129,3278,194,3267,261,3254,304,3250,300,3262,259,3273,193,3280,128,3287,35"/>
+<area shape="rect" title=" " alt="" coords="3309,316,3372,344"/>
+<area shape="poly" title=" " alt="" coords="3295,31,3307,80,3327,203,3339,303,3335,299,3322,204,3302,82,3292,36"/>
+<area shape="rect" href="JuceHeader_8h.html" title=" " alt="" coords="1309,232,1428,260"/>
+<area shape="poly" title=" " alt="" coords="2658,100,1443,239,1443,234,2653,100"/>
+<area shape="rect" href="HarmoniaEngineV3_8h.html" title="Harmonia v3 analog engine, plain C++17 (no JUCE): the sound the v3 AI models are trained on." alt="" coords="2582,157,2800,184"/>
+<area shape="poly" title=" " alt="" coords="2693,107,2693,143,2689,139,2689,111"/>
+<area shape="rect" title=" " alt="" coords="2902,316,2957,344"/>
+<area shape="poly" title=" " alt="" coords="2727,95,2800,99,2889,109,2970,126,3002,139,3022,155,3027,168,3025,185,3007,225,2980,268,2951,306,2949,302,2975,265,3003,223,3020,183,3022,169,3018,158,2999,144,2969,132,2888,114,2800,104,2727,100"/>
+<area shape="rect" title=" " alt="" coords="2586,316,2649,344"/>
+<area shape="poly" title=" " alt="" coords="2658,103,2610,124,2589,139,2572,158,2568,168,2567,176,2575,192,2589,209,2603,231,2613,267,2618,302,2613,299,2608,268,2598,233,2585,212,2571,195,2562,177,2562,167,2567,155,2585,135,2607,119,2653,104"/>
+<area shape="rect" href="HarmoniaDx7_8h.html" title="Harmonia&#39;s DX7 mode: one DX7 voice played by Dexed&#39;s msfa FM core (Apache 2.0, see dx7/README...." alt="" coords="2825,157,3008,184"/>
+<area shape="poly" title=" " alt="" coords="2727,105,2864,152,2859,151,2726,110"/>
+<area shape="rect" href="SampleLibrary_8h.html" title="The recorded instruments installed on this machine, decoded in the background for the sample source." alt="" coords="2304,157,2489,184"/>
+<area shape="poly" title=" " alt="" coords="2658,105,2464,155,2464,150,2653,105"/>
+<area shape="rect" title=" " alt="" coords="1445,316,1606,344"/>
+<area shape="poly" title=" " alt="" coords="1394,258,1490,309,1484,309,1393,263"/>
+<area shape="rect" title=" " alt="" coords="1630,316,1824,344"/>
+<area shape="poly" title=" " alt="" coords="1426,258,1657,313,1652,312,1426,263"/>
+<area shape="rect" title=" " alt="" coords="1848,308,2020,353"/>
+<area shape="poly" title=" " alt="" coords="1428,251,1605,272,1835,308,1830,308,1604,277,1428,256"/>
+<area shape="rect" title=" " alt="" coords="2044,308,2186,353"/>
+<area shape="poly" title=" " alt="" coords="1428,247,1686,264,1855,281,2032,308,2026,308,1854,286,1685,269,1428,252"/>
+<area shape="rect" title=" " alt="" coords="2210,308,2364,353"/>
+<area shape="poly" title=" " alt="" coords="1428,246,1563,250,1751,260,1970,278,2197,308,2192,308,1969,283,1751,266,1563,256,1428,251"/>
+<area shape="rect" title=" " alt="" coords="5,308,153,353"/>
+<area shape="poly" title=" " alt="" coords="1306,249,755,270,423,288,281,298,169,310,168,305,280,293,423,282,755,265,1311,249"/>
+<area shape="rect" title=" " alt="" coords="176,308,347,353"/>
+<area shape="poly" title=" " alt="" coords="1306,248,1147,254,915,263,643,281,362,310,361,305,643,275,915,257,1147,248,1312,248"/>
+<area shape="rect" title=" " alt="" coords="372,308,536,353"/>
+<area shape="poly" title=" " alt="" coords="1306,249,990,267,774,284,552,310,551,305,774,279,989,261,1312,249"/>
+<area shape="rect" title=" " alt="" coords="560,308,726,353"/>
+<area shape="poly" title=" " alt="" coords="1306,251,1065,272,906,288,741,310,741,305,905,283,1065,266,1312,251"/>
+<area shape="rect" title=" " alt="" coords="750,308,934,353"/>
+<area shape="poly" title=" " alt="" coords="1311,255,1151,279,949,310,949,305,1150,274,1306,255"/>
+<area shape="rect" title=" " alt="" coords="958,308,1115,353"/>
+<area shape="poly" title=" " alt="" coords="1318,260,1131,309,1130,303,1312,261"/>
+<area shape="rect" title=" " alt="" coords="1139,316,1291,344"/>
+<area shape="poly" title=" " alt="" coords="1346,260,1254,311,1252,306,1341,261"/>
+<area shape="rect" title=" " alt="" coords="1315,316,1422,344"/>
+<area shape="poly" title=" " alt="" coords="1370,259,1370,303,1366,299,1366,262"/>
+<area shape="poly" title=" " alt="" coords="2716,182,2798,230,2903,307,2898,306,2795,235,2715,187"/>
+<area shape="rect" title=" " alt="" coords="2694,316,2760,344"/>
+<area shape="poly" title=" " alt="" coords="2696,183,2723,303,2718,300,2692,187"/>
+<area shape="poly" title=" " alt="" coords="2687,183,2632,304,2629,300,2683,186"/>
+<area shape="rect" href="HarmoniaCharter_8h.html" title=" " alt="" coords="3017,232,3253,260"/>
+<area shape="poly" title=" " alt="" coords="2771,182,3043,229,3037,229,2771,188"/>
+<area shape="rect" href="HarmoniaSamples_8h.html" title="Recorded instruments played by the sample source of the analog engine (charter 3.1),..." alt="" coords="2434,232,2588,260"/>
+<area shape="poly" title=" " alt="" coords="2661,184,2557,229,2556,224,2656,185"/>
+<area shape="poly" title=" " alt="" coords="3098,260,2972,310,2968,312,2967,307,2970,306,3093,261"/>
+<area shape="poly" title=" " alt="" coords="3153,258,3215,308,3210,306,3151,263"/>
+<area shape="poly" title=" " alt="" coords="3173,258,3297,306,3303,310,3298,309,3295,310,3172,263"/>
+<area shape="rect" title=" " alt="" coords="3103,316,3172,344"/>
+<area shape="poly" title=" " alt="" coords="3137,259,3139,303,3135,299,3134,263"/>
+<area shape="rect" title=" " alt="" coords="2983,316,3079,344"/>
+<area shape="poly" title=" " alt="" coords="3121,260,3061,309,3059,304,3116,261"/>
+<area shape="poly" title=" " alt="" coords="2546,258,2682,312,2677,311,2545,263"/>
+<area shape="poly" title=" " alt="" coords="2529,258,2591,308,2586,306,2527,263"/>
+<area shape="rect" title=" " alt="" coords="2389,316,2465,344"/>
+<area shape="poly" title=" " alt="" coords="2500,260,2452,308,2450,303,2495,262"/>
+<area shape="rect" title=" " alt="" coords="2490,316,2548,344"/>
+<area shape="poly" title=" " alt="" coords="2514,259,2518,303,2514,299,2510,263"/>
+<area shape="poly" title=" " alt="" coords="2919,183,2929,302,2925,299,2916,187"/>
+<area shape="poly" title=" " alt="" coords="2903,184,2755,309,2753,304,2898,186"/>
+<area shape="poly" title=" " alt="" coords="2956,182,3084,227,3079,227,2955,188"/>
+<area shape="poly" title=" " alt="" coords="2827,183,2424,235,2417,249,2414,266,2419,304,2415,300,2409,266,2412,247,2422,230,2822,183"/>
+<area shape="poly" title=" " alt="" coords="2301,179,1443,242,1443,237,2306,178"/>
+<area shape="poly" title=" " alt="" coords="2441,182,2889,317,2884,316,2440,188"/>
+<area shape="poly" title=" " alt="" coords="2398,182,2405,221,2413,241,2425,258,2456,282,2486,291,2520,295,2561,305,2575,313,2569,312,2560,311,2519,300,2485,296,2454,287,2421,262,2408,243,2400,222,2395,186"/>
+<area shape="poly" title=" " alt="" coords="2490,178,3005,232,3000,232,2489,184"/>
+<area shape="poly" title=" " alt="" coords="2418,182,2481,224,2475,223,2416,187"/>
+<area shape="poly" title=" " alt="" coords="2376,184,2355,201,2337,219,2327,239,2326,249,2329,259,2352,286,2382,310,2377,308,2348,290,2325,261,2321,249,2322,237,2333,216,2351,197,2371,186"/>
+<area shape="rect" title=" " alt="" coords="2082,232,2148,260"/>
+<area shape="poly" title=" " alt="" coords="2347,185,2164,234,2163,229,2342,185"/>
+<area shape="rect" title=" " alt="" coords="2172,232,2258,260"/>
+<area shape="poly" title=" " alt="" coords="2367,184,2262,229,2260,224,2361,185"/>
 </map>
 </div>
 </div></div><!-- contents -->

@@ -28,7 +28,8 @@ var namespaceHarmoniaCharter =
       [ "lfo_waveform", "namespaceHarmoniaCharter_1_1choices.html#aece54f7824312eb51363b4ca5a6a8591", null ],
       [ "osc_1_waveform", "namespaceHarmoniaCharter_1_1choices.html#ad96ac8acfd681af732c6e8fcdfec3c3f", null ],
       [ "osc_2_waveform", "namespaceHarmoniaCharter_1_1choices.html#a5f8768165ba9a4c2d489f75d9cdc52ca", null ],
-      [ "osc_sync", "namespaceHarmoniaCharter_1_1choices.html#a5f31aaacc2e419050815d674e2a1a98f", null ]
+      [ "osc_sync", "namespaceHarmoniaCharter_1_1choices.html#a5f31aaacc2e419050815d674e2a1a98f", null ],
+      [ "sample_instrument", "namespaceHarmoniaCharter_1_1choices.html#ad5feaba676e41cf6f79d4455262e0980", null ]
     ] ],
     [ "analog", "namespaceHarmoniaCharter_1_1analog.html", [
       [ "Index", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667f", [
@@ -78,6 +79,10 @@ var namespaceHarmoniaCharter =
         [ "delay_mix", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fa4e06ec6b567b9e13f8feeb27c377c252", null ],
         [ "reverb_size", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fa7ca73b3f6c0634fd2d880a520ac80504", null ],
         [ "stereo_width", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fab63a6711492db78f65f6962e14811dba", null ],
+        [ "sample_instrument", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fa184d4131856a1f25774decc0acdeaa62", null ],
+        [ "sample_level", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fa7042d4862a0d71449e5bd203ff65f54c", null ],
+        [ "sample_tune", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fae678a687c684920af7180f52d3737962", null ],
+        [ "sample_start", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667faf46bb946d9dc2b4b2d0b3dc1a4ed475f", null ],
         [ "osc_1_waveform", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fab76593fe8e13edc328535c623271a587", null ],
         [ "osc_2_waveform", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fa1101f003ecb27b025407c8b2003f8b97", null ],
         [ "osc_mix", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fa1b92c0f5ea3c0e69504221bb2328d11d", null ],
@@ -172,6 +177,10 @@ var namespaceHarmoniaCharter =
         [ "delay_mix", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fa4e06ec6b567b9e13f8feeb27c377c252", null ],
         [ "reverb_size", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fa7ca73b3f6c0634fd2d880a520ac80504", null ],
         [ "stereo_width", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fab63a6711492db78f65f6962e14811dba", null ],
+        [ "sample_instrument", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fa184d4131856a1f25774decc0acdeaa62", null ],
+        [ "sample_level", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fa7042d4862a0d71449e5bd203ff65f54c", null ],
+        [ "sample_tune", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fae678a687c684920af7180f52d3737962", null ],
+        [ "sample_start", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667faf46bb946d9dc2b4b2d0b3dc1a4ed475f", null ],
         [ "osc_1_waveform", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fab76593fe8e13edc328535c623271a587", null ],
         [ "osc_2_waveform", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fa1101f003ecb27b025407c8b2003f8b97", null ],
         [ "osc_mix", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fa1b92c0f5ea3c0e69504221bb2328d11d", null ],
@@ -219,6 +228,7 @@ var namespaceHarmoniaCharter =
         [ "reverb_size", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fa7ca73b3f6c0634fd2d880a520ac80504", null ],
         [ "stereo_width", "namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fab63a6711492db78f65f6962e14811dba", null ]
       ] ],
+      [ "coreCount", "namespaceHarmoniaCharter_1_1analog.html#a6ae3491fc7d7f01ddadc2afc7ad8b131", null ],
       [ "count", "namespaceHarmoniaCharter_1_1analog.html#ad58d139d369d75bbbeb5654b8f0ca5a9", null ]
     ] ],
     [ "V2Rule", "structHarmoniaCharter_1_1V2Rule.html", "structHarmoniaCharter_1_1V2Rule" ],
@@ -272,6 +282,7 @@ var namespaceHarmoniaCharter =
     [ "dx7End", "namespaceHarmoniaCharter.html#ad4bd8890449f85b9593f7d1a4f22902d", null ],
     [ "groups", "namespaceHarmoniaCharter.html#a0d8826b0dd3f37fe76db2a5e253612d8", null ],
     [ "params", "namespaceHarmoniaCharter.html#a658eac6bbe4a6f21eef9370693286cbf", null ],
+    [ "sampleInstrumentIds", "namespaceHarmoniaCharter.html#a58ae3155e5ae0ec1e056e182e479f28d", null ],
     [ "v2Ids", "namespaceHarmoniaCharter.html#a76f03e4714f6de107776774548cd0380", null ],
     [ "v2Params", "namespaceHarmoniaCharter.html#aae3dec8b50821f5c43ddc39cb89a4036", null ],
     [ "version", "namespaceHarmoniaCharter.html#ab4a13c02aafc50184e3432eb43fb9b7a", null ]

@@ -4,7 +4,7 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="227,31,128,147,124,143,223,35"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="214,165,277,193"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="239,31,246,150,241,149,235,35"/>
-<area shape="rect" id="Node000004" href="$HarmoniaParameters_8h.html" title="Point d&#39;entree unique des parametres Harmonia (46 analogiques + 145 DX7 + engine)." alt="" coords="273,81,535,109"/>
+<area shape="rect" id="Node000004" href="$HarmoniaParameters_8h.html" title="Point d&#39;entree unique des parametres Harmonia (50 analogiques dont 4 de la source echantillon + 145 D..." alt="" coords="273,81,535,109"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="266,31,363,74,358,75,266,36"/>
 <area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="353,111,195,155,193,150,357,107"/>
 <area shape="poly" id="edge9_Node000004_Node000003" title=" " alt="" coords="381,108,286,160,283,155,376,110"/>

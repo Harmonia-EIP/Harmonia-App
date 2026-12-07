@@ -106,6 +106,14 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One note of the analog engine.  <a href="classharmonia_1_1AnalogVoice.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Effects" id="r_Effects"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classharmonia_1_1Effects.html">Effects</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chorus -&gt; delay -&gt; reverb on the stereo mix of the voices, as the reference applies them to one note.  <a href="classharmonia_1_1Effects.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Recording" id="r_Recording"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structharmonia_1_1Recording.html">Recording</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One recording, 16-bit, planar (right is empty for a mono recording).  <a href="structharmonia_1_1Recording.html#details">More...</a><br /></td></tr>
+<tr class="memitem:SampleRegion" id="r_SampleRegion"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structharmonia_1_1SampleRegion.html">SampleRegion</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which keys and velocities a recording answers (catalog.json of the packs).  <a href="structharmonia_1_1SampleRegion.html#details">More...</a><br /></td></tr>
+<tr class="memitem:SampledInstrument" id="r_SampledInstrument"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structharmonia_1_1SampledInstrument.html">SampledInstrument</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One instrument of the catalogue, its attack regions and their recordings.  <a href="structharmonia_1_1SampledInstrument.html#details">More...</a><br /></td></tr>
+<tr class="memitem:SampleNote" id="r_SampleNote"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structharmonia_1_1SampleNote.html">SampleNote</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a voice plays: the instrument stays alive as long as the note does.  <a href="structharmonia_1_1SampleNote.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -124,8 +132,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a062c8f32ca9a3081a2448b21b0b83b40"><td class="mdescLeft">&#160;</td><td class="mdescRight">MIDI velocity (0..127) as the DX7 keyboard sends it (Dexed's "DX7 velocity" option).  <br /></td></tr>
 <tr class="memitem:a5262dc0192faf0d27770265675d6ea1b" id="r_a5262dc0192faf0d27770265675d6ea1b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aea34e15b5cff7af12e04d053cfed0132">AnalogPatch</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5262dc0192faf0d27770265675d6ea1b">defaultPatch</a> ()</td></tr>
 <tr class="memdesc:a5262dc0192faf0d27770265675d6ea1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every analog parameter at its charter default.  <br /></td></tr>
-<tr class="memitem:aadf8c4fa2f45a6e09365de52fd430969" id="r_aadf8c4fa2f45a6e09365de52fd430969"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aadf8c4fa2f45a6e09365de52fd430969">renderNote</a> (const <a class="el" href="#aea34e15b5cff7af12e04d053cfed0132">AnalogPatch</a> &amp;patch, int midiNote, double velocity, double holdSeconds, double totalSeconds, int sampleRate, std::uint64_t seed, float *left, float *right)</td></tr>
-<tr class="memdesc:aadf8c4fa2f45a6e09365de52fd430969"><td class="mdescLeft">&#160;</td><td class="mdescRight">One note offline, aligned with the reference renderer (<span class="tt">render</span> in engine_v3.py): the voice is held for holdSeconds, then released; the output lasts totalSeconds.  <br /></td></tr>
+<tr class="memitem:a8603b66564723969c9d7ffe0a85c96d9" id="r_a8603b66564723969c9d7ffe0a85c96d9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8603b66564723969c9d7ffe0a85c96d9">renderNote</a> (const <a class="el" href="#aea34e15b5cff7af12e04d053cfed0132">AnalogPatch</a> &amp;patch, int midiNote, double velocity, double holdSeconds, double totalSeconds, int sampleRate, std::uint64_t seed, float *left, float *right, const <a class="el" href="structharmonia_1_1SampleNote.html">SampleNote</a> &amp;sample={})</td></tr>
+<tr class="memdesc:a8603b66564723969c9d7ffe0a85c96d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">One note offline, aligned with the reference renderer (<span class="tt">render</span> in engine_v3.py): the voice is held for holdSeconds, then released; the output lasts totalSeconds.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -265,8 +273,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="aadf8c4fa2f45a6e09365de52fd430969" name="aadf8c4fa2f45a6e09365de52fd430969"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aadf8c4fa2f45a6e09365de52fd430969">&#9670;&#160;</a></span>renderNote()</h2>
+<a id="a8603b66564723969c9d7ffe0a85c96d9" name="a8603b66564723969c9d7ffe0a85c96d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8603b66564723969c9d7ffe0a85c96d9">&#9670;&#160;</a></span>renderNote()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -314,7 +322,12 @@ Variables</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;)</td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>right</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structharmonia_1_1SampleNote.html">SampleNote</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>sample</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

@@ -51,7 +51,7 @@ var searchData=
   ['models_48',['models',['../structAiModelsResult.html#a50af099afc64fe5c1d97b655716cd960',1,'AiModelsResult::models'],['../classHeaderComponent.html#a72aa4edbe8991e9806dc533d3bebb644',1,'HeaderComponent::models']]],
   ['mods_49',['mods',['../classharmonia_1_1Effects.html#ac66cd9ff71b0e0e603c8d9123770be0b',1,'harmonia::Effects']]],
   ['modwheel_5fcc_50',['modwheel_cc',['../classControllers.html#ab804e0a1db568b9e7f79390e3fc7b1c9',1,'Controllers']]],
-  ['mono_51',['mono',['../classPromptEditor.html#a4640823d429a3ef876d4a43a13de240b',1,'PromptEditor']]],
+  ['mono_51',['mono',['../classHarmoniaVoice.html#a218cea6364cc582f744276b77adb9a0d',1,'HarmoniaVoice::mono'],['../classPromptEditor.html#a4640823d429a3ef876d4a43a13de240b',1,'PromptEditor::mono']]],
   ['monokerning_52',['monoKerning',['../namespacePromptFont.html#a149d8e166da7e7197519e0721e6d2f4e',1,'PromptFont']]],
   ['monoscale_53',['monoScale',['../namespacePromptFont.html#a28dccb791be5f0812f7060e30efe6bd1',1,'PromptFont']]],
   ['mpeenabled_54',['mpeEnabled',['../classControllers.html#a260de4a2e49b2befea597b257373894a',1,'Controllers']]],

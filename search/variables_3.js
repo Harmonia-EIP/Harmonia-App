@@ -43,7 +43,7 @@ var searchData=
   ['driftrate_40',['driftRate',['../classharmonia_1_1AnalogVoice.html#ae4688d0792d44624b97ee7e0c0a12c26',1,'harmonia::AnalogVoice']]],
   ['drive_41',['Drive',['../namespaceStrings_1_1Knobs.html#ac2d25d9dad484d68424e7607276232cb',1,'Strings::Knobs']]],
   ['durationms_42',['durationMs',['../classHarmoniaAlert.html#acf18f467dee02c9a47ed9de3bb7a2494',1,'HarmoniaAlert']]],
-  ['dx7_43',['dx7',['../structHarmoniaPatches.html#a588534573244cd9dda8d35a8a6f07788',1,'HarmoniaPatches::dx7'],['../classHarmoniaVoice.html#adfe1f39e12aee2648ec05dfa5a3ecc71',1,'HarmoniaVoice::dx7'],['../structHarmoniaParams_1_1AtomicRefs.html#ac809f0f97abf871b5c1a315c15b3c386',1,'HarmoniaParams::AtomicRefs::dx7']]],
+  ['dx7_43',['dx7',['../structHarmoniaPatches.html#a588534573244cd9dda8d35a8a6f07788',1,'HarmoniaPatches::dx7'],['../classHarmoniaVoice.html#a84f4acbec7f462c2ddc9990c13605176',1,'HarmoniaVoice::dx7'],['../structHarmoniaParams_1_1AtomicRefs.html#ac809f0f97abf871b5c1a315c15b3c386',1,'HarmoniaParams::AtomicRefs::dx7']]],
   ['dx7_5flfo_5fkey_5fsync_44',['dx7_lfo_key_sync',['../namespaceHarmoniaCharter_1_1choices.html#aa4751003516dd53e4d06a89699735b2c',1,'HarmoniaCharter::choices']]],
   ['dx7_5flfo_5fwave_45',['dx7_lfo_wave',['../namespaceHarmoniaCharter_1_1choices.html#a8a566601a44c7430978fb1c15852a887',1,'HarmoniaCharter::choices']]],
   ['dx7_5fop1_5fkbd_5fleft_5fcurve_46',['dx7_op1_kbd_left_curve',['../namespaceHarmoniaCharter_1_1choices.html#ab7e363131720fd746361adeaff63cd20',1,'HarmoniaCharter::choices']]],
@@ -66,9 +66,12 @@ var searchData=
   ['dx7_5fop6_5fosc_5fmode_63',['dx7_op6_osc_mode',['../namespaceHarmoniaCharter_1_1choices.html#a3da509d442980f6ad71b6c1fab6632f0',1,'HarmoniaCharter::choices']]],
   ['dx7_5fosc_5fkey_5fsync_64',['dx7_osc_key_sync',['../namespaceHarmoniaCharter_1_1choices.html#a4c1437c5a19154db654dd0702104eb77',1,'HarmoniaCharter::choices']]],
   ['dx7begin_65',['dx7Begin',['../namespaceHarmoniaCharter.html#ac7544da81ab8449ee2b9e8d2bec0c024',1,'HarmoniaCharter']]],
-  ['dx7end_66',['dx7End',['../namespaceHarmoniaCharter.html#ad4bd8890449f85b9593f7d1a4f22902d',1,'HarmoniaCharter']]],
-  ['dx7explanation_67',['Dx7Explanation',['../namespaceStrings_1_1Labels.html#a1bf9644d2a677a342968e35304e0beef',1,'Strings::Labels']]],
-  ['dx7mode_68',['dx7Mode',['../structHarmoniaPatches.html#a56f2796cbaeadd91bab5266c7713890b',1,'HarmoniaPatches']]],
-  ['dx7parametercount_69',['dx7ParameterCount',['../namespaceharmonia.html#a877dc392a872f461d82120266b36bc14',1,'harmonia']]],
-  ['dx7veils_70',['dx7Veils',['../classMainComponent.html#a0ee30c5430a136abbd37e766eb3ec13d',1,'MainComponent']]]
+  ['dx7cents_66',['dx7Cents',['../classHarmoniaVoice.html#ad5f62c3e4a74b1947730450fd74c14be',1,'HarmoniaVoice']]],
+  ['dx7count_67',['dx7Count',['../classHarmoniaVoice.html#afe57e9789ba8f42fa4c959e6299ce110',1,'HarmoniaVoice']]],
+  ['dx7end_68',['dx7End',['../namespaceHarmoniaCharter.html#ad4bd8890449f85b9593f7d1a4f22902d',1,'HarmoniaCharter']]],
+  ['dx7explanation_69',['Dx7Explanation',['../namespaceStrings_1_1Labels.html#a1bf9644d2a677a342968e35304e0beef',1,'Strings::Labels']]],
+  ['dx7gainl_70',['dx7GainL',['../classHarmoniaVoice.html#ace07a568b4957e49c45ffe383bcb4e2d',1,'HarmoniaVoice']]],
+  ['dx7gainr_71',['dx7GainR',['../classHarmoniaVoice.html#accea95f902727ec29898311175e1de05',1,'HarmoniaVoice']]],
+  ['dx7mode_72',['dx7Mode',['../structHarmoniaPatches.html#a56f2796cbaeadd91bab5266c7713890b',1,'HarmoniaPatches']]],
+  ['dx7parametercount_73',['dx7ParameterCount',['../namespaceharmonia.html#a877dc392a872f461d82120266b36bc14',1,'harmonia']]]
 ];

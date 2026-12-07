@@ -101,11 +101,15 @@ Collaboration diagram for harmonia::AnalogVoice:</div>
 <div class="dyncontent">
 <div class="center"><img src="classharmonia_1_1AnalogVoice__coll__graph.png" border="0" usemap="#aharmonia_1_1AnalogVoice_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aharmonia_1_1AnalogVoice_coll__map" id="aharmonia_1_1AnalogVoice_coll__map">
-<area shape="rect" title="One note of the analog engine." alt="" coords="83,145,254,173"/>
-<area shape="rect" href="classharmonia_1_1Random.html" title="Small, fast generator (SplitMix64) for unison phases, drift, noise and sample &amp; hold." alt="" coords="5,14,151,42"/>
-<area shape="poly" title=" " alt="" coords="97,52,162,144,157,145,94,56"/>
-<area shape="rect" href="structharmonia_1_1AnalogVoice_1_1Envelope.html" title=" " alt="" coords="175,5,346,50"/>
-<area shape="poly" title=" " alt="" coords="244,63,207,123,185,147,182,142,203,120,240,65"/>
+<area shape="rect" title="One note of the analog engine." alt="" coords="175,246,346,274"/>
+<area shape="rect" href="classharmonia_1_1Random.html" title="Small, fast generator (SplitMix64) for unison phases, drift, noise and sample &amp; hold." alt="" coords="5,114,151,142"/>
+<area shape="poly" title=" " alt="" coords="105,149,199,220,239,246,233,245,196,224,104,154"/>
+<area shape="rect" href="structharmonia_1_1SampleNote.html" title="What a voice plays: the instrument stays alive as long as the note does." alt="" coords="175,114,346,142"/>
+<area shape="poly" title=" " alt="" coords="263,156,263,247,258,244,259,159"/>
+<area shape="rect" href="structharmonia_1_1Recording.html" title="One recording, 16&#45;bit, planar (right is empty for a mono recording)." alt="" coords="182,5,339,33"/>
+<area shape="poly" title=" " alt="" coords="262,46,263,115,258,113,259,51"/>
+<area shape="rect" href="structharmonia_1_1AnalogVoice_1_1Envelope.html" title=" " alt="" coords="371,106,542,151"/>
+<area shape="poly" title=" " alt="" coords="417,159,323,224,284,248,282,243,321,220,411,161"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -117,7 +121,10 @@ Classes</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aaafaf99d9656f01b919dd42207c64b17" id="r_aaafaf99d9656f01b919dd42207c64b17"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaafaf99d9656f01b919dd42207c64b17">prepare</a> (double sampleRate)</td></tr>
 <tr class="memdesc:aaafaf99d9656f01b919dd42207c64b17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Output sample rate; the voice runs at twice that.  <br /></td></tr>
-<tr class="memitem:a079c898db3a32742fc0de49c8d9692bd" id="r_a079c898db3a32742fc0de49c8d9692bd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a079c898db3a32742fc0de49c8d9692bd">start</a> (const <a class="el" href="namespaceharmonia.html#aea34e15b5cff7af12e04d053cfed0132">AnalogPatch</a> &amp;patch, int midiNote, double <a class="el" href="#adb95d402eee4bc1b34dae64076ca4e1b">velocity</a>, std::uint64_t seed) noexcept</td></tr>
+<tr class="memitem:af6d2e242ca40389680ec119c3795b626" id="r_af6d2e242ca40389680ec119c3795b626"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6d2e242ca40389680ec119c3795b626">start</a> (const <a class="el" href="namespaceharmonia.html#aea34e15b5cff7af12e04d053cfed0132">AnalogPatch</a> &amp;patch, int midiNote, double <a class="el" href="#adb95d402eee4bc1b34dae64076ca4e1b">velocity</a>, std::uint64_t seed, <a class="el" href="structharmonia_1_1SampleNote.html">SampleNote</a> <a class="el" href="#abfbe1908be7f453a2024b8aab5fd2248">sample</a>={}) noexcept</td></tr>
+<tr class="memdesc:af6d2e242ca40389680ec119c3795b626"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#abfbe1908be7f453a2024b8aab5fd2248">sample</a></span>: the recording the sample source plays for this note (empty: none).  <br /></td></tr>
+<tr class="memitem:a654ad955dbff2c3263af2eefb098a40e" id="r_a654ad955dbff2c3263af2eefb098a40e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a654ad955dbff2c3263af2eefb098a40e">startExternal</a> (const <a class="el" href="namespaceharmonia.html#aea34e15b5cff7af12e04d053cfed0132">AnalogPatch</a> &amp;patch, int midiNote, double <a class="el" href="#adb95d402eee4bc1b34dae64076ca4e1b">velocity</a>, std::uint64_t seed) noexcept</td></tr>
+<tr class="memdesc:a654ad955dbff2c3263af2eefb098a40e"><td class="mdescLeft">&#160;</td><td class="mdescRight">DX7 mode: the voice plays the source given to renderExternal in place of its oscillators and sample source; noise, filter, envelopes, LFO and drive apply as for an analog note.  <br /></td></tr>
 <tr class="memitem:a2b4cbe41d7589108047c26174c02445d" id="r_a2b4cbe41d7589108047c26174c02445d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b4cbe41d7589108047c26174c02445d">release</a> () noexcept</td></tr>
 <tr class="memitem:a87bf8fd16bd4aa1d2a8c45bd56b174c1" id="r_a87bf8fd16bd4aa1d2a8c45bd56b174c1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a87bf8fd16bd4aa1d2a8c45bd56b174c1">scheduleRelease</a> (std::int64_t fastSample) noexcept</td></tr>
 <tr class="memdesc:a87bf8fd16bd4aa1d2a8c45bd56b174c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases the note when the voice reaches this sample of its own (twice faster) clock: offline renders.  <br /></td></tr>
@@ -126,6 +133,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ad94e739506395aa776c1667375c1a656" id="r_ad94e739506395aa776c1667375c1a656"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad94e739506395aa776c1667375c1a656">getNote</a> () const noexcept</td></tr>
 <tr class="memitem:a0f41610e6d82c3600ac9919eba7e01cc" id="r_a0f41610e6d82c3600ac9919eba7e01cc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f41610e6d82c3600ac9919eba7e01cc">render</a> (const <a class="el" href="namespaceharmonia.html#aea34e15b5cff7af12e04d053cfed0132">AnalogPatch</a> &amp;patch, float *left, float *right, int numSamples) noexcept</td></tr>
 <tr class="memdesc:a0f41610e6d82c3600ac9919eba7e01cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds numSamples output-rate samples to left / right.  <br /></td></tr>
+<tr class="memitem:a6692d0ef076852bd56e529fe8253064c" id="r_a6692d0ef076852bd56e529fe8253064c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6692d0ef076852bd56e529fe8253064c">renderExternal</a> (const <a class="el" href="namespaceharmonia.html#aea34e15b5cff7af12e04d053cfed0132">AnalogPatch</a> &amp;patch, const float *sourceLeft, const float *sourceRight, float *left, float *right, int numSamples) noexcept</td></tr>
+<tr class="memdesc:a6692d0ef076852bd56e529fe8253064c"><td class="mdescLeft">&#160;</td><td class="mdescRight">External source (startExternal): sourceLeft / sourceRight hold numSamples + 1 output-rate samples, the last one read ahead for the voice's second, interpolated, fast sample.  <br /></td></tr>
+<tr class="memitem:ae814ac406eb1c39b18867855e1b17d66" id="r_ae814ac406eb1c39b18867855e1b17d66"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae814ac406eb1c39b18867855e1b17d66">pitchModulation</a> (const <a class="el" href="namespaceharmonia.html#aea34e15b5cff7af12e04d053cfed0132">AnalogPatch</a> &amp;patch) const noexcept</td></tr>
+<tr class="memdesc:ae814ac406eb1c39b18867855e1b17d66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pitch offset the LFO and the pitch envelope give right now, in semitones (DX7 mode tunes its voices with it, since the voice has no oscillator of its own then).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
@@ -174,6 +185,11 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:ae4688d0792d44624b97ee7e0c0a12c26" id="r_ae4688d0792d44624b97ee7e0c0a12c26"><td class="memItemLeft" align="right" valign="top">std::array&lt; std::array&lt; double, 4 &gt;, <a class="el" href="#a0ccbf4f7ee4ba2886d3f70a0b07b4fd0">maxUnison</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae4688d0792d44624b97ee7e0c0a12c26">driftRate</a> {}</td></tr>
 <tr class="memitem:a9fa3a755262b900677ca9e2c029d9308" id="r_a9fa3a755262b900677ca9e2c029d9308"><td class="memItemLeft" align="right" valign="top">std::array&lt; std::array&lt; double, 4 &gt;, <a class="el" href="#a0ccbf4f7ee4ba2886d3f70a0b07b4fd0">maxUnison</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9fa3a755262b900677ca9e2c029d9308">driftPhase</a> {}</td></tr>
 <tr class="memitem:a7ef7a3f1f961363002cb17cb7a6f8d38" id="r_a7ef7a3f1f961363002cb17cb7a6f8d38"><td class="memItemLeft" align="right" valign="top">std::array&lt; std::array&lt; double, 2 &gt;, <a class="el" href="#a0ccbf4f7ee4ba2886d3f70a0b07b4fd0">maxUnison</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ef7a3f1f961363002cb17cb7a6f8d38">drift</a> {}</td></tr>
+<tr class="memitem:abfbe1908be7f453a2024b8aab5fd2248" id="r_abfbe1908be7f453a2024b8aab5fd2248"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structharmonia_1_1SampleNote.html">SampleNote</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfbe1908be7f453a2024b8aab5fd2248">sample</a></td></tr>
+<tr class="memitem:a126c90793f61a4a9236d22103af10b49" id="r_a126c90793f61a4a9236d22103af10b49"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a126c90793f61a4a9236d22103af10b49">samplePos</a> = 0.0</td></tr>
+<tr class="memitem:a392adfb6f29856ce13e4c3d13645fdec" id="r_a392adfb6f29856ce13e4c3d13645fdec"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a392adfb6f29856ce13e4c3d13645fdec">external</a> = false</td></tr>
+<tr class="memitem:a6895cd06ab01dea8df8e6cf32390e618" id="r_a6895cd06ab01dea8df8e6cf32390e618"><td class="memItemLeft" align="right" valign="top">const float *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6895cd06ab01dea8df8e6cf32390e618">sourceL</a> = nullptr</td></tr>
+<tr class="memitem:ad27e67d28d116caa37769be8d17fd278" id="r_ad27e67d28d116caa37769be8d17fd278"><td class="memItemLeft" align="right" valign="top">const float *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad27e67d28d116caa37769be8d17fd278">sourceR</a> = nullptr</td></tr>
 <tr class="memitem:a930af1f38d53eddc9255dcb9111a04ac" id="r_a930af1f38d53eddc9255dcb9111a04ac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structharmonia_1_1AnalogVoice_1_1Envelope.html">Envelope</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a930af1f38d53eddc9255dcb9111a04ac">amp</a></td></tr>
 <tr class="memitem:ac1a2e9871f303cba5858a23f3d458ce4" id="r_ac1a2e9871f303cba5858a23f3d458ce4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structharmonia_1_1AnalogVoice_1_1Envelope.html">Envelope</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1a2e9871f303cba5858a23f3d458ce4">filterEnv</a></td></tr>
 <tr class="memitem:a0639236ec285be441f97fa4141bace42" id="r_a0639236ec285be441f97fa4141bace42"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0639236ec285be441f97fa4141bace42">lfoPhase</a> = 0.0</td></tr>
@@ -290,6 +306,33 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ae814ac406eb1c39b18867855e1b17d66" name="ae814ac406eb1c39b18867855e1b17d66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae814ac406eb1c39b18867855e1b17d66">&#9670;&#160;</a></span>pitchModulation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double harmonia::AnalogVoice::pitchModulation </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceharmonia.html#aea34e15b5cff7af12e04d053cfed0132">AnalogPatch</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>patch</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pitch offset the LFO and the pitch envelope give right now, in semitones (DX7 mode tunes its voices with it, since the voice has no oscillator of its own then). </p>
+
+</div>
+</div>
 <a id="aaafaf99d9656f01b919dd42207c64b17" name="aaafaf99d9656f01b919dd42207c64b17"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaafaf99d9656f01b919dd42207c64b17">&#9670;&#160;</a></span>prepare()</h2>
 
@@ -375,6 +418,57 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a6692d0ef076852bd56e529fe8253064c" name="a6692d0ef076852bd56e529fe8253064c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6692d0ef076852bd56e529fe8253064c">&#9670;&#160;</a></span>renderExternal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void harmonia::AnalogVoice::renderExternal </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceharmonia.html#aea34e15b5cff7af12e04d053cfed0132">AnalogPatch</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>patch</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>sourceLeft</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>sourceRight</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>right</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>numSamples</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>External source (startExternal): sourceLeft / sourceRight hold numSamples + 1 output-rate samples, the last one read ahead for the voice's second, interpolated, fast sample. </p>
+
+</div>
+</div>
 <a id="a769516c0694a545e227e5e72e1ac724e" name="a769516c0694a545e227e5e72e1ac724e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a769516c0694a545e227e5e72e1ac724e">&#9670;&#160;</a></span>renderFast()</h2>
 
@@ -436,8 +530,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a079c898db3a32742fc0de49c8d9692bd" name="a079c898db3a32742fc0de49c8d9692bd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a079c898db3a32742fc0de49c8d9692bd">&#9670;&#160;</a></span>start()</h2>
+<a id="af6d2e242ca40389680ec119c3795b626" name="af6d2e242ca40389680ec119c3795b626"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6d2e242ca40389680ec119c3795b626">&#9670;&#160;</a></span>start()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -463,6 +557,53 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">std::uint64_t</td>          <td class="paramname"><span class="paramname"><em>seed</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structharmonia_1_1SampleNote.html">SampleNote</a></td>          <td class="paramname"><span class="paramname"><em>sample</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#abfbe1908be7f453a2024b8aab5fd2248">sample</a></span>: the recording the sample source plays for this note (empty: none). </p>
+<p>The voice keeps its instrument alive until its next note. </p>
+
+</div>
+</div>
+<a id="a654ad955dbff2c3263af2eefb098a40e" name="a654ad955dbff2c3263af2eefb098a40e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a654ad955dbff2c3263af2eefb098a40e">&#9670;&#160;</a></span>startExternal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void harmonia::AnalogVoice::startExternal </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceharmonia.html#aea34e15b5cff7af12e04d053cfed0132">AnalogPatch</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>patch</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>midiNote</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>velocity</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">std::uint64_t</td>          <td class="paramname"><span class="paramname"><em>seed</em></span>&#160;)</td>
         </tr>
       </table>
@@ -472,6 +613,8 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>DX7 mode: the voice plays the source given to renderExternal in place of its oscillators and sample source; noise, filter, envelopes, LFO and drive apply as for an analog note. </p>
 
 </div>
 </div>
@@ -647,6 +790,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">std::array&lt;std::array&lt;double, 4&gt;, <a class="el" href="#a0ccbf4f7ee4ba2886d3f70a0b07b4fd0">maxUnison</a>&gt; harmonia::AnalogVoice::driftRate {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a392adfb6f29856ce13e4c3d13645fdec" name="a392adfb6f29856ce13e4c3d13645fdec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a392adfb6f29856ce13e4c3d13645fdec">&#9670;&#160;</a></span>external</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool harmonia::AnalogVoice::external = false</td>
         </tr>
       </table>
   </td>
@@ -1067,6 +1232,94 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">bool harmonia::AnalogVoice::releasePending = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abfbe1908be7f453a2024b8aab5fd2248" name="abfbe1908be7f453a2024b8aab5fd2248"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfbe1908be7f453a2024b8aab5fd2248">&#9670;&#160;</a></span>sample</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structharmonia_1_1SampleNote.html">SampleNote</a> harmonia::AnalogVoice::sample</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a126c90793f61a4a9236d22103af10b49" name="a126c90793f61a4a9236d22103af10b49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a126c90793f61a4a9236d22103af10b49">&#9670;&#160;</a></span>samplePos</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double harmonia::AnalogVoice::samplePos = 0.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6895cd06ab01dea8df8e6cf32390e618" name="a6895cd06ab01dea8df8e6cf32390e618"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6895cd06ab01dea8df8e6cf32390e618">&#9670;&#160;</a></span>sourceL</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const float* harmonia::AnalogVoice::sourceL = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad27e67d28d116caa37769be8d17fd278" name="ad27e67d28d116caa37769be8d17fd278"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad27e67d28d116caa37769be8d17fd278">&#9670;&#160;</a></span>sourceR</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const float* harmonia::AnalogVoice::sourceR = nullptr</td>
         </tr>
       </table>
   </td>

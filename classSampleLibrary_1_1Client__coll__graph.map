@@ -1,0 +1,7 @@
+<map id="SampleLibrary::Client" name="SampleLibrary::Client">
+<area shape="rect" id="Node000001" title="One user of the library (a plugin instance): the instrument it plays stays loaded as long as it wants..." alt="" coords="5,183,166,211"/>
+<area shape="rect" id="Node000002" href="$classSampleLibrary.html" title=" " alt="" coords="28,82,143,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,124,88,183,83,182,83,127"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="35,5,136,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="86,46,88,83,83,82,85,51"/>
+</map>

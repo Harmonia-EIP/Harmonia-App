@@ -12,7 +12,7 @@
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="706,22,532,31,428,39,322,51,221,69,132,92,61,121,36,139,17,158,8,181,14,199,32,215,60,228,132,246,204,258,199,259,131,251,59,233,30,219,10,202,3,180,13,155,32,135,59,117,130,87,220,63,321,46,427,34,532,26,711,20"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="1189,81,1239,109"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="885,27,1018,46,1176,80,1171,80,1018,52,885,33"/>
-<area shape="rect" id="Node000008" href="$HarmoniaParameters_8h.html" title="Point d&#39;entree unique des parametres Harmonia (46 analogiques + 145 DX7 + engine)." alt="" coords="321,81,584,109"/>
+<area shape="rect" id="Node000008" href="$HarmoniaParameters_8h.html" title="Point d&#39;entree unique des parametres Harmonia (50 analogiques dont 4 de la source echantillon + 145 D..." alt="" coords="321,81,584,109"/>
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="732,35,530,80,529,75,737,33"/>
 <area shape="poly" id="edge8_Node000008_Node000002" title=" " alt="" coords="397,111,223,155,222,150,401,108"/>
 <area shape="poly" id="edge11_Node000008_Node000006" title=" " alt="" coords="357,110,314,130,294,142,276,158,264,175,257,195,250,235,246,232,252,193,260,173,272,155,291,138,312,125,361,108"/>

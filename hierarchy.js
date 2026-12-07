@@ -30,6 +30,7 @@ var hierarchy =
     [ "juce::ChangeListener", null, [
       [ "PaletteSelector::Picker", "classPaletteSelector_1_1Picker.html", null ]
     ] ],
+    [ "SampleLibrary::Client", "classSampleLibrary_1_1Client.html", null ],
     [ "juce::Component", null, [
       [ "AppController", "classAppController.html", null ],
       [ "ComboControl", "classComboControl.html", null ],
@@ -137,6 +138,10 @@ var hierarchy =
     [ "ProfileService", "classProfileService.html", null ],
     [ "ProfileSnapshot", "structProfileSnapshot.html", null ],
     [ "harmonia::Random", "classharmonia_1_1Random.html", null ],
+    [ "harmonia::Recording", "structharmonia_1_1Recording.html", null ],
+    [ "harmonia::SampledInstrument", "structharmonia_1_1SampledInstrument.html", null ],
+    [ "harmonia::SampleNote", "structharmonia_1_1SampleNote.html", null ],
+    [ "harmonia::SampleRegion", "structharmonia_1_1SampleRegion.html", null ],
     [ "SavedPreset", "structSavedPreset.html", null ],
     [ "SemVer", "structSemVer.html", null ],
     [ "SessionStore", "classSessionStore.html", null ],
@@ -161,6 +166,9 @@ var hierarchy =
     ] ],
     [ "HarmoniaPalette::ThemeDef", "structHarmoniaPalette_1_1ThemeDef.html", null ],
     [ "ThemePalette", "structThemePalette.html", null ],
+    [ "juce::Thread", null, [
+      [ "SampleLibrary", "classSampleLibrary.html", null ]
+    ] ],
     [ "juce::Timer", null, [
       [ "HarmoniaAlert", "classHarmoniaAlert.html", null ],
       [ "HeaderComponent", "classHeaderComponent.html", null ],

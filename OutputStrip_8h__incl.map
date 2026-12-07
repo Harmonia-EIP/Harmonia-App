@@ -10,7 +10,7 @@
 <area shape="poly" id="edge29_Node000001_Node000006" title=" " alt="" coords="451,31,449,105,439,202,430,244,426,241,434,201,444,105,448,36"/>
 <area shape="rect" id="Node000008" href="$SectionPanel_8h.html" title="Styled container panel used to group synthesizer controls." alt="" coords="141,81,257,109"/>
 <area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="403,35,260,79,257,74,407,32"/>
-<area shape="rect" id="Node000010" href="$HarmoniaParameters_8h.html" title="Point d&#39;entree unique des parametres Harmonia (46 analogiques + 145 DX7 + engine)." alt="" coords="736,81,998,109"/>
+<area shape="rect" id="Node000010" href="$HarmoniaParameters_8h.html" title="Point d&#39;entree unique des parametres Harmonia (50 analogiques dont 4 de la source echantillon + 145 D..." alt="" coords="736,81,998,109"/>
 <area shape="poly" id="edge16_Node000001_Node000010" title=" " alt="" coords="525,31,779,77,774,79,525,36"/>
 <area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="303,195,281,204,111,252,101,255,98,250,109,247,280,199,308,192"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="122,249,276,294"/>

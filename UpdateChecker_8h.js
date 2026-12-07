@@ -7,7 +7,7 @@ var UpdateChecker_8h =
     [ "UpdateChecker::fetchOnce", "namespaceUpdateChecker.html#a309afbaebacf417791621ff0ca161da1", null ],
     [ "UpdateChecker::getSkippedVersion", "namespaceUpdateChecker.html#a08f0291ecb0c7faf70217de8e3750a91", null ],
     [ "UpdateChecker::launchInstaller", "namespaceUpdateChecker.html#adf11207faa337c7121ae74b9bc5a2199", null ],
-    [ "UpdateChecker::parse", "namespaceUpdateChecker.html#a78d961e4cc47c7f72f89d64d3c1d5d2c", null ],
+    [ "UpdateChecker::parse", "namespaceUpdateChecker.html#a37b3ad364eceb4051ac5d2df502ecdf8", null ],
     [ "UpdateChecker::setSkippedVersion", "namespaceUpdateChecker.html#a2bad237a940fea4ddf7a374c7c16eee0", null ],
     [ "UpdateChecker::updateUrl", "namespaceUpdateChecker.html#acea7947dc6c66f2e313aa54c2e525e61", null ]
 ];

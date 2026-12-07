@@ -1,5 +1,5 @@
 <map id="src/parameters/HarmoniaParameters.h" name="src/parameters/HarmoniaParameters.h">
-<area shape="rect" id="Node000001" title="Point d&#39;entree unique des parametres Harmonia (46 analogiques + 145 DX7 + engine)." alt="" coords="250,5,524,33"/>
+<area shape="rect" id="Node000001" title="Point d&#39;entree unique des parametres Harmonia (50 analogiques dont 4 de la source echantillon + 145 D..." alt="" coords="250,5,524,33"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,81,190,126"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="338,35,190,79,188,74,342,32"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="179,174,234,201"/>

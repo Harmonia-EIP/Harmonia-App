@@ -19,7 +19,7 @@
 <area shape="poly" id="edge80_Node000003_Node000024" title=" " alt="" coords="2171,200,2135,246,2096,307,2081,341,2073,376,2074,411,2086,444,2112,478,2143,505,2180,528,2219,545,2301,567,2379,580,2373,580,2300,572,2217,550,2177,532,2140,510,2108,481,2082,447,2069,412,2068,376,2076,340,2091,304,2131,242,2166,203"/>
 <area shape="rect" id="Node000025" href="$AppConfig_8h.html" title=" " alt="" coords="2859,569,3013,597"/>
 <area shape="poly" id="edge81_Node000003_Node000025" title=" " alt="" coords="2266,189,2490,206,2624,223,2758,247,2822,263,2871,280,2981,323,3039,346,3098,367,3133,374,3165,376,3222,372,3248,373,3274,378,3299,392,3324,416,3330,431,3324,447,3308,464,3292,475,3258,482,3221,485,3178,496,3128,523,3063,548,3001,567,3000,562,3062,543,3126,519,3176,491,3220,480,3257,477,3290,470,3305,460,3319,444,3324,431,3319,419,3296,396,3272,383,3248,378,3222,377,3165,381,3132,379,3097,372,3037,351,2979,327,2869,285,2821,268,2757,252,2624,228,2490,211,2266,195"/>
-<area shape="rect" id="Node000038" href="$HarmoniaParameters_8h.html" title="Point d&#39;entree unique des parametres Harmonia (46 analogiques + 145 DX7 + engine)." alt="" coords="3326,249,3588,277"/>
+<area shape="rect" id="Node000038" href="$HarmoniaParameters_8h.html" title="Point d&#39;entree unique des parametres Harmonia (50 analogiques dont 4 de la source echantillon + 145 D..." alt="" coords="3326,249,3588,277"/>
 <area shape="poly" id="edge67_Node000003_Node000038" title=" " alt="" coords="2267,191,3313,253,3308,254,2267,196"/>
 <area shape="rect" id="Node000046" href="$UIStyle_8h.html" title=" " alt="" coords="982,249,1117,277"/>
 <area shape="poly" id="edge82_Node000003_Node000046" title=" " alt="" coords="2094,191,1686,210,1413,227,1133,252,1132,247,1413,222,1685,205,2099,190"/>

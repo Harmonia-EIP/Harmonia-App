@@ -1,15 +1,21 @@
 <map id="HarmoniaVoice" name="HarmoniaVoice">
-<area shape="rect" id="Node000001" title="One polyphonic voice: plays a note on the engine selected when the note starts." alt="" coords="272,246,392,274"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,145,173,173"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,177,301,244,297,247,135,182"/>
-<area shape="rect" id="Node000003" href="$structHarmoniaPatches.html" title="What the voices play, filled by the processor at the start of each block (audio thread)." alt="" coords="197,145,333,173"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="284,184,325,246,320,245,281,188"/>
-<area shape="rect" id="Node000004" href="$classharmonia_1_1AnalogVoice.html" title="One note of the analog engine." alt="" coords="357,145,528,173"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="419,182,348,248,345,243,414,184"/>
-<area shape="rect" id="Node000005" href="$classharmonia_1_1Random.html" title="Small, fast generator (SplitMix64) for unison phases, drift, noise and sample &amp; hold." alt="" coords="278,14,423,42"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="364,52,408,120,430,145,425,144,404,123,362,57"/>
-<area shape="rect" id="Node000006" href="$structharmonia_1_1AnalogVoice_1_1Envelope.html" title=" " alt="" coords="447,5,619,50"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="512,61,453,147,450,143,507,64"/>
-<area shape="rect" id="Node000007" href="$classharmonia_1_1Dx7Voice.html" title=" " alt="" coords="552,145,704,173"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="582,178,458,225,379,248,378,243,456,219,576,179"/>
+<area shape="rect" id="Node000001" title="One polyphonic voice: plays a note on the engine selected when the note starts." alt="" coords="264,347,384,374"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,246,173,274"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,278,294,344,290,348,134,283"/>
+<area shape="rect" id="Node000003" href="$structHarmoniaPatches.html" title="What the voices play, filled by the processor at the start of each block (audio thread)." alt="" coords="197,246,333,274"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="278,286,298,321,315,347,310,345,293,324,275,290"/>
+<area shape="rect" id="Node000004" href="$classSampleLibrary.html" title=" " alt="" coords="357,246,472,274"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="395,284,337,348,334,344,390,286"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="342,114,444,142"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="399,155,415,246,410,244,396,160"/>
+<area shape="rect" id="Node000006" href="$classharmonia_1_1AnalogVoice.html" title="One note of the analog engine." alt="" coords="578,246,749,274"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="606,278,370,349,368,344,601,278"/>
+<area shape="rect" id="Node000007" href="$classharmonia_1_1Random.html" title="Small, fast generator (SplitMix64) for unison phases, drift, noise and sample &amp; hold." alt="" coords="468,114,614,142"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="560,152,620,220,648,246,643,245,616,224,558,157"/>
+<area shape="rect" id="Node000008" href="$structharmonia_1_1SampleNote.html" title="What a voice plays: the instrument stays alive as long as the note does." alt="" coords="638,114,809,142"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="713,155,672,247,668,243,709,158"/>
+<area shape="rect" id="Node000009" href="$structharmonia_1_1Recording.html" title="One recording, 16&#45;bit, planar (right is empty for a mono recording)." alt="" coords="646,5,802,33"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="725,47,726,115,721,112,722,51"/>
+<area shape="rect" id="Node000010" href="$structharmonia_1_1AnalogVoice_1_1Envelope.html" title=" " alt="" coords="834,106,1005,151"/>
+<area shape="poly" id="edge9_Node000006_Node000010" title=" " alt="" coords="877,159,823,193,765,224,706,248,704,243,763,220,821,189,872,160"/>
 </map>

@@ -46,7 +46,8 @@ var NAVTREE =
         [ "Variables", "functions_vars.html", "functions_vars" ],
         [ "Typedefs", "functions_type.html", null ],
         [ "Enumerations", "functions_enum.html", null ],
-        [ "Enumerator", "functions_eval.html", null ]
+        [ "Enumerator", "functions_eval.html", null ],
+        [ "Related Symbols", "functions_rela.html", null ]
       ] ]
     ] ],
     [ "Files", "files.html", [
@@ -67,19 +68,20 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ActionButton_8cpp.html",
-"UIStyle_8h_source.html",
-"classEnv.html#a96759d8417abf455e1f509e6b026d215",
-"classHeaderComponent.html#a1d6a4468f97c466bf5ccf0448d9edadb",
-"classHiveLookAndFeel.html#acddecb1547df06a2a2f4769f196de870",
-"classMainComponent.html#a3a3c5ab0871264d94dec43b7723c67a7",
-"classPresetService.html#a5436efcdbf51766f72e318b56627061a",
-"classUpdateDialog_1_1PillButton.html#ad4bf41a4fe7ebf977be6d4b129ea49c6",
-"dir_958f6af5ee2582f546a0ac9a696a25e5.html",
-"namespaceBackendStrings.html#aeb874894b80c7b9c03e862711b3c3e4e",
-"namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667faf58a94f32b621d5a441e1ab404e9e8a3",
-"namespaceStrings_1_1Buttons.html#aa9235c360dd771d977f6811679315eb3",
-"porta_8cpp.html",
-"structHttpResponse.html#a1aab779a623a1ef029bd9a9a71327359"
+"Themes_8h_source.html",
+"classEnv.html#a5acef042dc7224236cbbc1be2df0d5d7",
+"classHarmoniaVoice.html#ab45584eaa6a0e7acf8c5ff81c99d9df8",
+"classHistoryTile.html#aaf19cb0928b8e25fe229422bbd2b71af",
+"classMainComponent.html#a1fb060c9bfc2f92e39e69e2305266c1c",
+"classPatchUndo.html#ae7cfdfbd6c8efa82fb71e2b7393394fa",
+"classTuningState.html#a76dc6e8f46d653ab5e797b50a272a141",
+"classharmonia_1_1Dx7Voice.html#a51c32dc54461f704d0194e421966735a",
+"globals_vars.html",
+"namespaceHarmoniaCharter_1_1analog.html#accb56d3487cd78cb9651f3e49292667fa7b8d707e0620843801fe6ed85d36fa9a",
+"namespaceHarmoniaParams_1_1Output.html#aa58d06a36387c4a60b12858d6b52a0de",
+"namespaceTooltips.html#a14fe2e4d84b08e0b25280d8d77320740",
+"structHarmoniaPalette_1_1ThemeDef.html",
+"structUpdateChecker_1_1Info.html#a32b11344d684b8dea39874e72203ec32"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

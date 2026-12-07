@@ -55,7 +55,8 @@ var searchData=
   ['triangle_52',['Triangle',['../namespaceStrings_1_1Waveform.html#aee5d0d9b8fec47a7b96e964eb7a04415',1,'Strings::Waveform']]],
   ['tune1_53',['tune1',['../classharmonia_1_1AnalogVoice.html#a079eb3ad28c371ed101a8dbc93e88350',1,'harmonia::AnalogVoice']]],
   ['tune2_54',['tune2',['../classharmonia_1_1AnalogVoice.html#ad0e3eab37e279b1a3bc0cb2951715634',1,'harmonia::AnalogVoice']]],
-  ['tuning_55',['tuning',['../structharmonia_1_1Dx7Voice_1_1Impl.html#a4a2e4846143dba0d4590e8b298ede481',1,'harmonia::Dx7Voice::Impl']]],
-  ['tuning_5fstate_5f_56',['tuning_state_',['../classDx7Note.html#ad2e91611603b13312b0fb6f9ff366d5a',1,'Dx7Note']]],
-  ['type_57',['type',['../structHistoryEntry.html#a87a0d3f5a98f8587d13b46401055f68c',1,'HistoryEntry::type'],['../structHistoryItem.html#aa1a08ea451ef84338a0417c597d83bfb',1,'HistoryItem::type'],['../classHarmoniaAlert.html#ab185d43211611691b91eed31898c3abd',1,'HarmoniaAlert::type']]]
+  ['tunecents_55',['tuneCents',['../structharmonia_1_1SampleRegion.html#a23bdafd7f0808a29b28ff60c2340ac93',1,'harmonia::SampleRegion']]],
+  ['tuning_56',['tuning',['../structharmonia_1_1Dx7Voice_1_1Impl.html#a4a2e4846143dba0d4590e8b298ede481',1,'harmonia::Dx7Voice::Impl']]],
+  ['tuning_5fstate_5f_57',['tuning_state_',['../classDx7Note.html#ad2e91611603b13312b0fb6f9ff366d5a',1,'Dx7Note']]],
+  ['type_58',['type',['../structHistoryEntry.html#a87a0d3f5a98f8587d13b46401055f68c',1,'HistoryEntry::type'],['../structHistoryItem.html#aa1a08ea451ef84338a0417c597d83bfb',1,'HistoryItem::type'],['../classHarmoniaAlert.html#ab185d43211611691b91eed31898c3abd',1,'HarmoniaAlert::type']]]
 ];

@@ -15,6 +15,7 @@ var classHarmoniaAudioProcessor =
     [ "getNumPrograms", "classHarmoniaAudioProcessor.html#abd998afaed106bc555f50d09932a93bf", null ],
     [ "getPatchUndo", "classHarmoniaAudioProcessor.html#a96f7f7071b610e6117851d076767f0e1", null ],
     [ "getProgramName", "classHarmoniaAudioProcessor.html#a9b300a27b2e7af330d955448f202000c", null ],
+    [ "getSampleLibrary", "classHarmoniaAudioProcessor.html#a7415978ddd6cd873ea7db66783396da4", null ],
     [ "getStateInformation", "classHarmoniaAudioProcessor.html#af6a2fb3818fcae9d9e24d71f98f1b889", null ],
     [ "getTailLengthSeconds", "classHarmoniaAudioProcessor.html#a79396f41b4a7bfc342de98eff0b4074e", null ],
     [ "hasEditor", "classHarmoniaAudioProcessor.html#a5e4224f517d5858c382fb6f44485ed40", null ],
@@ -44,5 +45,7 @@ var classHarmoniaAudioProcessor =
     [ "paramRefs", "classHarmoniaAudioProcessor.html#a12ec5f5c119393db248fa6cdb4ce56be", null ],
     [ "patches", "classHarmoniaAudioProcessor.html#a9d25e9f3a8532e98cc5f49ac8627c1bf", null ],
     [ "patchUndo", "classHarmoniaAudioProcessor.html#a44e1b25ecdd32f809b454289daa85888", null ],
+    [ "sampleClient", "classHarmoniaAudioProcessor.html#a7808bfffed2694084c6f50da41f6a871", null ],
+    [ "samples", "classHarmoniaAudioProcessor.html#a4d70b531719133e3928fcffa5f9ff3b0", null ],
     [ "synth", "classHarmoniaAudioProcessor.html#a398de85fb71b63459c0e2286aae2c8b5", null ]
 ];

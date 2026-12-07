@@ -111,25 +111,32 @@ Collaboration diagram for HarmoniaVoice:</div>
 <div class="dyncontent">
 <div class="center"><img src="classHarmoniaVoice__coll__graph.png" border="0" usemap="#aHarmoniaVoice_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aHarmoniaVoice_coll__map" id="aHarmoniaVoice_coll__map">
-<area shape="rect" title="One polyphonic voice: plays a note on the engine selected when the note starts." alt="" coords="272,246,392,274"/>
-<area shape="rect" title=" " alt="" coords="5,145,173,173"/>
-<area shape="poly" title=" " alt="" coords="136,177,301,244,297,247,135,182"/>
-<area shape="rect" href="structHarmoniaPatches.html" title="What the voices play, filled by the processor at the start of each block (audio thread)." alt="" coords="197,145,333,173"/>
-<area shape="poly" title=" " alt="" coords="284,184,325,246,320,245,281,188"/>
-<area shape="rect" href="classharmonia_1_1AnalogVoice.html" title="One note of the analog engine." alt="" coords="357,145,528,173"/>
-<area shape="poly" title=" " alt="" coords="419,182,348,248,345,243,414,184"/>
-<area shape="rect" href="classharmonia_1_1Random.html" title="Small, fast generator (SplitMix64) for unison phases, drift, noise and sample &amp; hold." alt="" coords="278,14,423,42"/>
-<area shape="poly" title=" " alt="" coords="364,52,408,120,430,145,425,144,404,123,362,57"/>
-<area shape="rect" href="structharmonia_1_1AnalogVoice_1_1Envelope.html" title=" " alt="" coords="447,5,619,50"/>
-<area shape="poly" title=" " alt="" coords="512,61,453,147,450,143,507,64"/>
-<area shape="rect" href="classharmonia_1_1Dx7Voice.html" title=" " alt="" coords="552,145,704,173"/>
-<area shape="poly" title=" " alt="" coords="582,178,458,225,379,248,378,243,456,219,576,179"/>
+<area shape="rect" title="One polyphonic voice: plays a note on the engine selected when the note starts." alt="" coords="264,347,384,374"/>
+<area shape="rect" title=" " alt="" coords="5,246,173,274"/>
+<area shape="poly" title=" " alt="" coords="135,278,294,344,290,348,134,283"/>
+<area shape="rect" href="structHarmoniaPatches.html" title="What the voices play, filled by the processor at the start of each block (audio thread)." alt="" coords="197,246,333,274"/>
+<area shape="poly" title=" " alt="" coords="278,286,298,321,315,347,310,345,293,324,275,290"/>
+<area shape="rect" href="classSampleLibrary.html" title=" " alt="" coords="357,246,472,274"/>
+<area shape="poly" title=" " alt="" coords="395,284,337,348,334,344,390,286"/>
+<area shape="rect" title=" " alt="" coords="342,114,444,142"/>
+<area shape="poly" title=" " alt="" coords="399,155,415,246,410,244,396,160"/>
+<area shape="rect" href="classharmonia_1_1AnalogVoice.html" title="One note of the analog engine." alt="" coords="578,246,749,274"/>
+<area shape="poly" title=" " alt="" coords="606,278,370,349,368,344,601,278"/>
+<area shape="rect" href="classharmonia_1_1Random.html" title="Small, fast generator (SplitMix64) for unison phases, drift, noise and sample &amp; hold." alt="" coords="468,114,614,142"/>
+<area shape="poly" title=" " alt="" coords="560,152,620,220,648,246,643,245,616,224,558,157"/>
+<area shape="rect" href="structharmonia_1_1SampleNote.html" title="What a voice plays: the instrument stays alive as long as the note does." alt="" coords="638,114,809,142"/>
+<area shape="poly" title=" " alt="" coords="713,155,672,247,668,243,709,158"/>
+<area shape="rect" href="structharmonia_1_1Recording.html" title="One recording, 16&#45;bit, planar (right is empty for a mono recording)." alt="" coords="646,5,802,33"/>
+<area shape="poly" title=" " alt="" coords="725,47,726,115,721,112,722,51"/>
+<area shape="rect" href="structharmonia_1_1AnalogVoice_1_1Envelope.html" title=" " alt="" coords="834,106,1005,151"/>
+<area shape="poly" title=" " alt="" coords="877,159,823,193,765,224,706,248,704,243,763,220,821,189,872,160"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:add23dda0a8955b3c790f0582a47ee539" id="r_add23dda0a8955b3c790f0582a47ee539"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add23dda0a8955b3c790f0582a47ee539">HarmoniaVoice</a> (const <a class="el" href="structHarmoniaPatches.html">HarmoniaPatches</a> &amp;<a class="el" href="#a51a79feddf732d722ebf750c7179e931">patches</a>, std::uint64_t <a class="el" href="#a7d62b06336bd9833a207644b45a62e25">seed</a>)</td></tr>
+<tr class="memitem:af965f7ea37263079fbe074c85703dca5" id="r_af965f7ea37263079fbe074c85703dca5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af965f7ea37263079fbe074c85703dca5">HarmoniaVoice</a> (const <a class="el" href="structHarmoniaPatches.html">HarmoniaPatches</a> &amp;<a class="el" href="#a51a79feddf732d722ebf750c7179e931">patches</a>, std::uint64_t <a class="el" href="#a7d62b06336bd9833a207644b45a62e25">seed</a>, <a class="el" href="classSampleLibrary.html">SampleLibrary</a> *<a class="el" href="#a59f441dbafa7a6fd7a3f25e923c72639">samples</a>=nullptr)</td></tr>
+<tr class="memdesc:af965f7ea37263079fbe074c85703dca5"><td class="mdescLeft">&#160;</td><td class="mdescRight">samples: the recorded instruments of the sample source (nullptr: none, e.g.  <br /></td></tr>
 <tr class="memitem:ac20388f945bd7b63c9edc0fa07c15870" id="r_ac20388f945bd7b63c9edc0fa07c15870"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac20388f945bd7b63c9edc0fa07c15870">canPlaySound</a> (juce::SynthesiserSound *sound) override</td></tr>
 <tr class="memitem:a97c31b41ff73bae2ce09671208b251c6" id="r_a97c31b41ff73bae2ce09671208b251c6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a97c31b41ff73bae2ce09671208b251c6">startNote</a> (int midiNoteNumber, float velocity, juce::SynthesiserSound *sound, int currentPitchWheelPosition) override</td></tr>
 <tr class="memitem:a764b19684b604bb235e0c5abb3c22ac2" id="r_a764b19684b604bb235e0c5abb3c22ac2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a764b19684b604bb235e0c5abb3c22ac2">stopNote</a> (float velocity, bool allowTailOff) override</td></tr>
@@ -138,15 +145,33 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ae3a6622eab744cb5d177aa051b683ec2" id="r_ae3a6622eab744cb5d177aa051b683ec2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3a6622eab744cb5d177aa051b683ec2">renderNextBlock</a> (juce::AudioBuffer&lt; float &gt; &amp;buffer, int startSample, int numSamples) override</td></tr>
 <tr class="memitem:ae26a64f3f55d9caa5f48c251674e2298" id="r_ae26a64f3f55d9caa5f48c251674e2298"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae26a64f3f55d9caa5f48c251674e2298">prepare</a> (double sampleRate, int samplesPerBlock, int numOutputChannels)</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Private Member Functions</h2></td></tr>
+<tr class="memitem:aa8e10fa8f0712dc91061b2b9df93e506" id="r_aa8e10fa8f0712dc91061b2b9df93e506"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8e10fa8f0712dc91061b2b9df93e506">dx7Playing</a> () const noexcept</td></tr>
+<tr class="memitem:a281b85d6071c8f70d5ca23335c97b7e3" id="r_a281b85d6071c8f70d5ca23335c97b7e3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a281b85d6071c8f70d5ca23335c97b7e3">renderDx7</a> (float *outLeft, float *outRight, int numSamples) noexcept</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a51a79feddf732d722ebf750c7179e931" id="r_a51a79feddf732d722ebf750c7179e931"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structHarmoniaPatches.html">HarmoniaPatches</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a51a79feddf732d722ebf750c7179e931">patches</a></td></tr>
+<tr class="memitem:a59f441dbafa7a6fd7a3f25e923c72639" id="r_a59f441dbafa7a6fd7a3f25e923c72639"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSampleLibrary.html">SampleLibrary</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59f441dbafa7a6fd7a3f25e923c72639">samples</a></td></tr>
 <tr class="memitem:aed517493f9e2d81b6828e63390af31ad" id="r_aed517493f9e2d81b6828e63390af31ad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classharmonia_1_1AnalogVoice.html">harmonia::AnalogVoice</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed517493f9e2d81b6828e63390af31ad">analog</a></td></tr>
-<tr class="memitem:adfe1f39e12aee2648ec05dfa5a3ecc71" id="r_adfe1f39e12aee2648ec05dfa5a3ecc71"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classharmonia_1_1Dx7Voice.html">harmonia::Dx7Voice</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adfe1f39e12aee2648ec05dfa5a3ecc71">dx7</a></td></tr>
+<tr class="memitem:a84f4acbec7f462c2ddc9990c13605176" id="r_a84f4acbec7f462c2ddc9990c13605176"><td class="memItemLeft" align="right" valign="top">std::array&lt; <a class="el" href="classharmonia_1_1Dx7Voice.html">harmonia::Dx7Voice</a>, <a class="el" href="classharmonia_1_1AnalogVoice.html#a0ccbf4f7ee4ba2886d3f70a0b07b4fd0">harmonia::AnalogVoice::maxUnison</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a84f4acbec7f462c2ddc9990c13605176">dx7</a></td></tr>
+<tr class="memdesc:a84f4acbec7f462c2ddc9990c13605176"><td class="mdescLeft">&#160;</td><td class="mdescRight">DX7 mode: one msfa voice per unison voice, panned, then played through <span class="tt"><a class="el" href="#aed517493f9e2d81b6828e63390af31ad">analog</a></span> (startExternal) so that the shown controls (filter, envelopes, LFO, drive, unison, width) act on the DX7 too.  <br /></td></tr>
+<tr class="memitem:ad5f62c3e4a74b1947730450fd74c14be" id="r_ad5f62c3e4a74b1947730450fd74c14be"><td class="memItemLeft" align="right" valign="top">std::array&lt; double, <a class="el" href="classharmonia_1_1AnalogVoice.html#a0ccbf4f7ee4ba2886d3f70a0b07b4fd0">harmonia::AnalogVoice::maxUnison</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad5f62c3e4a74b1947730450fd74c14be">dx7Cents</a> {}</td></tr>
+<tr class="memitem:ace07a568b4957e49c45ffe383bcb4e2d" id="r_ace07a568b4957e49c45ffe383bcb4e2d"><td class="memItemLeft" align="right" valign="top">std::array&lt; double, <a class="el" href="classharmonia_1_1AnalogVoice.html#a0ccbf4f7ee4ba2886d3f70a0b07b4fd0">harmonia::AnalogVoice::maxUnison</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace07a568b4957e49c45ffe383bcb4e2d">dx7GainL</a> {}</td></tr>
+<tr class="memitem:accea95f902727ec29898311175e1de05" id="r_accea95f902727ec29898311175e1de05"><td class="memItemLeft" align="right" valign="top">std::array&lt; double, <a class="el" href="classharmonia_1_1AnalogVoice.html#a0ccbf4f7ee4ba2886d3f70a0b07b4fd0">harmonia::AnalogVoice::maxUnison</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#accea95f902727ec29898311175e1de05">dx7GainR</a> {}</td></tr>
+<tr class="memitem:afe57e9789ba8f42fa4c959e6299ce110" id="r_afe57e9789ba8f42fa4c959e6299ce110"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe57e9789ba8f42fa4c959e6299ce110">dx7Count</a> = 0</td></tr>
 <tr class="memitem:a888a978dc8458477ff4bfef199758719" id="r_a888a978dc8458477ff4bfef199758719"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a888a978dc8458477ff4bfef199758719">playingDx7</a> = false</td></tr>
 <tr class="memitem:a7e6686b008d12e4c6b9bd51c105abc6e" id="r_a7e6686b008d12e4c6b9bd51c105abc6e"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e6686b008d12e4c6b9bd51c105abc6e">left</a></td></tr>
 <tr class="memitem:a482eaa8ba151f5f7c1225328310896f4" id="r_a482eaa8ba151f5f7c1225328310896f4"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a482eaa8ba151f5f7c1225328310896f4">right</a></td></tr>
 <tr class="memdesc:a482eaa8ba151f5f7c1225328310896f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">scratch, sized in <a class="el" href="#ae26a64f3f55d9caa5f48c251674e2298">prepare()</a>  <br /></td></tr>
+<tr class="memitem:a09b3e8aef495dbe45817b2b2f3bc10bf" id="r_a09b3e8aef495dbe45817b2b2f3bc10bf"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a09b3e8aef495dbe45817b2b2f3bc10bf">sourceL</a></td></tr>
+<tr class="memitem:a062938a9d7f6a99f2f9c8b4eddeb349a" id="r_a062938a9d7f6a99f2f9c8b4eddeb349a"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a062938a9d7f6a99f2f9c8b4eddeb349a">sourceR</a></td></tr>
+<tr class="memitem:a218cea6364cc582f744276b77adb9a0d" id="r_a218cea6364cc582f744276b77adb9a0d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a218cea6364cc582f744276b77adb9a0d">mono</a></td></tr>
+<tr class="memdesc:a218cea6364cc582f744276b77adb9a0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">DX7 mode: the panned DX7 mix, one sample ahead.  <br /></td></tr>
+<tr class="memitem:a1e63194fbc01958713d2aa6c3307ea6d" id="r_a1e63194fbc01958713d2aa6c3307ea6d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e63194fbc01958713d2aa6c3307ea6d">lastL</a> = 0.0f</td></tr>
+<tr class="memitem:a43c8fb71de475ff8ddef44b0c492f0cb" id="r_a43c8fb71de475ff8ddef44b0c492f0cb"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43c8fb71de475ff8ddef44b0c492f0cb">lastR</a> = 0.0f</td></tr>
+<tr class="memdesc:a43c8fb71de475ff8ddef44b0c492f0cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">DX7 mode: the sample read ahead at the end of a chunk.  <br /></td></tr>
 <tr class="memitem:a7d62b06336bd9833a207644b45a62e25" id="r_a7d62b06336bd9833a207644b45a62e25"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d62b06336bd9833a207644b45a62e25">seed</a></td></tr>
 <tr class="memitem:ae1d50b63906f3490c3905c57e0be31ee" id="r_ae1d50b63906f3490c3905c57e0be31ee"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1d50b63906f3490c3905c57e0be31ee">notesPlayed</a> = 0</td></tr>
 <tr class="memdesc:ae1d50b63906f3490c3905c57e0be31ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">each note draws its own unison phases, drift and noise  <br /></td></tr>
@@ -155,8 +180,8 @@ Private Attributes</h2></td></tr>
 <div class="textblock"><p>One polyphonic voice: plays a note on the engine selected when the note starts. </p>
 <p>Analog notes follow automation block by block; a DX7 note keeps the voice it started with. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="add23dda0a8955b3c790f0582a47ee539" name="add23dda0a8955b3c790f0582a47ee539"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#add23dda0a8955b3c790f0582a47ee539">&#9670;&#160;</a></span>HarmoniaVoice()</h2>
+<a id="af965f7ea37263079fbe074c85703dca5" name="af965f7ea37263079fbe074c85703dca5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af965f7ea37263079fbe074c85703dca5">&#9670;&#160;</a></span>HarmoniaVoice()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -169,10 +194,18 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::uint64_t</td>          <td class="paramname"><span class="paramname"><em>seed</em></span>&#160;)</td>
+          <td class="paramtype">std::uint64_t</td>          <td class="paramname"><span class="paramname"><em>seed</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classSampleLibrary.html">SampleLibrary</a> *</td>          <td class="paramname"><span class="paramname"><em>samples</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>samples: the recorded instruments of the sample source (nullptr: none, e.g. </p>
+<p>in some tests). </p>
 
 </div>
 </div>
@@ -231,6 +264,31 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="aa8e10fa8f0712dc91061b2b9df93e506" name="aa8e10fa8f0712dc91061b2b9df93e506"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8e10fa8f0712dc91061b2b9df93e506">&#9670;&#160;</a></span>dx7Playing()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool HarmoniaVoice::dx7Playing </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ab45584eaa6a0e7acf8c5ff81c99d9df8" name="ab45584eaa6a0e7acf8c5ff81c99d9df8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab45584eaa6a0e7acf8c5ff81c99d9df8">&#9670;&#160;</a></span>pitchWheelMoved()</h2>
 
@@ -278,6 +336,40 @@ Private Attributes</h2></td></tr>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>numOutputChannels</em></span>&#160;)</td>
         </tr>
       </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a281b85d6071c8f70d5ca23335c97b7e3" name="a281b85d6071c8f70d5ca23335c97b7e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a281b85d6071c8f70d5ca23335c97b7e3">&#9670;&#160;</a></span>renderDx7()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HarmoniaVoice::renderDx7 </td>
+          <td>(</td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>outLeft</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>outRight</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>numSamples</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>
@@ -407,8 +499,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="adfe1f39e12aee2648ec05dfa5a3ecc71" name="adfe1f39e12aee2648ec05dfa5a3ecc71"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adfe1f39e12aee2648ec05dfa5a3ecc71">&#9670;&#160;</a></span>dx7</h2>
+<a id="a84f4acbec7f462c2ddc9990c13605176" name="a84f4acbec7f462c2ddc9990c13605176"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84f4acbec7f462c2ddc9990c13605176">&#9670;&#160;</a></span>dx7</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -417,7 +509,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classharmonia_1_1Dx7Voice.html">harmonia::Dx7Voice</a> HarmoniaVoice::dx7</td>
+          <td class="memname">std::array&lt;<a class="el" href="classharmonia_1_1Dx7Voice.html">harmonia::Dx7Voice</a>, <a class="el" href="classharmonia_1_1AnalogVoice.html#a0ccbf4f7ee4ba2886d3f70a0b07b4fd0">harmonia::AnalogVoice::maxUnison</a>&gt; HarmoniaVoice::dx7</td>
         </tr>
       </table>
   </td>
@@ -426,6 +518,142 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>DX7 mode: one msfa voice per unison voice, panned, then played through <span class="tt"><a class="el" href="#aed517493f9e2d81b6828e63390af31ad">analog</a></span> (startExternal) so that the shown controls (filter, envelopes, LFO, drive, unison, width) act on the DX7 too. </p>
+
+</div>
+</div>
+<a id="ad5f62c3e4a74b1947730450fd74c14be" name="ad5f62c3e4a74b1947730450fd74c14be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5f62c3e4a74b1947730450fd74c14be">&#9670;&#160;</a></span>dx7Cents</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;double, <a class="el" href="classharmonia_1_1AnalogVoice.html#a0ccbf4f7ee4ba2886d3f70a0b07b4fd0">harmonia::AnalogVoice::maxUnison</a>&gt; HarmoniaVoice::dx7Cents {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afe57e9789ba8f42fa4c959e6299ce110" name="afe57e9789ba8f42fa4c959e6299ce110"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe57e9789ba8f42fa4c959e6299ce110">&#9670;&#160;</a></span>dx7Count</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int HarmoniaVoice::dx7Count = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ace07a568b4957e49c45ffe383bcb4e2d" name="ace07a568b4957e49c45ffe383bcb4e2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace07a568b4957e49c45ffe383bcb4e2d">&#9670;&#160;</a></span>dx7GainL</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;double, <a class="el" href="classharmonia_1_1AnalogVoice.html#a0ccbf4f7ee4ba2886d3f70a0b07b4fd0">harmonia::AnalogVoice::maxUnison</a>&gt; HarmoniaVoice::dx7GainL {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="accea95f902727ec29898311175e1de05" name="accea95f902727ec29898311175e1de05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accea95f902727ec29898311175e1de05">&#9670;&#160;</a></span>dx7GainR</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;double, <a class="el" href="classharmonia_1_1AnalogVoice.html#a0ccbf4f7ee4ba2886d3f70a0b07b4fd0">harmonia::AnalogVoice::maxUnison</a>&gt; HarmoniaVoice::dx7GainR {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1e63194fbc01958713d2aa6c3307ea6d" name="a1e63194fbc01958713d2aa6c3307ea6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e63194fbc01958713d2aa6c3307ea6d">&#9670;&#160;</a></span>lastL</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float HarmoniaVoice::lastL = 0.0f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a43c8fb71de475ff8ddef44b0c492f0cb" name="a43c8fb71de475ff8ddef44b0c492f0cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43c8fb71de475ff8ddef44b0c492f0cb">&#9670;&#160;</a></span>lastR</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float HarmoniaVoice::lastR = 0.0f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>DX7 mode: the sample read ahead at the end of a chunk. </p>
 
 </div>
 </div>
@@ -448,6 +676,30 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a218cea6364cc582f744276b77adb9a0d" name="a218cea6364cc582f744276b77adb9a0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a218cea6364cc582f744276b77adb9a0d">&#9670;&#160;</a></span>mono</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; HarmoniaVoice::mono</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>DX7 mode: the panned DX7 mix, one sample ahead. </p>
 
 </div>
 </div>
@@ -543,6 +795,28 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a59f441dbafa7a6fd7a3f25e923c72639" name="a59f441dbafa7a6fd7a3f25e923c72639"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59f441dbafa7a6fd7a3f25e923c72639">&#9670;&#160;</a></span>samples</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classSampleLibrary.html">SampleLibrary</a>* HarmoniaVoice::samples</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a7d62b06336bd9833a207644b45a62e25" name="a7d62b06336bd9833a207644b45a62e25"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7d62b06336bd9833a207644b45a62e25">&#9670;&#160;</a></span>seed</h2>
 
@@ -554,6 +828,50 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">std::uint64_t HarmoniaVoice::seed</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a09b3e8aef495dbe45817b2b2f3bc10bf" name="a09b3e8aef495dbe45817b2b2f3bc10bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09b3e8aef495dbe45817b2b2f3bc10bf">&#9670;&#160;</a></span>sourceL</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; HarmoniaVoice::sourceL</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a062938a9d7f6a99f2f9c8b4eddeb349a" name="a062938a9d7f6a99f2f9c8b4eddeb349a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a062938a9d7f6a99f2f9c8b4eddeb349a">&#9670;&#160;</a></span>sourceR</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; HarmoniaVoice::sourceR</td>
         </tr>
       </table>
   </td>

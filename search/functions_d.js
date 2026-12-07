@@ -10,8 +10,9 @@ var searchData=
   ['orderedanalogids_7',['orderedAnalogIds',['../namespaceHarmoniaParams.html#acaa1f2ac42e87d9ae5bc14b1fe1c10d8',1,'HarmoniaParams']]],
   ['orderedids_8',['orderedIds',['../namespaceHarmoniaParams.html#a817cf5dd08b4a72b77d6e6d4658aa9bc',1,'HarmoniaParams']]],
   ['osc_5ffreq_9',['osc_freq',['../classDx7Note.html#a6a5132d37fe3ef5ddb7000d47b720b9f',1,'Dx7Note']]],
-  ['oscilloscopecomponent_10',['OscilloscopeComponent',['../classOscilloscopeComponent.html#a68f02b6eba4ca03a142177d20492e452',1,'OscilloscopeComponent']]],
-  ['oscsync_11',['oscSync',['../classDx7Note.html#a4d9bee908f156f597b2dddd5afe8ea54',1,'Dx7Note']]],
-  ['outputgainfor_12',['outputGainFor',['../classHarmoniaAudioProcessor.html#a1f0e2a2bf0dea0c2d674c8361d3785fb',1,'HarmoniaAudioProcessor']]],
-  ['outputstrip_13',['OutputStrip',['../classOutputStrip.html#af745b140b56db7aa44530ddd861118dd',1,'OutputStrip']]]
+  ['oscillatoronlycontrols_10',['oscillatorOnlyControls',['../classMainComponent.html#afd6713d564f55ea8a42e3716b2f0fcdc',1,'MainComponent']]],
+  ['oscilloscopecomponent_11',['OscilloscopeComponent',['../classOscilloscopeComponent.html#a68f02b6eba4ca03a142177d20492e452',1,'OscilloscopeComponent']]],
+  ['oscsync_12',['oscSync',['../classDx7Note.html#a4d9bee908f156f597b2dddd5afe8ea54',1,'Dx7Note']]],
+  ['outputgainfor_13',['outputGainFor',['../classHarmoniaAudioProcessor.html#a1f0e2a2bf0dea0c2d674c8361d3785fb',1,'HarmoniaAudioProcessor']]],
+  ['outputstrip_14',['OutputStrip',['../classOutputStrip.html#af745b140b56db7aa44530ddd861118dd',1,'OutputStrip']]]
 ];

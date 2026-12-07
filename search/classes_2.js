@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['combocontrol_0',['ComboControl',['../classComboControl.html',1,'']]],
-  ['controllers_1',['Controllers',['../classControllers.html',1,'']]]
+  ['client_0',['Client',['../classSampleLibrary_1_1Client.html',1,'SampleLibrary']]],
+  ['combocontrol_1',['ComboControl',['../classComboControl.html',1,'']]],
+  ['controllers_2',['Controllers',['../classControllers.html',1,'']]]
 ];

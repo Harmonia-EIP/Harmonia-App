@@ -10,5 +10,6 @@ var searchData=
   ['boxbounds_7',['boxBounds',['../classIconChoiceSelector.html#a79ea404710b99bc09305ba8cd1cfc49d',1,'IconChoiceSelector']]],
   ['buildcontrols_8',['buildControls',['../classMainComponent.html#a2cbd32d8f73439ce532b33a6c9ffa4ff',1,'MainComponent']]],
   ['buildlayoutandcache_9',['buildLayoutAndCache',['../classHarmoniaAlert.html#a0f8211b75a4a5904a3352df67e353477',1,'HarmoniaAlert']]],
-  ['buttonstatechanged_10',['buttonStateChanged',['../classIconButton.html#a17a3a2ef3e9bab0bdb3b9a6530f53579',1,'IconButton::buttonStateChanged()'],['../classLogoButton.html#a809fe2b1cd03f9fca7a30423b83d67a7',1,'LogoButton::buttonStateChanged()']]]
+  ['buttonstatechanged_10',['buttonStateChanged',['../classIconButton.html#a17a3a2ef3e9bab0bdb3b9a6530f53579',1,'IconButton::buttonStateChanged()'],['../classLogoButton.html#a809fe2b1cd03f9fca7a30423b83d67a7',1,'LogoButton::buttonStateChanged()']]],
+  ['bytes_11',['bytes',['../structharmonia_1_1Recording.html#ab815db4b7922c8a88c6b81708abba124',1,'harmonia::Recording::bytes()'],['../structharmonia_1_1SampledInstrument.html#aeaada70057a3383385fd03b89e98553d',1,'harmonia::SampledInstrument::bytes()']]]
 ];

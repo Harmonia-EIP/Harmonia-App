@@ -1,0 +1,5 @@
+<map id="harmonia::SampleNote" name="harmonia::SampleNote">
+<area shape="rect" id="Node000001" title="What a voice plays: the instrument stays alive as long as the note does." alt="" coords="5,106,177,134"/>
+<area shape="rect" id="Node000002" href="$structharmonia_1_1Recording.html" title="One recording, 16&#45;bit, planar (right is empty for a mono recording)." alt="" coords="13,5,169,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,47,94,106,88,105,89,50"/>
+</map>

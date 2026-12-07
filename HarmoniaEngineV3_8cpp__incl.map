@@ -1,24 +1,32 @@
 <map id="src/engine/HarmoniaEngineV3.cpp" name="src/engine/HarmoniaEngineV3.cpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="75,5,275,50"/>
-<area shape="rect" id="Node000002" href="$HarmoniaEngineV3_8h.html" title="Harmonia v3 analog engine, plain C++17 (no JUCE): the sound the v3 AI models are trained on." alt="" coords="96,98,254,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,48,178,83,173,82,174,53"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="9,249,93,277"/>
-<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="131,53,101,74,66,102,34,135,11,175,8,190,12,206,30,237,25,238,7,208,3,190,6,173,30,132,62,98,98,70,135,48"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="485,249,548,277"/>
-<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="276,48,333,66,392,92,448,127,496,172,512,202,518,236,513,233,507,204,492,175,445,132,389,97,331,71,276,53"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="183,249,239,277"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="180,124,207,234,202,234,176,128"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="21,174,86,201"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="152,128,90,168,87,163,155,124"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="111,174,173,201"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="171,124,156,161,152,158,167,128"/>
-<area shape="rect" id="Node000006" href="$HarmoniaCharter_8h.html" title=" " alt="" coords="247,174,482,201"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="209,124,319,167,314,169,209,129"/>
-<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="340,201,253,245,251,240,334,202"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="309,205,109,251,108,246,308,199"/>
-<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="392,199,479,242,473,242,391,204"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="390,249,459,277"/>
-<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="376,199,407,238,402,236,374,204"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="270,249,366,277"/>
-<area shape="poly" id="edge10_Node000006_Node000010" title=" " alt="" coords="358,201,336,238,333,234,354,203"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="599,5,799,50"/>
+<area shape="rect" id="Node000002" href="$HarmoniaEngineV3_8h.html" title="Harmonia v3 analog engine, plain C++17 (no JUCE): the sound the v3 AI models are trained on." alt="" coords="285,98,444,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="608,52,433,96,432,91,613,50"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="657,249,741,277"/>
+<area shape="poly" id="edge16_Node000001_Node000007" title=" " alt="" coords="701,49,701,235,697,233,697,52"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="765,249,828,277"/>
+<area shape="poly" id="edge17_Node000001_Node000008" title=" " alt="" coords="710,48,788,236,783,234,706,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="364,249,419,277"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="369,124,389,235,384,233,365,128"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="274,249,340,277"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="362,125,320,236,316,233,357,127"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,249,68,277"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="283,126,211,145,172,159,135,176,93,206,59,240,55,236,89,202,132,171,170,154,209,140,288,123"/>
+<area shape="rect" id="Node000006" href="$HarmoniaCharter_8h.html" title=" " alt="" coords="427,174,662,201"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="397,124,501,167,496,168,396,129"/>
+<area shape="rect" id="Node000011" href="$HarmoniaSamples_8h.html" title="Recorded instruments played by the sample source of the analog engine (charter 3.1),..." alt="" coords="145,174,298,201"/>
+<area shape="poly" id="edge11_Node000002_Node000011" title=" " alt="" coords="341,125,262,169,259,164,337,127"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="520,201,433,245,431,240,514,202"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="573,199,661,243,655,242,572,204"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="590,199,753,248,748,248,589,205"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="443,249,512,277"/>
+<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="535,201,501,240,498,236,530,203"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="536,249,633,277"/>
+<area shape="poly" id="edge10_Node000006_Node000010" title=" " alt="" coords="553,200,573,237,568,234,550,204"/>
+<area shape="poly" id="edge12_Node000011_Node000004" title=" " alt="" coords="238,199,283,239,278,239,236,204"/>
+<area shape="poly" id="edge15_Node000011_Node000005" title=" " alt="" coords="190,204,83,246,81,241,188,199"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="92,249,168,277"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="208,201,159,242,156,237,203,203"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="193,249,251,277"/>
+<area shape="poly" id="edge14_Node000011_Node000013" title=" " alt="" coords="224,200,224,235,220,232,220,204"/>
 </map>

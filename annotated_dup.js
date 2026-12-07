@@ -4,7 +4,11 @@ var annotated_dup =
       [ "Dx7Voice", "classharmonia_1_1Dx7Voice.html", "classharmonia_1_1Dx7Voice" ],
       [ "Random", "classharmonia_1_1Random.html", "classharmonia_1_1Random" ],
       [ "AnalogVoice", "classharmonia_1_1AnalogVoice.html", "classharmonia_1_1AnalogVoice" ],
-      [ "Effects", "classharmonia_1_1Effects.html", "classharmonia_1_1Effects" ]
+      [ "Effects", "classharmonia_1_1Effects.html", "classharmonia_1_1Effects" ],
+      [ "Recording", "structharmonia_1_1Recording.html", "structharmonia_1_1Recording" ],
+      [ "SampleRegion", "structharmonia_1_1SampleRegion.html", "structharmonia_1_1SampleRegion" ],
+      [ "SampledInstrument", "structharmonia_1_1SampledInstrument.html", "structharmonia_1_1SampledInstrument" ],
+      [ "SampleNote", "structharmonia_1_1SampleNote.html", "structharmonia_1_1SampleNote" ]
     ] ],
     [ "HarmoniaCharter", "namespaceHarmoniaCharter.html", [
       [ "V2Rule", "structHarmoniaCharter_1_1V2Rule.html", "structHarmoniaCharter_1_1V2Rule" ],
@@ -114,6 +118,7 @@ var annotated_dup =
     [ "ProfileSnapshot", "structProfileSnapshot.html", "structProfileSnapshot" ],
     [ "PromptEditor", "classPromptEditor.html", "classPromptEditor" ],
     [ "RandomizeButton", "classRandomizeButton.html", "classRandomizeButton" ],
+    [ "SampleLibrary", "classSampleLibrary.html", "classSampleLibrary" ],
     [ "SavedPreset", "structSavedPreset.html", "structSavedPreset" ],
     [ "SectionPanel", "classSectionPanel.html", "classSectionPanel" ],
     [ "SemVer", "structSemVer.html", "structSemVer" ],

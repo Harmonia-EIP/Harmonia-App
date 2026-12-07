@@ -26,7 +26,8 @@ var searchData=
   ['viewstart_23',['viewStart',['../classHarmoniaKeyboard.html#ae3f8723384fcd6bb771489caee7dc45b',1,'HarmoniaKeyboard']]],
   ['visiblewhitekeys_24',['visibleWhiteKeys',['../classHarmoniaKeyboard.html#a118667a23f5de0ad4cbcceb85400684a',1,'HarmoniaKeyboard']]],
   ['volume_25',['Volume',['../namespaceStrings_1_1Parameters.html#ad95139de35dc94d83b218d41ab2c17ac',1,'Strings::Parameters']]],
-  ['volumeid_26',['volumeId',['../namespaceHarmoniaParams_1_1Output.html#a2bf38ee528073aeccf09adbc02aab5d7',1,'HarmoniaParams::Output']]],
-  ['vx_27',['vx',['../structParticleField_1_1Burst.html#ac8e99f5512d1337fcbc67ac3178a0d78',1,'ParticleField::Burst']]],
-  ['vy_28',['vy',['../structParticleField_1_1Burst.html#a8aa37d3af64aebf4bcebe50bfc70b14a',1,'ParticleField::Burst']]]
+  ['volumedb_26',['volumeDb',['../structharmonia_1_1SampleRegion.html#aebf19a009156ab531da226991cd528b0',1,'harmonia::SampleRegion']]],
+  ['volumeid_27',['volumeId',['../namespaceHarmoniaParams_1_1Output.html#a2bf38ee528073aeccf09adbc02aab5d7',1,'HarmoniaParams::Output']]],
+  ['vx_28',['vx',['../structParticleField_1_1Burst.html#ac8e99f5512d1337fcbc67ac3178a0d78',1,'ParticleField::Burst']]],
+  ['vy_29',['vy',['../structParticleField_1_1Burst.html#a8aa37d3af64aebf4bcebe50bfc70b14a',1,'ParticleField::Burst']]]
 ];

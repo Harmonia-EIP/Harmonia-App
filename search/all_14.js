@@ -99,13 +99,14 @@ var searchData=
   ['triangle_96',['Triangle',['../namespaceStrings_1_1Waveform.html#aee5d0d9b8fec47a7b96e964eb7a04415',1,'Strings::Waveform::Triangle'],['../namespaceIconRenderer.html#a11c788c1c3827c6f0932fcfecfc97d25a5e5500cb2b82eb72d550de644bd1b64b',1,'IconRenderer::Triangle']]],
   ['tune1_97',['tune1',['../classharmonia_1_1AnalogVoice.html#a079eb3ad28c371ed101a8dbc93e88350',1,'harmonia::AnalogVoice']]],
   ['tune2_98',['tune2',['../classharmonia_1_1AnalogVoice.html#ad0e3eab37e279b1a3bc0cb2951715634',1,'harmonia::AnalogVoice']]],
-  ['tuning_99',['Tuning',['../structTunings_1_1Tuning.html',1,'Tunings']]],
-  ['tuning_100',['tuning',['../structharmonia_1_1Dx7Voice_1_1Impl.html#a4a2e4846143dba0d4590e8b298ede481',1,'harmonia::Dx7Voice::Impl']]],
-  ['tuning_2eh_101',['tuning.h',['../tuning_8h.html',1,'']]],
-  ['tuning_5fstate_5f_102',['tuning_state_',['../classDx7Note.html#ad2e91611603b13312b0fb6f9ff366d5a',1,'Dx7Note']]],
-  ['tunings_103',['Tunings',['../namespaceTunings.html',1,'']]],
-  ['tunings_2eh_104',['Tunings.h',['../Tunings_8h.html',1,'']]],
-  ['tuningstate_105',['TuningState',['../classTuningState.html',1,'']]],
-  ['type_106',['Type',['../classHarmoniaAlert.html#a1be057b08e0dbf8f2dedc4c501447519',1,'HarmoniaAlert']]],
-  ['type_107',['type',['../structHistoryEntry.html#a87a0d3f5a98f8587d13b46401055f68c',1,'HistoryEntry::type'],['../structHistoryItem.html#aa1a08ea451ef84338a0417c597d83bfb',1,'HistoryItem::type'],['../classHarmoniaAlert.html#ab185d43211611691b91eed31898c3abd',1,'HarmoniaAlert::type']]]
+  ['tunecents_99',['tuneCents',['../structharmonia_1_1SampleRegion.html#a23bdafd7f0808a29b28ff60c2340ac93',1,'harmonia::SampleRegion']]],
+  ['tuning_100',['Tuning',['../structTunings_1_1Tuning.html',1,'Tunings']]],
+  ['tuning_101',['tuning',['../structharmonia_1_1Dx7Voice_1_1Impl.html#a4a2e4846143dba0d4590e8b298ede481',1,'harmonia::Dx7Voice::Impl']]],
+  ['tuning_2eh_102',['tuning.h',['../tuning_8h.html',1,'']]],
+  ['tuning_5fstate_5f_103',['tuning_state_',['../classDx7Note.html#ad2e91611603b13312b0fb6f9ff366d5a',1,'Dx7Note']]],
+  ['tunings_104',['Tunings',['../namespaceTunings.html',1,'']]],
+  ['tunings_2eh_105',['Tunings.h',['../Tunings_8h.html',1,'']]],
+  ['tuningstate_106',['TuningState',['../classTuningState.html',1,'']]],
+  ['type_107',['Type',['../classHarmoniaAlert.html#a1be057b08e0dbf8f2dedc4c501447519',1,'HarmoniaAlert']]],
+  ['type_108',['type',['../structHistoryEntry.html#a87a0d3f5a98f8587d13b46401055f68c',1,'HistoryEntry::type'],['../structHistoryItem.html#aa1a08ea451ef84338a0417c597d83bfb',1,'HistoryItem::type'],['../classHarmoniaAlert.html#ab185d43211611691b91eed31898c3abd',1,'HarmoniaAlert::type']]]
 ];

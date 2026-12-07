@@ -28,5 +28,6 @@ var searchData=
   ['exp_5fscale_5fdata_25',['exp_scale_data',['../dx7note_8cc.html#a742827e21b67b5b42544a5095e33bec3',1,'dx7note.cc']]],
   ['expiresat_26',['expiresAt',['../structUserSession.html#a8c69a7e91dd44b84477decd3352eb954',1,'UserSession']]],
   ['explanation_27',['explanation',['../classEngineBadge.html#a8d411041e33f254e69b9444a181d513d',1,'EngineBadge']]],
-  ['export_28',['Export',['../namespaceStrings_1_1Buttons.html#a3e2764f98724ef643a26506b10abf4e8',1,'Strings::Buttons']]]
+  ['export_28',['Export',['../namespaceStrings_1_1Buttons.html#a3e2764f98724ef643a26506b10abf4e8',1,'Strings::Buttons']]],
+  ['external_29',['external',['../classharmonia_1_1AnalogVoice.html#a392adfb6f29856ce13e4c3d13645fdec',1,'harmonia::AnalogVoice']]]
 ];
