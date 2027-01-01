@@ -69,13 +69,17 @@ It provides both a **standalone desktop application** and a **VST3 plugin**, fea
 
 ```text
 src/
-├── backendManagement/
-├── components/
-├── config/
-├── pages/
-├── parameters/
-├── themes/
-├── tools/
+├── backend/      HTTP client, session, errors
+├── components/   Synth voices, main interface and its components
+├── config/       Constants and displayed text
+├── engine/       Analog and DX7 engines, recorded instruments
+├── pages/        Welcome, login and signup pages
+├── parameters/   Plugin parameters
+├── sections/     Header of the main interface
+├── themes/       Colours and look
+├── tools/        Presets and utilities
+└── update/       Update check
+tests/            Catch2 tests
 ```
 
 ---
@@ -230,7 +234,26 @@ build/Harmonia_artefacts/Release/Standalone/Harmonia.exe
 build/Harmonia_artefacts/Release/VST3/Harmonia.vst3
 ```
 
-Copy the `.vst3` folder into your DAW VST3 folder.
+Copy `Harmonia.vst3` into the VST3 folder of your system, then scan the plugins again in your DAW:
+
+| System  | VST3 folder                            |
+|---------|----------------------------------------|
+| Windows | `C:\Program Files\Common Files\VST3`   |
+| macOS   | `/Library/Audio/Plug-Ins/VST3`         |
+
+A local build does not include the sound library (1.3 GB): it comes with the installers on https://harmonia-eip.com.
+
+---
+
+# Tests
+
+The tests use Catch2, which CMake downloads. They are off by default:
+
+```bash
+cmake -S . -B build -DHARMONIA_BUILD_TESTS=ON
+cmake --build build --config Release --target Harmonia_Tests HarmoniaEngine_Tests
+ctest --test-dir build -C Release --output-on-failure
+```
 
 ---
 
@@ -238,11 +261,7 @@ Copy the `.vst3` folder into your DAW VST3 folder.
 
 ## Standalone Version
 
-Launch:
-
-```bash
-build/Release/Harmonia.exe
-```
+Launch `Harmonia.exe` from the folder shown in [Generated Outputs](#generated-outputs).
 
 ---
 
@@ -332,6 +351,12 @@ Communication is handled through CPR HTTP requests.
 - JUCE is included as a Git submodule
 - Do not modify JUCE source directly
 - Recommended build mode: `Release`
+
+---
+
+# Contributing
+
+Bug reports, fixes, tests and translations are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
