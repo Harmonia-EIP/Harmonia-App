@@ -32,7 +32,7 @@ namespace
 int UpdateDialog::PillButton::getIdealWidth() const
 {
     const auto f = style == Style::Link ? inter (13.0f) : inter (14.0f, style == Style::Primary);
-    return f.getStringWidth (getButtonText()) + (style == Style::Link ? 8 : 44);
+    return juce::GlyphArrangement::getStringWidthInt (f, getButtonText()) + (style == Style::Link ? 8 : 44);
 }
 
 void UpdateDialog::PillButton::paintButton (juce::Graphics& g, bool highlighted, bool down)
@@ -82,7 +82,7 @@ void UpdateDialog::PillButton::paintButton (juce::Graphics& g, bool highlighted,
 
             if (highlighted)
             {
-                const float w = (float) f.getStringWidth (getButtonText());
+                const float w = juce::GlyphArrangement::getStringWidth (f, getButtonText());
                 const float y = b.getCentreY() + f.getHeight() * 0.5f + 1.0f;
                 g.fillRect (0.0f, y, w, 1.0f);
             }

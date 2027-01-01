@@ -1,6 +1,10 @@
 CHANGELOG.md 📜 - 07/12/2026
 All notable changes to the Harmonia plugin (JUCE / C++ interface) will be documented in this file.
 
+[Unreleased]
+Changed
+JUCE 8.0.8 -> 8.0.18: the VST3 SDK it contains is now 3.8.0, under the MIT license (3.7.12 was GPLv3 or a license signed with Steinberg). It also brings the JUCE security fixes on audio files and on the data sent by the host.
+
 [2.1.0] - Sound library
 Added
 Sound library: the presets of the Harmonia V4 model can now use piano, strings, brass, woodwind, organ and mallet sounds. It comes with the installer, for the plugin and the standalone app. This update is larger than usual because of it (1.3 GB); the next ones will be small again.

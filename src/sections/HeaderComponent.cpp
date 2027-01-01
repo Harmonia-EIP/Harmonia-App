@@ -866,7 +866,7 @@ void HeaderComponent::resized()
 
     const int titleX    = homeButton.getRight() + homeGap;
     const int titleMaxW = row.getX() + leftZoneW - titleX;
-    const int textW     = titleLabel.getFont().getStringWidth (titleLabel.getText()) + 4;
+    const int textW     = juce::GlyphArrangement::getStringWidthInt (titleLabel.getFont(), titleLabel.getText()) + 4;
 
     titleLabel.setBounds (titleX, topY + titleNudge, juce::jmin (titleMaxW, textW), homeSize);
 

@@ -37,8 +37,9 @@ public:
     {
         const float available = (float) (getWidth() - getBorderSize().getLeftAndRight());
 
-        return getFont().getStringWidthFloat (getText()) > available ? getText()
-                                                                     : juce::String();
+        return juce::GlyphArrangement::getStringWidth (getFont(), getText()) > available
+                   ? getText()
+                   : juce::String();
     }
 };
 
