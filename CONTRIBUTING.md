@@ -33,11 +33,16 @@ What stays with the team:
 
 ## Set up the project
 
-Follow [Requirements](README.md#requirements) and [Build Instructions](README.md#build-instructions) in the README. The plugin opens without a local backend, but the account and AI features call the Harmonia server.
+Follow [Requirements](README.md#requirements) and [Build Instructions](README.md#build-instructions) in the README. The build produces two versions of Harmonia:
+
+- **Standalone app**: opens on its own, without a DAW. It is the quickest way to try a change.
+- **VST3 plugin**: loads inside a DAW. Use it to check anything that depends on the host, such as automation or saving a project.
+
+Both share the same code and open without a local backend, but the account and AI features call the Harmonia server.
 
 ## Before you open a pull request
 
-The CI builds the plugin and runs the tests on Windows and macOS. Run them first on your machine: see [Tests](README.md#tests).
+The CI builds the plugin and runs the tests on Windows and macOS. Run them first on your machine: see [Tests](README.md#tests). Then try your change in the standalone app, and in a DAW if it touches the plugin side.
 
 - A bug fix comes with a test that fails without it.
 - Nothing in the audio thread may allocate memory, lock or wait for the network.

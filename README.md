@@ -207,7 +207,7 @@ git submodule update --init --recursive
 ## Configure
 
 ```bash
-cmake -S . -B build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 ```
 
 ## Build Release
@@ -223,8 +223,11 @@ cmake --build build --config Release
 ## Standalone Application
 
 ```text
-build/Harmonia_artefacts/Release/Standalone/Harmonia.exe
+build/Harmonia_artefacts/Release/Standalone/Harmonia.exe   (Windows)
+build/Harmonia_artefacts/Release/Standalone/Harmonia.app   (macOS)
 ```
+
+It runs on its own, without a DAW.
 
 ---
 
@@ -250,7 +253,7 @@ A local build does not include the sound library (1.3 GB): it comes with the ins
 The tests use Catch2, which CMake downloads. They are off by default:
 
 ```bash
-cmake -S . -B build -DHARMONIA_BUILD_TESTS=ON
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DHARMONIA_BUILD_TESTS=ON
 cmake --build build --config Release --target Harmonia_Tests HarmoniaEngine_Tests
 ctest --test-dir build -C Release --output-on-failure
 ```
@@ -261,7 +264,7 @@ ctest --test-dir build -C Release --output-on-failure
 
 ## Standalone Version
 
-Launch `Harmonia.exe` from the folder shown in [Generated Outputs](#generated-outputs).
+Launch `Harmonia.exe` (Windows) or `Harmonia.app` (macOS) from the folder shown in [Generated Outputs](#generated-outputs).
 
 ---
 
