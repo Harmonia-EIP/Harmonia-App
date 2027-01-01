@@ -343,5 +343,15 @@ Developed as part of the Epitech Innovation Project (EIP)
 
 # License
 
-Academic project  
-License to be defined as the project evolves.
+Harmonia is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE): you may use, modify and share it for noncommercial purposes (personal use, study, research, teaching). Commercial use is reserved to the Harmonia team; contact harmoniaeip@gmail.com for a commercial license.
+
+This is a source-available license, not an OSI-approved open source one.
+
+Versions published before this change were released under the MIT License and stay available under its terms.
+
+Third-party code keeps its own license:
+
+- [JUCE 8](https://juce.com/legal/juce-8-licence/): AGPLv3 or the JUCE license. AGPLv3 does not allow the noncommercial restriction above, so anyone who builds and distributes Harmonia needs to comply with the JUCE license.
+- DX7 engine (`src/engine/dx7/msfa/`, from Dexed): Apache License 2.0, see [its license](src/engine/dx7/msfa/LICENSE).
+- CPR and nlohmann/json: MIT.
+- Sound library shipped with the installers: credits and licenses in [packaging/README.txt](packaging/README.txt).
