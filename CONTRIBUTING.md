@@ -65,6 +65,6 @@ The CI builds the plugin and runs the tests on Windows and macOS. Run them first
 
 - The build and the tests must pass on Windows and macOS.
 - A maintainer who did not write the change reviews it, and may ask for modifications.
-- We aim to give a first answer within 7 days.
+- We aim to give a first answer within 2 weeks.
 - If we refuse a change, we explain why in the pull request.
 - If we disagree, we discuss it in the pull request. Without an agreement, the maintainer in charge of the repository decides and writes down the reason.
