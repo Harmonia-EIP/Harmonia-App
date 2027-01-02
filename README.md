@@ -18,39 +18,38 @@ It provides both a **standalone desktop application** and a **VST3 plugin**, fea
 
 ## Audio Engine
 
-- Polyphonic synthesizer engine
-- Multiple oscillator waveforms
-- Oscillator mixing and detune
+- Two engines: analog (subtractive synthesis) and DX7 (FM synthesis, 6 operators)
+- 125 recorded instruments: piano, strings, brass, woodwind, organ, mallets
+- Two oscillators with mix, detune, sync, cross modulation and ring modulation
+- Unison up to 16 voices, stereo width
 - Noise generator
-- ADSR envelope
-- LFO modulation
-- Multi-mode filter
-- Reverb effect
-- Distortion control
+- Multi-mode filter with its own envelope and key tracking
+- ADSR, pitch envelope and LFO
+- Drive, chorus, delay and reverb
 - MIDI keyboard support
-- Real-time DSP processing
 
 ---
 
-## Visual Components
+## Interface
 
-- Oscilloscope waveform display
-- Envelope visualizer
-- LFO visualizer
-- Animated particle system
-- Modern custom JUCE LookAndFeel
+- Oscilloscope, envelope and LFO visualizers
 - Interactive knobs and waveform selectors
+- Sound randomizer
+- Tooltips and choice of colours, shared with the website
+- Animated particle system
 
 ---
 
-## Backend Features
+## AI and Account
 
-- Authentication system
-- Login / Signup pages
-- Session persistence
-- AI-generated presets
-- Preset save/load system
-- HTTP backend integration using CPR
+- Preset generation from a text
+- Refine mode: change the current sound with a text, with a padlock to keep the settings you like
+- Choice of the AI model
+- History of generations
+- Saved presets, the same list as on the website, and presets shared by friends
+- Import and export of presets as JSON files
+- Login, signup and session persistence
+- Automatic updates on Windows
 
 ---
 
@@ -69,13 +68,17 @@ It provides both a **standalone desktop application** and a **VST3 plugin**, fea
 
 ```text
 src/
-├── backendManagement/
-├── components/
-├── config/
-├── pages/
-├── parameters/
-├── themes/
-├── tools/
+├── backend/      HTTP client, session, errors
+├── components/   Synth voices, main interface and its components
+├── config/       Constants and displayed text
+├── engine/       Analog and DX7 engines, recorded instruments
+├── pages/        Welcome, login and signup pages
+├── parameters/   Plugin parameters
+├── sections/     Header of the main interface
+├── themes/       Colours and look
+├── tools/        Presets and utilities
+└── update/       Update check
+tests/            Catch2 tests
 ```
 
 ---
@@ -179,7 +182,7 @@ The project uses:
 
 - Xcode
 - CMake ≥ 3.15
-- Apple Silicon + Intel supported (Universal2 build)
+- A local build targets Intel (`x86_64`) by default, and runs on Apple Silicon through Rosetta. For both architectures, add `-DHARMONIA_OSX_ARCHITECTURES="x86_64;arm64"` to the configure command, as the published version does, and build only the plugin and the app: `cmake --build build --config Release --target Harmonia_VST3 Harmonia_Standalone`.
 
 ---
 
@@ -203,7 +206,7 @@ git submodule update --init --recursive
 ## Configure
 
 ```bash
-cmake -S . -B build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 ```
 
 ## Build Release
@@ -219,8 +222,11 @@ cmake --build build --config Release
 ## Standalone Application
 
 ```text
-build/Harmonia_artefacts/Release/Standalone/Harmonia.exe
+build/Harmonia_artefacts/Release/Standalone/Harmonia.exe   (Windows)
+build/Harmonia_artefacts/Release/Standalone/Harmonia.app   (macOS)
 ```
+
+It runs on its own, without a DAW.
 
 ---
 
@@ -230,7 +236,26 @@ build/Harmonia_artefacts/Release/Standalone/Harmonia.exe
 build/Harmonia_artefacts/Release/VST3/Harmonia.vst3
 ```
 
-Copy the `.vst3` folder into your DAW VST3 folder.
+Copy `Harmonia.vst3` into the VST3 folder of your system, then scan the plugins again in your DAW:
+
+| System  | VST3 folder                            |
+|---------|----------------------------------------|
+| Windows | `C:\Program Files\Common Files\VST3`   |
+| macOS   | `/Library/Audio/Plug-Ins/VST3`         |
+
+A local build does not include the sound library (1.3 GB): it comes with the installers on https://harmonia-eip.com.
+
+---
+
+# Tests
+
+The tests use Catch2, which CMake downloads. They are off by default:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DHARMONIA_BUILD_TESTS=ON
+cmake --build build --config Release --target Harmonia_Tests HarmoniaEngine_Tests
+ctest --test-dir build -C Release --output-on-failure
+```
 
 ---
 
@@ -238,11 +263,7 @@ Copy the `.vst3` folder into your DAW VST3 folder.
 
 ## Standalone Version
 
-Launch:
-
-```bash
-build/Release/Harmonia.exe
-```
+Launch `Harmonia.exe` (Windows) or `Harmonia.app` (macOS) from the folder shown in [Generated Outputs](#generated-outputs).
 
 ---
 
@@ -283,7 +304,9 @@ Available waveforms:
 - Sine
 - Triangle
 - Saw
-- Square
+- Pulse, with adjustable width
+
+The DX7 engine uses six FM operators instead.
 
 ---
 
@@ -291,14 +314,21 @@ Available waveforms:
 
 - LFO → Pitch
 - LFO → Filter cutoff
+- LFO → Level
+- LFO → Pulse width
+- Filter envelope → Filter cutoff
+- Pitch envelope → Pitch
 - Velocity → Filter
+- Velocity → Level
 
 ---
 
 ## Effects
 
+- Drive
+- Chorus
+- Delay
 - Reverb
-- Distortion
 
 ---
 
@@ -308,6 +338,8 @@ Supports:
 
 - Save presets as JSON
 - Load presets from JSON
+- Save presets to your account, and load them from the plugin or the website
+- Load presets shared by friends
 - AI-generated presets
 - User metadata
 
@@ -319,10 +351,12 @@ The frontend communicates with backend services for:
 
 - Authentication
 - Session management
-- AI preset generation
-- Cloud synchronization
+- AI preset generation and refinement
+- Generation history
+- Saved and shared presets
+- Profile settings
 
-Communication is handled through CPR HTTP requests.
+Requests go through CPR to [Harmonia-Backend](https://github.com/Harmonia-EIP/Harmonia-Backend). The address is set in `src/config/AppConfig.h`, and points to the production API by default.
 
 ---
 
@@ -332,6 +366,12 @@ Communication is handled through CPR HTTP requests.
 - JUCE is included as a Git submodule
 - Do not modify JUCE source directly
 - Recommended build mode: `Release`
+
+---
+
+# Contributing
+
+Bug reports, fixes, tests and translations are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
