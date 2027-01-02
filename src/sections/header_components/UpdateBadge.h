@@ -37,7 +37,7 @@ public:
         setVisible (false);
     }
 
-    int getIdealWidth() const { return font().getStringWidth (text) + 32; }
+    int getIdealWidth() const { return juce::GlyphArrangement::getStringWidthInt (font(), text) + 32; }
 
     std::function<void()> onClick;
 
