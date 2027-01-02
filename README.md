@@ -182,7 +182,7 @@ The project uses:
 
 - Xcode
 - CMake ≥ 3.15
-- A local build targets Intel (`x86_64`) by default, and runs on Apple Silicon through Rosetta. For both architectures, add `-DHARMONIA_OSX_ARCHITECTURES="x86_64;arm64"` to the configure command, as the published version does.
+- A local build targets Intel (`x86_64`) by default, and runs on Apple Silicon through Rosetta. For both architectures, add `-DHARMONIA_OSX_ARCHITECTURES="x86_64;arm64"` to the configure command, as the published version does, and build only the plugin and the app: `cmake --build build --config Release --target Harmonia_VST3 Harmonia_Standalone`.
 
 ---
 

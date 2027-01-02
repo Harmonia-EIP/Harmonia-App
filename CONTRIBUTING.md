@@ -2,7 +2,7 @@
 
 Thank you for taking a look at Harmonia. This repository holds the synthesizer: a VST3 plugin and a standalone app, in C++17 with JUCE 8.
 
-Harmonia is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE). By sending a contribution, you agree that it is published under that license.
+Harmonia is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE). By sending a contribution, you agree that it is published under that license. You also allow the Harmonia team to use, modify and distribute it under other licenses, including commercial ones. You keep the copyright on your work, and you confirm that you have the right to send it.
 
 ## Where to start
 
